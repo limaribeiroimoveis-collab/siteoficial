@@ -59,8 +59,6 @@
   .btn-header.limpar-filtro{ color:#fecaca; border-color:rgba(254,202,202,.4); background:rgba(254,202,202,.08); }
   .btn-header.filtro-avancado{ color:#fff; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.25); }
   .btn-header.filtro-avancado.tem-filtro{ background:#fff; color:#4c1d95; }
-  .btn-header.mapa-cfg{ color:#bae6fd; border-color:rgba(186,230,253,.35); }
-  .btn-header.mapa-cfg.ok{ color:#86efac; border-color:rgba(74,222,128,.5); background:rgba(34,197,94,.16); }
   .btn-header .badge-filtro{ background:var(--orange); color:#fff; padding:1px 5px; border-radius:10px; font-size:.6rem; display:none; }
   .btn-header.tem-filtro .badge-filtro{ display:inline-block; }
 
@@ -77,7 +75,7 @@
   .bs-vazio{ padding:14px 10px; text-align:center; color:var(--muted); font-size:.78rem; }
   @media(max-width:640px){ .busca-header-dropdown{ position:fixed; top:56px; left:8px; right:8px; width:auto; } }
   @media(max-width:980px){ .brand-text{ display:none; } }
-  @media(max-width:680px){ header.app-header{ padding:6px 8px; } .btn-header{ padding:6px 8px; font-size:.66rem; gap:2px; } .btn-header .lbl-txt{ display:none; } }
+  @media(max-width:640px){ header.app-header{ padding:6px 8px; } .btn-header{ padding:6px 8px; font-size:.66rem; gap:2px; } .btn-header .lbl-txt{ display:none; } }
 
   /* TOPBAR */
   .topbar{ background:#fff; border-bottom:1px solid var(--border); position:sticky; top:56px; z-index:150; box-shadow:var(--shadow-xs); }
@@ -344,10 +342,6 @@
         <span class="lbl-txt">Filtros</span>
         <span class="badge-filtro" id="badgeFiltrosAtivos">0</span>
       </button>
-      <button class="btn-header mapa-cfg" id="btnMapaConfig" onclick="abrirModalMapaConfig()" title="Configurar precisão do mapa (Google / HERE)">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span class="lbl-txt">Precisão Mapa</span>
-      </button>
       <button class="btn-header add" onclick="abrirPainelNovoImovel()" title="Adicionar imóvel">
         <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span class="lbl-txt">Adicionar</span>
@@ -415,41 +409,6 @@
 <button id="btnCestaClonagem" onclick="abrirCestaClonagem()" style="display:none; position:fixed; bottom:24px; right:24px; z-index:2000; background:var(--purple); color:#fff; border:none; border-radius:50px; padding:12px 24px; font-size:1rem; font-weight:700; box-shadow:0 4px 12px rgba(109,40,217,0.4); cursor:pointer; align-items:center; gap:8px;">
   <span id="cestaCount">0</span> Imóveis · Clonar
 </button>
-
-<!-- MODAL CONFIGURAÇÃO DO MAPA PRECISO -->
-<div class="modal-backdrop" id="modalMapaConfig" onclick="if(event.target===this) fecharModalMapaConfig()">
-  <div class="modal" style="max-width:540px;">
-    <button class="modal-close" onclick="fecharModalMapaConfig()">✕</button>
-    <h2>
-      <svg class="ico" viewBox="0 0 24 24" style="stroke:var(--purple);"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Precisão Real do Mapa
-    </h2>
-    <p class="sub">Para localizar a porta exata dos prédios em BH/Região (sem cair em pino aproximado), configure uma chave gratuita de Geocodificação abaixo.</p>
-
-    <div class="filtro-grupo">
-      <label>Provedor Profissional</label>
-      <select id="cfgMapaProvider">
-        <option value="google">Google Maps Geocoding API (10.000/mês grátis — precisão máxima)</option>
-        <option value="here">HERE Geocoding API (30.000+/mês grátis — sem cartão)</option>
-        <option value="locationiq">LocationIQ (5.000/dia grátis — sem cartão)</option>
-      </select>
-    </div>
-
-    <div class="filtro-grupo">
-      <label>Chave da API (API Key)</label>
-      <input type="text" id="cfgMapaKey" placeholder="Cole sua API Key aqui...">
-    </div>
-
-    <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.76rem;color:var(--text-soft);line-height:1.5;margin-bottom:14px;">
-      💡 <strong>Dica:</strong> As coordenadas encontradas ficam salvas em cache para não gastar requisições repetidas. Se você acabou de adicionar uma chave, clique em <strong>"Limpar cache antigo"</strong> para re-localizar com precisão exata!
-    </div>
-
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-purple" style="flex:1;" onclick="salvarMapaConfig()">Salvar chave</button>
-      <button class="btn btn-ghost" onclick="limparCacheCoordenadas()">Limpar cache antigo</button>
-    </div>
-  </div>
-</div>
 
 <!-- MODAL MATCH -->
 <div class="modal-backdrop" id="matchModalBackdrop" onclick="if(event.target===this) fecharModalMatch()">
@@ -675,8 +634,7 @@
 <div class="aviso-filtro-backdrop" id="avisoFiltroBackdrop"><div class="aviso-filtro-modal"><h3>Nenhum filtro ativado</h3><p style="margin-top:8px;color:var(--text-soft);font-size:.86rem;">Selecione ao menos um filtro para buscar imóveis.</p><div class="acoes"><button class="btn-fechar" onclick="fecharAvisoFiltro()">Fechar</button><button class="btn-voltar" onclick="voltarParaFiltros()">Voltar e filtrar</button></div></div></div>
 <div class="toast" id="toast"></div>
 
-
-<script>
+ <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbzuCjg_5ZJDMWWKmjYp1ThW34iWS0YouviWFdiMGx8W3yApv0F1fdUcjeZdjm0s6Mg/exec';
 const BUSCAR_BASE = 'https://corretor.quintoandar.com.br/informacoes-de-entrada';
 const TIMEOUT_API = 90000;
@@ -685,8 +643,7 @@ const STORAGE_KEY_COLS = 'catalogo_geral_cols';
 const STORAGE_KEY_MATCH_CACHE = 'catalogo_match_cache_v2';
 const STORAGE_KEY_MATCH_HASH = 'catalogo_match_hash_v2';
 const STORAGE_KEY_FILTROS = 'catalogo_geral_filtros_v1';
-const STORAGE_KEY_MAPA_CACHE = 'coordenadas_imoveis_cache_v3';
-const STORAGE_KEY_MAPA_CFG = 'catalogo_mapa_cfg_v1';
+const STORAGE_KEY_MAPA_CACHE = 'coordenadas_imoveis_cache_v4';
 const STORAGE_KEY_IMOVEIS_ATIVOS = 'catalogo_ativos_cache';
 const STORAGE_KEY_CLIENTES_CACHE = 'catalogo_clientes_cache_v1';
 const PRECO_MAX_SLIDER = 2000000, PRECO_STEP = 10000;
@@ -798,29 +755,10 @@ async function api(action, params={}, timeoutMs=TIMEOUT_API, retries=1){
   return { ok:false, error:'Falha: '+last.message };
 }
 
-/* CONFIG MAPA PRECISO */
-function lerMapaCfg(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY_MAPA_CFG)||'{"provider":"google","key":""}'); }catch(e){ return {provider:'google',key:''}; } }
-function atualizarBotaoMapaCfg(){ const cfg = lerMapaCfg(); $('btnMapaConfig')?.classList.toggle('ok', !!(cfg.key && cfg.key.trim())); }
-function abrirModalMapaConfig(){ const cfg=lerMapaCfg(); $('cfgMapaProvider').value=cfg.provider||'google'; $('cfgMapaKey').value=cfg.key||''; $('modalMapaConfig').classList.add('show'); }
-function fecharModalMapaConfig(){ $('modalMapaConfig').classList.remove('show'); }
-function salvarMapaConfig(){
-  const cfg = { provider: $('cfgMapaProvider').value, key: $('cfgMapaKey').value.trim() };
-  localStorage.setItem(STORAGE_KEY_MAPA_CFG, JSON.stringify(cfg));
-  atualizarBotaoMapaCfg(); fecharModalMapaConfig();
-  toast(cfg.key ? 'Chave salva! Re-localizando mapa...' : 'Chave removida (usando OSM padrão).', 'success');
-  if(document.querySelector('.container').classList.contains('modo-mapa-ativo')) renderizarPinosMapa(state.imoveis);
-}
-function limparCacheCoordenadas(){
-  localStorage.removeItem(STORAGE_KEY_MAPA_CACHE);
-  toast('Cache de coordenadas limpo!', 'success');
-  if(document.querySelector('.container').classList.contains('modo-mapa-ativo')) renderizarPinosMapa(state.imoveis);
-}
-
 /* INIT */
 (async function init(){
   if(!SENHA_ADMIN){ $('erroView').classList.remove('hidden'); return; }
   carregarFiltrosLocal();
-  atualizarBotaoMapaCfg();
   const cacheIm = carregarImoveisCacheLocal();
   if(cacheIm.length){ state.imoveisBrutos = cacheIm; popularFiltros(); atualizarContadores(cacheIm); }
   const cacheCli = carregarClientesCache();
@@ -889,18 +827,11 @@ async function sincronizarSilenciosamente(){
   } catch(e){} finally { _syncEmAndamento = false; }
 }
 
-/* =========================================================
-   SELEÇÃO IMEDIATA DE CLIENTE (MATCH)
-========================================================= */
+/* SELEÇÃO IMEDIATA DE CLIENTE (MATCH) */
 async function onSelecionarClienteMatch(tel){
   const fb = $('matchClienteFeedback');
   state.filtroCliente = tel || '';
-  if(!tel){
-    state.codigosMatchCliente = null;
-    if(fb) fb.textContent = '';
-    aplicarFiltrosNaTela();
-    return;
-  }
+  if(!tel){ state.codigosMatchCliente = null; if(fb) fb.textContent=''; aplicarFiltrosNaTela(); return; }
   const cli = state.clientes.find(c => normalizaTel(c.telefone) === normalizaTel(tel));
   const nomeCli = cli ? cli.nome : 'Cliente';
   if(fb) fb.innerHTML = '⏳ Buscando imóveis compatíveis...';
@@ -908,35 +839,26 @@ async function onSelecionarClienteMatch(tel){
 
   const r = await api('listarMatchesDoCliente', { senha: SENHA_ADMIN, telefone: tel });
   toastLoading(false);
-
-  if(!r.ok){
-    if(fb) fb.innerHTML = `<span style="color:var(--danger);">Erro ao buscar matches.</span>`;
-    return;
-  }
+  if(!r.ok){ if(fb) fb.innerHTML = `<span style="color:var(--danger);">Erro ao buscar matches.</span>`; return; }
   const matches = r.data || [];
   if(!matches.length){
     state.codigosMatchCliente = new Set();
-    if(fb) fb.innerHTML = `<span style="color:var(--warn);">⚠️ Nenhum imóvel compatível encontrado para <strong>${esc(nomeCli)}</strong> (verifique se já possui preferências cadastradas).</span>`;
-    toast('Nenhum imóvel compatível encontrado para este cliente.', 'error');
+    if(fb) fb.innerHTML = `<span style="color:var(--warn);">⚠️ Nenhum imóvel compatível encontrado para <strong>${esc(nomeCli)}</strong> (verifique se possui preferências cadastradas).</span>`;
+    toast('Nenhum imóvel compatível para este cliente.', 'error');
     return;
   }
 
-  // Limpa filtros antigos conflitantes para garantir que os imóveis do Match apareçam!
   state._filtrosAvancados = { bairros:[], tipos:[], precoMin:null, precoMax:null, quartos:'', suites:'', vagasQtd:'', vagaTipos:[], elevador:'', andares:[], metragem:'', condominioMax:'', ordenacao:'recentes' };
   state.buscaTexto = '';
   if($('buscaRapidaPC')) $('buscaRapidaPC').value = '';
   state.filtroStatus = 'pendente';
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active', b.dataset.filter==='pendente'));
-
   state.codigosMatchCliente = new Set(matches.map(m => String(m.codigo||'').trim()).filter(Boolean));
-  // Garante que qualquer match que não estava no cache local apareça também
   const codsBrutos = new Set(state.imoveisBrutos.map(i => String(i.codigo||'').trim()));
   matches.forEach(m => { if(m.codigo && !codsBrutos.has(String(m.codigo).trim())) state.imoveisBrutos.push(m); });
 
   if(fb) fb.innerHTML = `<span style="color:var(--success-bright);font-weight:700;">✅ ${matches.length} imóveis compatíveis!</span>`;
-  salvarFiltrosLocal();
-  fecharModalFiltro();
-  aplicarFiltrosNaTela();
+  salvarFiltrosLocal(); fecharModalFiltro(); aplicarFiltrosNaTela();
   toast(`🎯 ${matches.length} imóveis compatíveis com ${nomeCli}!`, 'success');
 }
 
@@ -978,10 +900,7 @@ function renderizarBarraFiltrosAtivos(){
   const bar=$('activeFiltersBar'); if(!bar) return;
   const f=state._filtrosAvancados, chips=[];
   if(state.buscaTexto) chips.push(`<span class="af-chip" onclick="state.buscaTexto='';if($('buscaRapidaPC'))$('buscaRapidaPC').value='';salvarFiltrosLocal();aplicarFiltrosNaTela();">Busca: "${esc(state.buscaTexto)}" ✕</span>`);
-  if(state.filtroCliente){
-    const cli=state.clientes.find(c=>normalizaTel(c.telefone)===normalizaTel(state.filtroCliente));
-    chips.push(`<span class="af-chip" onclick="state.filtroCliente='';state.codigosMatchCliente=null;if($('filtroClienteMatch'))$('filtroClienteMatch').value='';aplicarFiltrosNaTela();">🎯 Match: ${esc(cli?cli.nome:'Cliente')} ✕</span>`);
-  }
+  if(state.filtroCliente){ const cli=state.clientes.find(c=>normalizaTel(c.telefone)===normalizaTel(state.filtroCliente)); chips.push(`<span class="af-chip" onclick="state.filtroCliente='';state.codigosMatchCliente=null;if($('filtroClienteMatch'))$('filtroClienteMatch').value='';aplicarFiltrosNaTela();">🎯 Match: ${esc(cli?cli.nome:'Cliente')} ✕</span>`); }
   if(f.bairros?.length) chips.push(`<span class="af-chip" onclick="limparSelecaoBairros();aplicarFiltrosNaTela();">Bairros (${f.bairros.length}) ✕</span>`);
   if(f.tipos?.length) chips.push(`<span class="af-chip" onclick="state._filtrosAvancados.tipos=[];aplicarFiltrosNaTela();">Tipos (${f.tipos.length}) ✕</span>`);
   if(f.precoMin||f.precoMax) chips.push(`<span class="af-chip" onclick="state._filtrosAvancados.precoMin=null;state._filtrosAvancados.precoMax=null;aplicarFiltrosNaTela();">Faixa de Preço ✕</span>`);
@@ -1068,7 +987,7 @@ function cardHTML(im){
 }
 
 /* =========================================================
-   MAPA — APENAS FILTRADOS + PRECISÃO GOOGLE / HERE / LOCATIONIQ / OSM
+   MAPA — 100% GRÁTIS E SEM CHAVE DE API
 ========================================================= */
 function criarIconePinSVG(aproximado){
   const cor = aproximado ? '#f59e0b' : '#2563eb', sim = aproximado ? '?' : '●';
@@ -1105,50 +1024,41 @@ function coordAproximadaBairro(bairro, seedStr){
   return { lat: base[0]+((h%100)/100)*0.0012, lng: base[1]+(((h>>6)%100)/100)*0.0012, aproximado:true };
 }
 
-async function geocodificarComChave(q, rua, num, bai){
-  const cfg = lerMapaCfg(), key = (cfg.key||'').trim();
-  if(key && cfg.provider === 'google'){
+async function geocodificarGratuito(rua, num, bai){
+  const qCompleta = [rua, num].filter(Boolean).join(', ') + (bai ? ' - ' + bai : '') + ', Belo Horizonte, MG';
+  // 1) Photon (Komoot) — gratuito, sem chave, rápido
+  try {
+    const r1 = await fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(qCompleta) + '&limit=1&lat=-19.92&lon=-43.94');
+    if(r1.ok){
+      const d1 = await r1.json(), feat = d1?.features?.[0];
+      if(feat?.geometry?.coordinates?.length >= 2){
+        const hasStreetOrHouse = !!(feat.properties?.housenumber || feat.properties?.street || feat.properties?.name);
+        if(hasStreetOrHouse){
+          return { lat: parseFloat(feat.geometry.coordinates[1]), lng: parseFloat(feat.geometry.coordinates[0]), aproximado: false };
+        }
+      }
+    }
+  } catch(e){}
+
+  // 2) Nominatim Estruturado (respeitando 1 req/seg)
+  if(rua){
     try {
-      const r = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(q)}&region=br&key=${encodeURIComponent(key)}`);
-      const d = await r.json();
-      if(d.status === 'OK' && d.results?.[0]?.geometry?.location){
-        const loc = d.results[0].geometry.location;
-        const lt = d.results[0].geometry.location_type;
-        return { lat: loc.lat, lng: loc.lng, aproximado: (lt !== 'ROOFTOP' && lt !== 'RANGE_INTERPOLATED') };
+      await new Promise(r => setTimeout(r, 1050));
+      const streetParam = num ? `${num} ${rua}` : rua;
+      const r2 = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&street=${encodeURIComponent(streetParam)}&city=${encodeURIComponent('Belo Horizonte')}&state=${encodeURIComponent('Minas Gerais')}&country=Brazil`);
+      if(r2.ok){
+        const d2 = await r2.json();
+        if(d2?.[0]?.lat) return { lat: parseFloat(d2[0].lat), lng: parseFloat(d2[0].lon), aproximado: false };
       }
     } catch(e){}
   }
-  if(key && cfg.provider === 'here'){
-    try {
-      const r = await fetch(`https://geocode.search.hereapi.com/v1/geocode?q=${encodeURIComponent(q)}&in=countryCode:BRA&limit=1&apiKey=${encodeURIComponent(key)}`);
-      const d = await r.json();
-      if(d.items?.[0]?.position){
-        return { lat: d.items[0].position.lat, lng: d.items[0].position.lng, aproximado: d.items[0].resultType !== 'houseNumber' };
-      }
-    } catch(e){}
-  }
-  if(key && cfg.provider === 'locationiq'){
-    try {
-      const r = await fetch(`https://us1.locationiq.com/v1/search?key=${encodeURIComponent(key)}&q=${encodeURIComponent(q)}&countrycodes=br&format=json&limit=1`);
-      const d = await r.json();
-      if(d?.[0]?.lat) return { lat: parseFloat(d[0].lat), lng: parseFloat(d[0].lon), aproximado: false };
-    } catch(e){}
-  }
-  // Fallback gratuito estruturado OSM (Nominatim + Photon + Apps Script)
-  if(rua && num){
-    try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&street=${encodeURIComponent(num+' '+rua)}&city=${encodeURIComponent('Belo Horizonte')}&state=${encodeURIComponent('Minas Gerais')}&country=Brazil`);
-      if(r.ok){ const d = await r.json(); if(d?.[0]?.lat) return { lat:parseFloat(d[0].lat), lng:parseFloat(d[0].lon), aproximado:false }; }
-    } catch(e){}
-  }
+
+  // 3) Fallback formato livre via Apps Script (igual à versão original)
   try {
-    const r1 = await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=1&lat=-19.92&lon=-43.94');
-    if(r1.ok){ const d1 = await r1.json(), c = d1?.features?.[0]?.geometry?.coordinates; if(c?.length>=2) return { lat:parseFloat(c[1]), lng:parseFloat(c[0]), aproximado:false }; }
+    const r3 = await apiOnce('geocodificarEndereco', { endereco: qCompleta }, 12000);
+    if(r3?.[0]?.lat) return { lat: parseFloat(r3[0].lat), lng: parseFloat(r3[0].lon), aproximado: false };
   } catch(e){}
-  try {
-    const r3 = await apiOnce('geocodificarEndereco', { endereco: q }, 12000);
-    if(r3?.[0]?.lat) return { lat:parseFloat(r3[0].lat), lng:parseFloat(r3[0].lon), aproximado:false };
-  } catch(e){}
+
   return null;
 }
 
@@ -1181,14 +1091,10 @@ async function renderizarPinosMapa(lista){
       const aproxBairro = coordAproximadaBairro(im.bairro, cod);
       if(aproxBairro) criarOuAtualizarPino(im, aproxBairro, bounds);
       const ruaLimpa = limparRuaGeo(im.rua), num = String(im.numero||'').trim(), bai = String(im.bairro||'').trim();
-      if(!unicosParaGeo.has(ch)){
-        unicosParaGeo.set(ch, {
-          ims: [], ruaLimpa, num, bai,
-          qExato: ruaLimpa ? [ruaLimpa, num].filter(Boolean).join(', ') + (bai ? `, ${bai}` : '') + ', Minas Gerais, Brasil' : '',
-          qRua: ruaLimpa ? `${ruaLimpa}, ${bai}, Minas Gerais, Brasil` : ''
-        });
+      if(ruaLimpa && !unicosParaGeo.has(ch)){
+        unicosParaGeo.set(ch, { ims: [], ruaLimpa, num, bai });
       }
-      unicosParaGeo.get(ch).ims.push(im);
+      if(unicosParaGeo.has(ch)) unicosParaGeo.get(ch).ims.push(im);
     }
   });
 
@@ -1202,8 +1108,11 @@ async function renderizarPinosMapa(lista){
   atualizarPillMapa(validos.length, ` · localizando ${faltantes.length}...`);
   for(const item of faltantes){
     if(sessionId !== _mapaSessionId) return;
-    let achou = item.qExato ? await geocodificarComChave(item.qExato, item.ruaLimpa, item.num, item.bai) : null;
-    if(!achou && item.qRua){ achou = await geocodificarComChave(item.qRua, item.ruaLimpa, '', item.bai); if(achou) achou.aproximado = true; }
+    let achou = await geocodificarGratuito(item.ruaLimpa, item.num, item.bai);
+    if(!achou && item.num){
+      achou = await geocodificarGratuito(item.ruaLimpa, '', item.bai);
+      if(achou) achou.aproximado = true;
+    }
     if(sessionId !== _mapaSessionId) return;
 
     if(achou){
@@ -1215,7 +1124,6 @@ async function renderizarPinosMapa(lista){
       cache[item.chave] = { _naoEncontrado:true, _ts:Date.now() };
     }
     try{ localStorage.setItem(STORAGE_KEY_MAPA_CACHE, JSON.stringify(cache)); }catch(e){}
-    await new Promise(r=>setTimeout(r, 150));
   }
   if(sessionId === _mapaSessionId) atualizarPillMapa(validos.length);
 }
@@ -1228,7 +1136,7 @@ function criarOuAtualizarPino(im, coord, bounds){
   const img = im.imagem || 'https://via.placeholder.com/200x150';
   marker.bindPopup(`
     <div style="font-family:var(--font);width:225px;">
-      ${coord.aproximado?'<div style="background:#fef3c7;color:#92400e;padding:3px;border-radius:4px;font-size:10px;margin-bottom:5px;font-weight:bold;text-align:center;">⚠️ Aproximado (configure chave em Precisão Mapa)</div>':''}
+      ${coord.aproximado?'<div style="background:#fef3c7;color:#92400e;padding:3px;border-radius:4px;font-size:10px;margin-bottom:5px;font-weight:bold;text-align:center;">⚠️ Localização Aproximada</div>':''}
       <img src="${esc(img)}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:6px;cursor:pointer;" onclick="abrirFotoModal('${esc(img)}','${esc(im.titulo)}')">
       <b style="font-size:.82rem;display:block;margin-bottom:3px;">${esc(im.titulo||'Imóvel')}</b>
       <span style="color:var(--success-bright);font-weight:800;font-size:.98rem;display:block;margin-bottom:6px;">${esc(formatarMoeda(im.preco))}</span>
@@ -1364,9 +1272,7 @@ async function aplicarFiltrosAvancados(){
 function fecharAvisoFiltro(){ $('avisoFiltroBackdrop').classList.remove('show'); }
 function voltarParaFiltros(){ fecharAvisoFiltro(); abrirModalFiltro(); }
 
-/* =========================================================
-   MATCH / CLIENTES / PAINEL ADICIONAR IGUAL AO VITRINE-ADMIN
-========================================================= */
+/* MATCH / CLIENTES / PAINEL ADICIONAR */
 async function carregarContagensClientes(){ try{const r=await api('contarClientesPorImovel',{senha:SENHA_ADMIN}); if(r.ok&&r.data){state._clientesPorImovel=r.data; atualizarBadgesClientes();}}catch(e){} }
 function atualizarBadgesClientes(){ document.querySelectorAll('.card[data-codigo]').forEach(card=>{const n=state._clientesPorImovel[card.getAttribute('data-codigo')]||0, b=card.querySelector('.btn-clientes'); if(b&&n>0)b.innerHTML=`Clientes <span class="count-badge">${n}</span>`;}); }
 function calcularHashBase(){ return state.imoveisBrutos.length+'-'+state.clientes.length; }
@@ -1531,4 +1437,5 @@ document.addEventListener('DOMContentLoaded', ()=>{
 </script>
 </body>
 </html>
+
  
