@@ -43,7 +43,7 @@
   .toast-loading .spinner{ width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:girar .8s linear infinite; }
 
   /* HEADER */
-  header.app-header{ background:#4c1d95; color:#fff; padding:8px 16px; box-shadow:0 2px 6px rgba(0,0,0,.2); position:sticky; top:0; z-index:200; }
+  header.app-header{ background:#4c1d95; color:#fff; padding:8px 14px; box-shadow:0 2px 6px rgba(0,0,0,.2); position:sticky; top:0; z-index:200; }
   .header-inner{ max-width:1800px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:40px; }
   .brand{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
   .brand-icon{ width:30px; height:30px; background:#fff; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:.68rem; color:var(--orange); font-weight:800; }
@@ -59,6 +59,8 @@
   .btn-header.limpar-filtro{ color:#fecaca; border-color:rgba(254,202,202,.4); background:rgba(254,202,202,.08); }
   .btn-header.filtro-avancado{ color:#fff; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.25); }
   .btn-header.filtro-avancado.tem-filtro{ background:#fff; color:#4c1d95; }
+  .btn-header.mapa-cfg{ color:#bae6fd; border-color:rgba(186,230,253,.35); }
+  .btn-header.mapa-cfg.ok{ color:#86efac; border-color:rgba(74,222,128,.5); background:rgba(34,197,94,.16); }
   .btn-header .badge-filtro{ background:var(--orange); color:#fff; padding:1px 5px; border-radius:10px; font-size:.6rem; display:none; }
   .btn-header.tem-filtro .badge-filtro{ display:inline-block; }
 
@@ -74,8 +76,8 @@
   .bs-label{ flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .bs-vazio{ padding:14px 10px; text-align:center; color:var(--muted); font-size:.78rem; }
   @media(max-width:640px){ .busca-header-dropdown{ position:fixed; top:56px; left:8px; right:8px; width:auto; } }
-  @media(max-width:900px){ .brand-text{ display:none; } }
-  @media(max-width:640px){ header.app-header{ padding:6px 8px; } .btn-header{ padding:6px 8px; font-size:.66rem; gap:2px; } .btn-header .lbl-txt{ display:none; } }
+  @media(max-width:980px){ .brand-text{ display:none; } }
+  @media(max-width:680px){ header.app-header{ padding:6px 8px; } .btn-header{ padding:6px 8px; font-size:.66rem; gap:2px; } .btn-header .lbl-txt{ display:none; } }
 
   /* TOPBAR */
   .topbar{ background:#fff; border-bottom:1px solid var(--border); position:sticky; top:56px; z-index:150; box-shadow:var(--shadow-xs); }
@@ -254,7 +256,7 @@
   .btn-match-action{ width:34px; height:34px; border-radius:50%; border:none; cursor:pointer; font-weight:800; }
   .btn-send{ background:var(--purple-soft); color:var(--purple); } .btn-discard{ background:var(--bg-alt); }
 
-  /* ADMIN PANEL (IDÊNTICO AO VITRINE-ADMIN COM CORRETOR HUGO/CAROL) */
+  /* ADMIN PANEL */
   .admin-panel{ background:#fff; border-radius:var(--radius-lg); box-shadow:var(--shadow-xl); position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:calc(100vw - 24px); max-width:1240px; max-height:calc(100vh - 30px); overflow-y:auto; z-index:1500; border:1px solid var(--border); display:none; }
   .admin-panel.show{ display:block; }
   .admin-panel-header{ position:sticky; top:0; z-index:5; background:#fff; padding:10px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
@@ -277,7 +279,7 @@
   input, textarea, select{ width:100%; padding:9px 11px; border:1px solid var(--border-strong); border-radius:var(--radius-sm); font-size:.86rem; font-family:inherit; background:#fff; }
   label{ display:block; font-size:.72rem; font-weight:600; margin-bottom:4px; color:var(--text-soft); text-transform:uppercase; }
   label .req{ color:var(--danger); }
-  .btn-buscar-entrada-inline{ background:var(--primary-soft); color:var(--primary); border:1px solid var(--border-strong); padding:9px 12px; border-radius:var(--radius-sm); font-size:.8rem; font-weight:700; cursor:pointer; height:38px; white-space:nowrap; }
+  .btn-buscar-entrada-inline{ background:var(--primary-soft); color:var(--primary); border:1px solid var(--border-strong); padding:9px 12px; border-radius:var(--radius-sm); font-size:.8rem; font-weight:700; cursor:pointer; height:38px; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; }
   .btn-buscar-entrada-inline:disabled{ opacity:.5; cursor:not-allowed; }
   .chave-composer{ border:1px solid var(--border-strong); border-radius:var(--radius-sm); overflow:hidden; }
   .chave-locked{ background:#f1f5f9; padding:6px 12px; border-bottom:1px dashed var(--border-strong); font-family:var(--mono); font-size:.76rem; display:flex; flex-direction:column; gap:2px; }
@@ -342,6 +344,10 @@
         <span class="lbl-txt">Filtros</span>
         <span class="badge-filtro" id="badgeFiltrosAtivos">0</span>
       </button>
+      <button class="btn-header mapa-cfg" id="btnMapaConfig" onclick="abrirModalMapaConfig()" title="Configurar precisão do mapa (Google / HERE)">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span class="lbl-txt">Precisão Mapa</span>
+      </button>
       <button class="btn-header add" onclick="abrirPainelNovoImovel()" title="Adicionar imóvel">
         <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span class="lbl-txt">Adicionar</span>
@@ -388,12 +394,12 @@
     <div class="grid" id="grid" data-cols="5"></div>
     <div class="empty-state hidden" id="emptyState">
       <h3>Nenhum imóvel exibido</h3>
-      <p>Use a lupa ou o botão <b>Filtros</b> para buscar exatamente o que o seu cliente precisa.</p>
+      <p>Use a lupa ou o botão <b>Filtros</b> para buscar exatamente o que o seu cliente precisa. O mapa e a lista só exibem o que você filtrar.</p>
     </div>
     <div class="mapa-container" id="mapaContainer">
       <div class="mapa-sidebar" id="mapaSidebar"></div>
       <div class="mapa-view" id="mapaView"></div>
-      <div class="mapa-status-pill hidden" id="mapaStatusPill">📍 Aplique um filtro para ver imóveis no mapa</div>
+      <div class="mapa-status-pill" id="mapaStatusPill">📍 Aplique um filtro para ver imóveis no mapa</div>
       <button class="mapa-voltar-btn" id="mapaVoltarBtn" onclick="toggleVisualizacaoMobile()">← Cards</button>
       <button class="mapa-filtro-btn" id="mapaFiltroBtn" onclick="abrirModalFiltro()" title="Filtros">
         <svg class="ico ico-lg" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
@@ -410,7 +416,42 @@
   <span id="cestaCount">0</span> Imóveis · Clonar
 </button>
 
-<!-- MODAIS -->
+<!-- MODAL CONFIGURAÇÃO DO MAPA PRECISO -->
+<div class="modal-backdrop" id="modalMapaConfig" onclick="if(event.target===this) fecharModalMapaConfig()">
+  <div class="modal" style="max-width:540px;">
+    <button class="modal-close" onclick="fecharModalMapaConfig()">✕</button>
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24" style="stroke:var(--purple);"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Precisão Real do Mapa
+    </h2>
+    <p class="sub">Para localizar a porta exata dos prédios em BH/Região (sem cair em pino aproximado), configure uma chave gratuita de Geocodificação abaixo.</p>
+
+    <div class="filtro-grupo">
+      <label>Provedor Profissional</label>
+      <select id="cfgMapaProvider">
+        <option value="google">Google Maps Geocoding API (10.000/mês grátis — precisão máxima)</option>
+        <option value="here">HERE Geocoding API (30.000+/mês grátis — sem cartão)</option>
+        <option value="locationiq">LocationIQ (5.000/dia grátis — sem cartão)</option>
+      </select>
+    </div>
+
+    <div class="filtro-grupo">
+      <label>Chave da API (API Key)</label>
+      <input type="text" id="cfgMapaKey" placeholder="Cole sua API Key aqui...">
+    </div>
+
+    <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.76rem;color:var(--text-soft);line-height:1.5;margin-bottom:14px;">
+      💡 <strong>Dica:</strong> As coordenadas encontradas ficam salvas em cache para não gastar requisições repetidas. Se você acabou de adicionar uma chave, clique em <strong>"Limpar cache antigo"</strong> para re-localizar com precisão exata!
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-purple" style="flex:1;" onclick="salvarMapaConfig()">Salvar chave</button>
+      <button class="btn btn-ghost" onclick="limparCacheCoordenadas()">Limpar cache antigo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MATCH -->
 <div class="modal-backdrop" id="matchModalBackdrop" onclick="if(event.target===this) fecharModalMatch()">
   <div class="modal modal-match">
     <div class="modal-match-header">
@@ -422,14 +463,18 @@
   </div>
 </div>
 
+<!-- MODAL FILTRO -->
 <div class="modal-backdrop" id="modalFiltro">
   <div class="modal">
     <button class="modal-close" onclick="fecharModalFiltro()">✕</button>
     <h2><svg class="ico" viewBox="0 0 24 24" style="stroke:var(--purple);"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Filtro Avançado</h2>
-    <p class="sub">Combine os filtros e clique em <b>Buscar imóveis</b>. O mapa mostrará apenas os imóveis filtrados.</p>
+    <p class="sub">Selecione um cliente para ver imediatamente os compatíveis, ou combine filtros abaixo.</p>
 
     <div class="secao-titulo">👤 Compatíveis com um cliente (Match)</div>
-    <div class="filtro-grupo"><select id="filtroClienteMatch"><option value="">Qualquer cliente</option></select></div>
+    <div class="filtro-grupo">
+      <select id="filtroClienteMatch" onchange="onSelecionarClienteMatch(this.value)"><option value="">Qualquer cliente</option></select>
+      <div id="matchClienteFeedback" style="font-size:.76rem;color:var(--text-soft);margin-top:2px;"></div>
+    </div>
 
     <div class="secao-titulo">🏠 Tipo de imóvel</div>
     <div class="chips-wrap" id="chipsTipoImovel">
@@ -521,6 +566,7 @@
   </div>
 </div>
 
+<!-- MODAL CLONAR -->
 <div class="modal-backdrop" id="clonarModalBackdrop" onclick="if(event.target===this) fecharClonarModal()">
   <div class="modal" style="max-width:560px;">
     <button class="modal-close" onclick="fecharClonarModal()">✕</button>
@@ -531,18 +577,16 @@
   </div>
 </div>
 
-<!-- PAINEL ADICIONAR / EDITAR IGUAL AO VITRINE-ADMIN (COM CLIENTE OPCIONAL E CORRETOR HUGO/CAROL) -->
+<!-- PAINEL ADICIONAR / EDITAR IGUAL AO VITRINE-ADMIN -->
 <div class="admin-panel" id="adminPanel">
   <div class="admin-panel-header">
     <h3 id="adminPanelTitle">Adicionar imóvel</h3>
-    <button class="close-x" onclick="fecharPainelImovel()">
-      <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
+    <button class="close-x" onclick="fecharPainelImovel()"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <div class="admin-panel-inner">
     <input type="hidden" id="editingId">
     <div id="clienteFieldWrap" style="margin-bottom:10px;">
-      <label>Cliente dono <span style="font-weight:500;color:var(--muted);">(opcional — deixe vazio para salvar só no catálogo geral)</span></label>
+      <label>Cliente dono <span style="font-weight:500;color:var(--muted);">(opcional — deixe vazio para salvar sem cliente vinculado)</span></label>
       <input type="text" id="adCliente" list="listaClientesDatalist" placeholder="Digite o nome ou telefone se quiser vincular..." autocomplete="off" oninput="validarBotaoSalvar()">
       <datalist id="listaClientesDatalist"></datalist>
     </div>
@@ -572,30 +616,10 @@
 
     <div class="form-row-bairro-tipo">
       <div><label>Bairro <span class="req">*</span></label><input type="text" id="adBairro" placeholder="Bairro" oninput="validarBotaoSalvar()"></div>
-      <div>
-        <label>Suítes <span class="req">*</span></label>
-        <select id="adSuites" onchange="validarBotaoSalvar()">
-          <option value="">— Selecione —</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option>
-        </select>
-      </div>
-      <div>
-        <label>Vaga <span class="req">*</span></label>
-        <select id="adVaga" onchange="validarBotaoSalvar()">
-          <option value="">— Selecione —</option><option value="Livre 100%">Livre 100%</option><option value="Parcial (Linha)">Parcial (Linha)</option><option value="Presa (depende 3º)">Presa (depende 3º)</option><option value="Livre + Parcial (linha)">Livre + Parcial (linha)</option><option value="Livre + Presa">Livre + Presa</option><option value="Estacionamento">Estacionamento</option><option value="Não Sei">Não Sei</option>
-        </select>
-      </div>
-      <div>
-        <label>Elevador <span class="req">*</span></label>
-        <select id="adElevador" onchange="validarBotaoSalvar()">
-          <option value="">— Selecione —</option><option value="Sim">Sim</option><option value="Não">Não</option>
-        </select>
-      </div>
-      <div>
-        <label>Tipo de imóvel <span class="req">*</span></label>
-        <select id="adTipo" onchange="onTipoChange(this)">
-          <option value="">— Selecione —</option><option value="Apartamento Padrão">Apartamento Padrão</option><option value="Cobertura">Cobertura</option><option value="Área Privativa">Área Privativa</option><option value="Casa">Casa</option>
-        </select>
-      </div>
+      <div><label>Suítes <span class="req">*</span></label><select id="adSuites" onchange="validarBotaoSalvar()"><option value="">— Selecione —</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option></select></div>
+      <div><label>Vaga <span class="req">*</span></label><select id="adVaga" onchange="validarBotaoSalvar()"><option value="">— Selecione —</option><option value="Livre 100%">Livre 100%</option><option value="Parcial (Linha)">Parcial (Linha)</option><option value="Presa (depende 3º)">Presa (depende 3º)</option><option value="Livre + Parcial (linha)">Livre + Parcial (linha)</option><option value="Livre + Presa">Livre + Presa</option><option value="Estacionamento">Estacionamento</option><option value="Não Sei">Não Sei</option></select></div>
+      <div><label>Elevador <span class="req">*</span></label><select id="adElevador" onchange="validarBotaoSalvar()"><option value="">— Selecione —</option><option value="Sim">Sim</option><option value="Não">Não</option></select></div>
+      <div><label>Tipo de imóvel <span class="req">*</span></label><select id="adTipo" onchange="onTipoChange(this)"><option value="">— Selecione —</option><option value="Apartamento Padrão">Apartamento Padrão</option><option value="Cobertura">Cobertura</option><option value="Área Privativa">Área Privativa</option><option value="Casa">Casa</option></select></div>
     </div>
 
     <div class="form-row-img-desc">
@@ -651,38 +675,44 @@
 <div class="aviso-filtro-backdrop" id="avisoFiltroBackdrop"><div class="aviso-filtro-modal"><h3>Nenhum filtro ativado</h3><p style="margin-top:8px;color:var(--text-soft);font-size:.86rem;">Selecione ao menos um filtro para buscar imóveis.</p><div class="acoes"><button class="btn-fechar" onclick="fecharAvisoFiltro()">Fechar</button><button class="btn-voltar" onclick="voltarParaFiltros()">Voltar e filtrar</button></div></div></div>
 <div class="toast" id="toast"></div>
 
+
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbzuCjg_5ZJDMWWKmjYp1ThW34iWS0YouviWFdiMGx8W3yApv0F1fdUcjeZdjm0s6Mg/exec';
 const BUSCAR_BASE = 'https://corretor.quintoandar.com.br/informacoes-de-entrada';
 const TIMEOUT_API = 90000;
 const SENHA_ADMIN = new URLSearchParams(location.search).get('senha') || '';
-const STORAGE_KEY_COLS = 'catalogo_geral_cols', STORAGE_KEY_MATCH_CACHE = 'catalogo_match_cache_v2', STORAGE_KEY_MATCH_HASH = 'catalogo_match_hash_v2';
-const STORAGE_KEY_FILTROS = 'catalogo_geral_filtros_v1', STORAGE_KEY_MAPA_CACHE = 'coordenadas_imoveis_cache_v3', STORAGE_KEY_IMOVEIS_ATIVOS = 'catalogo_ativos_cache';
+const STORAGE_KEY_COLS = 'catalogo_geral_cols';
+const STORAGE_KEY_MATCH_CACHE = 'catalogo_match_cache_v2';
+const STORAGE_KEY_MATCH_HASH = 'catalogo_match_hash_v2';
+const STORAGE_KEY_FILTROS = 'catalogo_geral_filtros_v1';
+const STORAGE_KEY_MAPA_CACHE = 'coordenadas_imoveis_cache_v3';
+const STORAGE_KEY_MAPA_CFG = 'catalogo_mapa_cfg_v1';
+const STORAGE_KEY_IMOVEIS_ATIVOS = 'catalogo_ativos_cache';
+const STORAGE_KEY_CLIENTES_CACHE = 'catalogo_clientes_cache_v1';
 const PRECO_MAX_SLIDER = 2000000, PRECO_STEP = 10000;
 const FINAIS_LINK = { 'Hugo': 'HugoFelipePereiraRibeiro-3M2K', 'Carolina': 'CarolinaLima-ZADT' };
 
 let mapaLeaflet = null, marcadoresLayer = null, _syncTimer = null, _syncEmAndamento = false, _mapaSessionId = 0;
 const dicionarioPinos = {};
 
-/* Coordenadas aproximadas dos principais bairros de BH/Região para plotagem instantânea enquanto busca a rua exata */
 const COORD_BAIRROS = {
   'savassi':[-19.9367,-43.9344],'lourdes':[-19.9292,-43.9436],'funcionarios':[-19.9325,-43.9278],'centro':[-19.9191,-43.9386],
   'serra':[-19.9394,-43.9178],'anchieta':[-19.9436,-43.9233],'sion':[-19.9469,-43.9306],'carmo':[-19.9411,-43.9322],
   'cruzeiro':[-19.9433,-43.9208],'mangabeiras':[-19.9508,-43.9114],'belvedere':[-19.9739,-43.9442],'buritis':[-19.9692,-43.9639],
-  'estoril':[-19.9631,-43.9569],'gutierrez':[-19.9372,-43.9522],'grajaú':[-19.9394,-43.9589],'grajau':[-19.9394,-43.9589],
-  'luxemburgo':[-19.9453,-43.9489],'cidade jardim':[-19.9369,-43.9472],'santo antonio':[-19.9403,-43.9431],'sao pedro':[-19.9428,-43.9364],
-  'santo agostinho':[-19.9278,-43.9486],'barro preto':[-19.9219,-43.9497],'prado':[-19.9258,-43.9608],'calafate':[-19.9231,-43.9686],
-  'carlos prates':[-19.9142,-43.9597],'padre eustaquio':[-19.9119,-43.9708],'caicara':[-19.8986,-43.9647],'nova suica':[-19.9347,-43.9722],
-  'nova granada':[-19.9428,-43.9694],'barroca':[-19.9325,-43.9592],'alto barroca':[-19.9364,-43.9636],'palmeiras':[-19.9733,-43.9736],
-  'santa efigenia':[-19.9247,-43.9197],'floresta':[-19.9144,-43.9272],'santa tereza':[-19.9153,-43.9139],'horto':[-19.9103,-43.9044],
-  'sagrada familia':[-19.9039,-43.9186],'cidade nova':[-19.8944,-43.9244],'uniao':[-19.8878,-43.9261],'ipiranga':[-19.8819,-43.9264],
-  'palmares':[-19.8806,-43.9325],'nova floresta':[-19.8958,-43.9317],'silveira':[-19.8911,-43.9339],'colegio batista':[-19.9083,-43.9308],
-  'santa lucia':[-19.9547,-43.9403],'sao bento':[-19.9583,-43.9494],'vila paris':[-19.9464,-43.9436],'sao lucas':[-19.9328,-43.9178],
-  'ouro preto':[-19.8744,-43.9814],'castelo':[-19.8825,-44.0008],'pampulha':[-19.8517,-43.9722],'paqueta':[-19.8694,-43.9917],
-  'itapoa':[-19.8408,-43.9561],'santa amelia':[-19.8394,-43.9731],'planalto':[-19.8342,-43.9522],'jaragua':[-19.8639,-43.9508],
-  'dona clara':[-19.8564,-43.9453],'sao luiz':[-19.8614,-43.9631],'bandeirantes':[-19.8569,-43.9889],'santa brancabh':[-19.8389,-43.9647],
-  'santa branca':[-19.8389,-43.9647],'manacas':[-19.8928,-43.9994],'alipio de melo':[-19.8922,-43.9919],'serrano':[-19.8883,-44.0108],
-  'barreiro':[-19.9744,-44.0189],'eldorado':[-19.9406,-44.0358],'cabral':[-19.8994,-44.0378],'vila da serra':[-19.9803,-43.9453]
+  'estoril':[-19.9631,-43.9569],'gutierrez':[-19.9372,-43.9522],'grajau':[-19.9394,-43.9589],'luxemburgo':[-19.9453,-43.9489],
+  'cidade jardim':[-19.9369,-43.9472],'santo antonio':[-19.9403,-43.9431],'sao pedro':[-19.9428,-43.9364],'santo agostinho':[-19.9278,-43.9486],
+  'barro preto':[-19.9219,-43.9497],'prado':[-19.9258,-43.9608],'calafate':[-19.9231,-43.9686],'carlos prates':[-19.9142,-43.9597],
+  'padre eustaquio':[-19.9119,-43.9708],'caicara':[-19.8986,-43.9647],'nova suica':[-19.9347,-43.9722],'nova granada':[-19.9428,-43.9694],
+  'barroca':[-19.9325,-43.9592],'alto barroca':[-19.9364,-43.9636],'palmeiras':[-19.9733,-43.9736],'santa efigenia':[-19.9247,-43.9197],
+  'floresta':[-19.9144,-43.9272],'santa tereza':[-19.9153,-43.9139],'horto':[-19.9103,-43.9044],'sagrada familia':[-19.9039,-43.9186],
+  'cidade nova':[-19.8944,-43.9244],'uniao':[-19.8878,-43.9261],'ipiranga':[-19.8819,-43.9264],'palmares':[-19.8806,-43.9325],
+  'nova floresta':[-19.8958,-43.9317],'silveira':[-19.8911,-43.9339],'colegio batista':[-19.9083,-43.9308],'santa lucia':[-19.9547,-43.9403],
+  'sao bento':[-19.9583,-43.9494],'vila paris':[-19.9464,-43.9436],'sao lucas':[-19.9328,-43.9178],'ouro preto':[-19.8744,-43.9814],
+  'castelo':[-19.8825,-44.0008],'pampulha':[-19.8517,-43.9722],'paqueta':[-19.8694,-43.9917],'itapoa':[-19.8408,-43.9561],
+  'santa amelia':[-19.8394,-43.9731],'planalto':[-19.8342,-43.9522],'jaragua':[-19.8639,-43.9508],'dona clara':[-19.8564,-43.9453],
+  'sao luiz':[-19.8614,-43.9631],'bandeirantes':[-19.8569,-43.9889],'santa branca':[-19.8389,-43.9647],'manacas':[-19.8928,-43.9994],
+  'alipio de melo':[-19.8922,-43.9919],'serrano':[-19.8883,-44.0108],'barreiro':[-19.9744,-44.0189],'eldorado':[-19.9406,-44.0358],
+  'cabral':[-19.8994,-44.0378],'vila da serra':[-19.9803,-43.9453]
 };
 
 const REGIOES_BH = {
@@ -754,6 +784,8 @@ function salvarFiltrosLocal(){ try{localStorage.setItem(STORAGE_KEY_FILTROS,JSON
 function carregarFiltrosLocal(){ try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY_FILTROS)||'null'); if(!p)return; if(p.filtros)state._filtrosAvancados={...state._filtrosAvancados,...p.filtros}; if(p.filtroStatus)state.filtroStatus=p.filtroStatus; if(p.buscaTexto)state.buscaTexto=p.buscaTexto;}catch(e){} }
 function salvarImoveisCacheLocal(l){ try{localStorage.setItem(STORAGE_KEY_IMOVEIS_ATIVOS,JSON.stringify(l));}catch(e){} }
 function carregarImoveisCacheLocal(){ try{return JSON.parse(localStorage.getItem(STORAGE_KEY_IMOVEIS_ATIVOS)||'[]');}catch(e){return [];} }
+function salvarClientesCache(l){ try{localStorage.setItem(STORAGE_KEY_CLIENTES_CACHE,JSON.stringify(l));}catch(e){} }
+function carregarClientesCache(){ try{return JSON.parse(localStorage.getItem(STORAGE_KEY_CLIENTES_CACHE)||'[]');}catch(e){return [];} }
 
 async function apiOnce(action, params, timeoutMs){
   const qs = new URLSearchParams({ action, ...params, _t: Date.now() }).toString();
@@ -766,12 +798,34 @@ async function api(action, params={}, timeoutMs=TIMEOUT_API, retries=1){
   return { ok:false, error:'Falha: '+last.message };
 }
 
+/* CONFIG MAPA PRECISO */
+function lerMapaCfg(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY_MAPA_CFG)||'{"provider":"google","key":""}'); }catch(e){ return {provider:'google',key:''}; } }
+function atualizarBotaoMapaCfg(){ const cfg = lerMapaCfg(); $('btnMapaConfig')?.classList.toggle('ok', !!(cfg.key && cfg.key.trim())); }
+function abrirModalMapaConfig(){ const cfg=lerMapaCfg(); $('cfgMapaProvider').value=cfg.provider||'google'; $('cfgMapaKey').value=cfg.key||''; $('modalMapaConfig').classList.add('show'); }
+function fecharModalMapaConfig(){ $('modalMapaConfig').classList.remove('show'); }
+function salvarMapaConfig(){
+  const cfg = { provider: $('cfgMapaProvider').value, key: $('cfgMapaKey').value.trim() };
+  localStorage.setItem(STORAGE_KEY_MAPA_CFG, JSON.stringify(cfg));
+  atualizarBotaoMapaCfg(); fecharModalMapaConfig();
+  toast(cfg.key ? 'Chave salva! Re-localizando mapa...' : 'Chave removida (usando OSM padrão).', 'success');
+  if(document.querySelector('.container').classList.contains('modo-mapa-ativo')) renderizarPinosMapa(state.imoveis);
+}
+function limparCacheCoordenadas(){
+  localStorage.removeItem(STORAGE_KEY_MAPA_CACHE);
+  toast('Cache de coordenadas limpo!', 'success');
+  if(document.querySelector('.container').classList.contains('modo-mapa-ativo')) renderizarPinosMapa(state.imoveis);
+}
+
 /* INIT */
 (async function init(){
   if(!SENHA_ADMIN){ $('erroView').classList.remove('hidden'); return; }
   carregarFiltrosLocal();
+  atualizarBotaoMapaCfg();
   const cacheIm = carregarImoveisCacheLocal();
   if(cacheIm.length){ state.imoveisBrutos = cacheIm; popularFiltros(); atualizarContadores(cacheIm); }
+  const cacheCli = carregarClientesCache();
+  if(cacheCli.length){ state.clientes = cacheCli; preencherDatalistClientes(); popularSelectClientesMatch(); }
+
   $('conteudoView').classList.remove('hidden');
   if(state.buscaTexto && $('buscaRapidaPC')) $('buscaRapidaPC').value = state.buscaTexto;
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active', b.dataset.filter===state.filtroStatus));
@@ -788,13 +842,26 @@ async function api(action, params={}, timeoutMs=TIMEOUT_API, retries=1){
 })();
 
 function preencherDatalistClientes(){ const dl=$('listaClientesDatalist'); if(dl) dl.innerHTML=[...state.clientes].sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR')).map(c=>`<option value="${esc(c.nome)} - ${esc(fmtTel(c.telefone))}" data-tel="${esc(normalizaTel(c.telefone))}"></option>`).join(''); }
-function popularSelectClientesMatch(){ const s=$('filtroClienteMatch'); if(!s) return; s.innerHTML='<option value="">Qualquer cliente</option>'+[...state.clientes].filter(c=>String(c.inativo||'').toLowerCase()!=='sim').sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR')).map(c=>`<option value="${esc(normalizaTel(c.telefone))}">${esc(c.nome||'Sem nome')} · ${esc(fmtTel(c.telefone))}</option>`).join(''); s.value=state.filtroCliente||''; }
+function popularSelectClientesMatch(){
+  const s=$('filtroClienteMatch'); if(!s) return;
+  const atual = state.filtroCliente || s.value || '';
+  if(!state.clientes.length){ s.innerHTML='<option value="">Qualquer cliente (carregando...)</option>'; return; }
+  s.innerHTML='<option value="">Qualquer cliente</option>'+[...state.clientes].filter(c=>String(c.inativo||'').toLowerCase()!=='sim').sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR')).map(c=>`<option value="${esc(normalizaTel(c.telefone))}">${esc(c.nome||'Sem nome')} · ${esc(fmtTel(c.telefone))}</option>`).join('');
+  s.value = atual;
+}
+
+async function carregarClientesRapido(){
+  try {
+    const rc = await api('listarClientes', { senha: SENHA_ADMIN });
+    if(rc.ok && rc.data){ state.clientes = rc.data; salvarClientesCache(rc.data); preencherDatalistClientes(); popularSelectClientesMatch(); }
+  } catch(e){}
+}
 
 async function carregarTudo(sil=false){
   if(!sil) toastLoading(true,'Atualizando base...');
-  const [ri,rc,rr] = await Promise.all([api('listarImoveisGeral',{senha:SENHA_ADMIN}), api('listarClientes',{senha:SENHA_ADMIN}), api('listarCorretores',{senha:SENHA_ADMIN})]);
+  carregarClientesRapido();
+  const [ri,rr] = await Promise.all([api('listarImoveisGeral',{senha:SENHA_ADMIN}), api('listarCorretores',{senha:SENHA_ADMIN})]);
   if(ri.ok && ri.data){ state.imoveisBrutos=ri.data; salvarImoveisCacheLocal(ri.data); }
-  if(rc.ok && rc.data) state.clientes=rc.data;
   if(rr.ok && rr.data) state.corretores=rr.data;
   popularFiltros(); preencherDatalistClientes(); popularSelectClientesMatch();
   $('statusBaseTexto').textContent = `${state.imoveisBrutos.length} imóveis na base`;
@@ -804,21 +871,73 @@ async function carregarTudo(sil=false){
 }
 function forcarAtualizacaoTotal(){
   $('btnAtualizarHeader')?.classList.add('girando');
-  localStorage.removeItem(STORAGE_KEY_IMOVEIS_ATIVOS); localStorage.removeItem(STORAGE_KEY_MATCH_HASH); state._matchesCache={};
+  localStorage.removeItem(STORAGE_KEY_IMOVEIS_ATIVOS); localStorage.removeItem(STORAGE_KEY_CLIENTES_CACHE); localStorage.removeItem(STORAGE_KEY_MATCH_HASH);
+  state._matchesCache={};
   carregarTudo().then(()=>$('btnAtualizarHeader')?.classList.remove('girando'));
 }
 async function sincronizarSilenciosamente(){
   if(_syncEmAndamento || !SENHA_ADMIN) return; _syncEmAndamento = true;
   try {
-    const [ri,rc,rr] = await Promise.all([api('listarImoveisGeral',{senha:SENHA_ADMIN}), api('listarClientes',{senha:SENHA_ADMIN}), api('listarCorretores',{senha:SENHA_ADMIN})]);
+    carregarClientesRapido();
+    const [ri,rr] = await Promise.all([api('listarImoveisGeral',{senha:SENHA_ADMIN}), api('listarCorretores',{senha:SENHA_ADMIN})]);
     if(!ri.ok){ if(!state.imoveisBrutos.length) toast(ri.error||'Falha ao conectar à base','error'); return; }
-    if(rc.ok && rc.data){ state.clientes=rc.data; preencherDatalistClientes(); popularSelectClientesMatch(); }
     if(rr.ok && rr.data) state.corretores=rr.data;
     state.imoveisBrutos = ri.data || []; salvarImoveisCacheLocal(state.imoveisBrutos);
     popularFiltros(); atualizarContadores(state.imoveisBrutos);
     $('statusBaseTexto').textContent = `${state.imoveisBrutos.length} imóveis na base`;
     if(temFiltroAtivo()) aplicarFiltrosNaTela();
   } catch(e){} finally { _syncEmAndamento = false; }
+}
+
+/* =========================================================
+   SELEÇÃO IMEDIATA DE CLIENTE (MATCH)
+========================================================= */
+async function onSelecionarClienteMatch(tel){
+  const fb = $('matchClienteFeedback');
+  state.filtroCliente = tel || '';
+  if(!tel){
+    state.codigosMatchCliente = null;
+    if(fb) fb.textContent = '';
+    aplicarFiltrosNaTela();
+    return;
+  }
+  const cli = state.clientes.find(c => normalizaTel(c.telefone) === normalizaTel(tel));
+  const nomeCli = cli ? cli.nome : 'Cliente';
+  if(fb) fb.innerHTML = '⏳ Buscando imóveis compatíveis...';
+  toastLoading(true, `Buscando imóveis para ${nomeCli}...`);
+
+  const r = await api('listarMatchesDoCliente', { senha: SENHA_ADMIN, telefone: tel });
+  toastLoading(false);
+
+  if(!r.ok){
+    if(fb) fb.innerHTML = `<span style="color:var(--danger);">Erro ao buscar matches.</span>`;
+    return;
+  }
+  const matches = r.data || [];
+  if(!matches.length){
+    state.codigosMatchCliente = new Set();
+    if(fb) fb.innerHTML = `<span style="color:var(--warn);">⚠️ Nenhum imóvel compatível encontrado para <strong>${esc(nomeCli)}</strong> (verifique se já possui preferências cadastradas).</span>`;
+    toast('Nenhum imóvel compatível encontrado para este cliente.', 'error');
+    return;
+  }
+
+  // Limpa filtros antigos conflitantes para garantir que os imóveis do Match apareçam!
+  state._filtrosAvancados = { bairros:[], tipos:[], precoMin:null, precoMax:null, quartos:'', suites:'', vagasQtd:'', vagaTipos:[], elevador:'', andares:[], metragem:'', condominioMax:'', ordenacao:'recentes' };
+  state.buscaTexto = '';
+  if($('buscaRapidaPC')) $('buscaRapidaPC').value = '';
+  state.filtroStatus = 'pendente';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active', b.dataset.filter==='pendente'));
+
+  state.codigosMatchCliente = new Set(matches.map(m => String(m.codigo||'').trim()).filter(Boolean));
+  // Garante que qualquer match que não estava no cache local apareça também
+  const codsBrutos = new Set(state.imoveisBrutos.map(i => String(i.codigo||'').trim()));
+  matches.forEach(m => { if(m.codigo && !codsBrutos.has(String(m.codigo).trim())) state.imoveisBrutos.push(m); });
+
+  if(fb) fb.innerHTML = `<span style="color:var(--success-bright);font-weight:700;">✅ ${matches.length} imóveis compatíveis!</span>`;
+  salvarFiltrosLocal();
+  fecharModalFiltro();
+  aplicarFiltrosNaTela();
+  toast(`🎯 ${matches.length} imóveis compatíveis com ${nomeCli}!`, 'success');
 }
 
 function temFiltroAtivo(){
@@ -859,7 +978,10 @@ function renderizarBarraFiltrosAtivos(){
   const bar=$('activeFiltersBar'); if(!bar) return;
   const f=state._filtrosAvancados, chips=[];
   if(state.buscaTexto) chips.push(`<span class="af-chip" onclick="state.buscaTexto='';if($('buscaRapidaPC'))$('buscaRapidaPC').value='';salvarFiltrosLocal();aplicarFiltrosNaTela();">Busca: "${esc(state.buscaTexto)}" ✕</span>`);
-  if(state.filtroCliente) chips.push(`<span class="af-chip" onclick="state.filtroCliente='';state.codigosMatchCliente=null;aplicarFiltrosNaTela();">Match Cliente ✕</span>`);
+  if(state.filtroCliente){
+    const cli=state.clientes.find(c=>normalizaTel(c.telefone)===normalizaTel(state.filtroCliente));
+    chips.push(`<span class="af-chip" onclick="state.filtroCliente='';state.codigosMatchCliente=null;if($('filtroClienteMatch'))$('filtroClienteMatch').value='';aplicarFiltrosNaTela();">🎯 Match: ${esc(cli?cli.nome:'Cliente')} ✕</span>`);
+  }
   if(f.bairros?.length) chips.push(`<span class="af-chip" onclick="limparSelecaoBairros();aplicarFiltrosNaTela();">Bairros (${f.bairros.length}) ✕</span>`);
   if(f.tipos?.length) chips.push(`<span class="af-chip" onclick="state._filtrosAvancados.tipos=[];aplicarFiltrosNaTela();">Tipos (${f.tipos.length}) ✕</span>`);
   if(f.precoMin||f.precoMax) chips.push(`<span class="af-chip" onclick="state._filtrosAvancados.precoMin=null;state._filtrosAvancados.precoMax=null;aplicarFiltrosNaTela();">Faixa de Preço ✕</span>`);
@@ -873,7 +995,7 @@ function aplicarFiltrosNaTela(forcarVazio=false){
     $('contadorResultados')?.classList.add('hidden'); atualizarContadores(state.imoveisBrutos);
     if(mapaLeaflet && marcadoresLayer) marcadoresLayer.clearLayers();
     if($('mapaSidebar')) $('mapaSidebar').innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);font-size:.82rem;">Aplique um filtro para listar imóveis no mapa.</div>';
-    if($('mapaStatusPill')){ $('mapaStatusPill').textContent='📍 Aplique um filtro para ver imóveis no mapa'; $('mapaStatusPill').classList.remove('hidden'); }
+    if($('mapaStatusPill')) $('mapaStatusPill').textContent='📍 Aplique um filtro para ver imóveis no mapa';
     return;
   }
   state.imoveis = state.imoveisBrutos.filter(im=>{ try{return passarFiltrosAvancados(im);}catch(e){return true;} });
@@ -946,19 +1068,13 @@ function cardHTML(im){
 }
 
 /* =========================================================
-   MAPA — PINOS SVG PUROS + COORDENADAS DE BAIRROS + GEOCODING
+   MAPA — APENAS FILTRADOS + PRECISÃO GOOGLE / HERE / LOCATIONIQ / OSM
 ========================================================= */
 function criarIconePinSVG(aproximado){
-  const cor = aproximado ? '#f59e0b' : '#2563eb';
-  const simbolo = aproximado ? '?' : '●';
+  const cor = aproximado ? '#f59e0b' : '#2563eb', sim = aproximado ? '?' : '●';
   return L.divIcon({
     className: 'lr-svg-pin',
-    html: `<div style="position:relative;width:30px;height:38px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));">
-      <svg viewBox="0 0 30 38" width="30" height="38">
-        <path d="M15 1C7.3 1 1 7.3 1 15c0 10.5 14 22 14 22s14-11.5 14-22C29 7.3 22.7 1 15 1z" fill="${cor}" stroke="#ffffff" stroke-width="2.2"/>
-      </svg>
-      <span style="position:absolute;top:5px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:${aproximado?'14px':'10px'};font-family:sans-serif;">${simbolo}</span>
-    </div>`,
+    html: `<div style="position:relative;width:30px;height:38px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));"><svg viewBox="0 0 30 38" width="30" height="38"><path d="M15 1C7.3 1 1 7.3 1 15c0 10.5 14 22 14 22s14-11.5 14-22C29 7.3 22.7 1 15 1z" fill="${cor}" stroke="#ffffff" stroke-width="2.2"/></svg><span style="position:absolute;top:5px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:${aproximado?'14px':'10px'};font-family:sans-serif;">${sim}</span></div>`,
     iconSize: [30, 38], iconAnchor: [15, 38], popupAnchor: [0, -34]
   });
 }
@@ -981,43 +1097,65 @@ function limparRuaGeo(rua){ return String(rua||'').replace(/,.*$/, '').replace(/
 function normalizarEnderecoMapa(r,n,b){ return `${normalizaTexto(limparRuaGeo(r))}|${normalizaTexto(n)}|${normalizaTexto(b)}`; }
 
 function coordAproximadaBairro(bairro, seedStr){
-  const nb = normalizaTexto(bairro);
-  if(!nb) return null;
+  const nb = normalizaTexto(bairro); if(!nb) return null;
   let base = COORD_BAIRROS[nb];
-  if(!base){
-    const chave = Object.keys(COORD_BAIRROS).find(k => nb.includes(k) || k.includes(nb));
-    if(chave) base = COORD_BAIRROS[chave];
-  }
+  if(!base){ const k = Object.keys(COORD_BAIRROS).find(x=>nb.includes(x)||x.includes(nb)); if(k) base = COORD_BAIRROS[k]; }
   if(!base) return null;
-  // Pequeno deslocamento determinístico (~30m) para imóveis no mesmo bairro não ficarem todos no mesmo pixel
-  let h = 0; for(let i=0;i<seedStr.length;i++) h = ((h<<5)-h+seedStr.charCodeAt(i))|0;
-  const dLat = ((h % 100) / 100) * 0.0012;
-  const dLng = (((h >> 6) % 100) / 100) * 0.0012;
-  return { lat: base[0] + dLat, lng: base[1] + dLng, aproximado: true };
+  let h=0; for(let i=0;i<seedStr.length;i++) h=((h<<5)-h+seedStr.charCodeAt(i))|0;
+  return { lat: base[0]+((h%100)/100)*0.0012, lng: base[1]+(((h>>6)%100)/100)*0.0012, aproximado:true };
 }
 
-async function geocodificarMultiProvedor(q){
+async function geocodificarComChave(q, rua, num, bai){
+  const cfg = lerMapaCfg(), key = (cfg.key||'').trim();
+  if(key && cfg.provider === 'google'){
+    try {
+      const r = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(q)}&region=br&key=${encodeURIComponent(key)}`);
+      const d = await r.json();
+      if(d.status === 'OK' && d.results?.[0]?.geometry?.location){
+        const loc = d.results[0].geometry.location;
+        const lt = d.results[0].geometry.location_type;
+        return { lat: loc.lat, lng: loc.lng, aproximado: (lt !== 'ROOFTOP' && lt !== 'RANGE_INTERPOLATED') };
+      }
+    } catch(e){}
+  }
+  if(key && cfg.provider === 'here'){
+    try {
+      const r = await fetch(`https://geocode.search.hereapi.com/v1/geocode?q=${encodeURIComponent(q)}&in=countryCode:BRA&limit=1&apiKey=${encodeURIComponent(key)}`);
+      const d = await r.json();
+      if(d.items?.[0]?.position){
+        return { lat: d.items[0].position.lat, lng: d.items[0].position.lng, aproximado: d.items[0].resultType !== 'houseNumber' };
+      }
+    } catch(e){}
+  }
+  if(key && cfg.provider === 'locationiq'){
+    try {
+      const r = await fetch(`https://us1.locationiq.com/v1/search?key=${encodeURIComponent(key)}&q=${encodeURIComponent(q)}&countrycodes=br&format=json&limit=1`);
+      const d = await r.json();
+      if(d?.[0]?.lat) return { lat: parseFloat(d[0].lat), lng: parseFloat(d[0].lon), aproximado: false };
+    } catch(e){}
+  }
+  // Fallback gratuito estruturado OSM (Nominatim + Photon + Apps Script)
+  if(rua && num){
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&street=${encodeURIComponent(num+' '+rua)}&city=${encodeURIComponent('Belo Horizonte')}&state=${encodeURIComponent('Minas Gerais')}&country=Brazil`);
+      if(r.ok){ const d = await r.json(); if(d?.[0]?.lat) return { lat:parseFloat(d[0].lat), lng:parseFloat(d[0].lon), aproximado:false }; }
+    } catch(e){}
+  }
   try {
-    const r1 = await fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=1&lat=-19.92&lon=-43.94');
-    if(r1.ok){ const d1 = await r1.json(); const c = d1?.features?.[0]?.geometry?.coordinates; if(c?.length>=2) return { lat: parseFloat(c[1]), lng: parseFloat(c[0]) }; }
-  } catch(e){}
-  try {
-    const r2 = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=' + encodeURIComponent(q));
-    if(r2.ok){ const d2 = await r2.json(); if(d2?.[0]?.lat) return { lat: parseFloat(d2[0].lat), lng: parseFloat(d2[0].lon) }; }
+    const r1 = await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=1&lat=-19.92&lon=-43.94');
+    if(r1.ok){ const d1 = await r1.json(), c = d1?.features?.[0]?.geometry?.coordinates; if(c?.length>=2) return { lat:parseFloat(c[1]), lng:parseFloat(c[0]), aproximado:false }; }
   } catch(e){}
   try {
     const r3 = await apiOnce('geocodificarEndereco', { endereco: q }, 12000);
-    if(r3?.[0]?.lat) return { lat: parseFloat(r3[0].lat), lng: parseFloat(r3[0].lon) };
+    if(r3?.[0]?.lat) return { lat:parseFloat(r3[0].lat), lng:parseFloat(r3[0].lon), aproximado:false };
   } catch(e){}
   return null;
 }
 
 function atualizarPillMapa(totalFiltrados, extra=''){
   const pill = $('mapaStatusPill'); if(!pill) return;
-  if(!totalFiltrados){ pill.textContent = '📍 Aplique um filtro para ver imóveis no mapa'; pill.classList.remove('hidden'); return; }
-  const totalPinos = Object.keys(dicionarioPinos).length;
-  pill.textContent = `📍 ${totalPinos} de ${totalFiltrados} filtrados no mapa${extra}`;
-  pill.classList.remove('hidden');
+  if(!totalFiltrados){ pill.textContent = '📍 Aplique um filtro para ver imóveis no mapa'; return; }
+  pill.textContent = `📍 ${Object.keys(dicionarioPinos).length} de ${totalFiltrados} filtrados no mapa${extra}`;
 }
 
 async function renderizarPinosMapa(lista){
@@ -1032,7 +1170,6 @@ async function renderizarPinosMapa(lista){
   const bounds = L.latLngBounds();
   let cache = {}; try { cache = JSON.parse(localStorage.getItem(STORAGE_KEY_MAPA_CACHE)||'{}'); } catch(e){}
 
-  // 1) Plota imediatamente o que já está no cache OU no dicionário de bairros de BH!
   const unicosParaGeo = new Map();
   validos.forEach(im => {
     const cod = String(im.codigo||im.id).trim();
@@ -1046,10 +1183,9 @@ async function renderizarPinosMapa(lista){
       const ruaLimpa = limparRuaGeo(im.rua), num = String(im.numero||'').trim(), bai = String(im.bairro||'').trim();
       if(!unicosParaGeo.has(ch)){
         unicosParaGeo.set(ch, {
-          ims: [],
-          qExato: ruaLimpa ? [ruaLimpa, num].filter(Boolean).join(' ') + (bai ? `, ${bai}` : '') + ', Minas Gerais, Brasil' : '',
-          qRua: ruaLimpa ? `${ruaLimpa}, ${bai}, Minas Gerais, Brasil` : '',
-          qBairro: bai ? `${bai}, Belo Horizonte, MG, Brasil` : ''
+          ims: [], ruaLimpa, num, bai,
+          qExato: ruaLimpa ? [ruaLimpa, num].filter(Boolean).join(', ') + (bai ? `, ${bai}` : '') + ', Minas Gerais, Brasil' : '',
+          qRua: ruaLimpa ? `${ruaLimpa}, ${bai}, Minas Gerais, Brasil` : ''
         });
       }
       unicosParaGeo.get(ch).ims.push(im);
@@ -1063,41 +1199,36 @@ async function renderizarPinosMapa(lista){
   unicosParaGeo.forEach((info, ch) => { const c = cache[ch]; if(!c || (!c.lat && (!c._ts || Date.now()-c._ts > 120000))) faltantes.push({ chave:ch, ...info }); });
   if(!faltantes.length) return;
 
-  atualizarPillMapa(validos.length, ` · refinando ${faltantes.length}...`);
+  atualizarPillMapa(validos.length, ` · localizando ${faltantes.length}...`);
   for(const item of faltantes){
     if(sessionId !== _mapaSessionId) return;
-    let achou = null, aprox = false;
-    if(item.qExato) achou = await geocodificarMultiProvedor(item.qExato);
-    if(!achou && item.qRua){ achou = await geocodificarMultiProvedor(item.qRua); aprox = true; }
-    if(!achou && item.qBairro){ achou = await geocodificarMultiProvedor(item.qBairro); aprox = true; }
+    let achou = item.qExato ? await geocodificarComChave(item.qExato, item.ruaLimpa, item.num, item.bai) : null;
+    if(!achou && item.qRua){ achou = await geocodificarComChave(item.qRua, item.ruaLimpa, '', item.bai); if(achou) achou.aproximado = true; }
     if(sessionId !== _mapaSessionId) return;
 
     if(achou){
-      cache[item.chave] = { lat: achou.lat, lng: achou.lng, aproximado: aprox };
+      cache[item.chave] = { lat: achou.lat, lng: achou.lng, aproximado: !!achou.aproximado };
       item.ims.forEach(im => criarOuAtualizarPino(im, cache[item.chave], bounds));
-      atualizarPillMapa(validos.length, ' · refinando...');
+      atualizarPillMapa(validos.length, ' · localizando...');
       if(bounds.isValid()) mapaLeaflet.fitBounds(bounds, { padding:[35,35], maxZoom:16 });
     } else {
       cache[item.chave] = { _naoEncontrado:true, _ts:Date.now() };
     }
     try{ localStorage.setItem(STORAGE_KEY_MAPA_CACHE, JSON.stringify(cache)); }catch(e){}
-    await new Promise(r=>setTimeout(r, 200));
+    await new Promise(r=>setTimeout(r, 150));
   }
   if(sessionId === _mapaSessionId) atualizarPillMapa(validos.length);
 }
 
 function criarOuAtualizarPino(im, coord, bounds){
   const cod = String(im.codigo||im.id).trim();
-  if(dicionarioPinos[cod]){
-    try { marcadoresLayer.removeLayer(dicionarioPinos[cod]); } catch(e){}
-    delete dicionarioPinos[cod];
-  }
+  if(dicionarioPinos[cod]){ try { marcadoresLayer.removeLayer(dicionarioPinos[cod]); } catch(e){} delete dicionarioPinos[cod]; }
   const marker = L.marker([coord.lat, coord.lng], { icon: criarIconePinSVG(!!coord.aproximado) });
   dicionarioPinos[cod] = marker;
   const img = im.imagem || 'https://via.placeholder.com/200x150';
   marker.bindPopup(`
     <div style="font-family:var(--font);width:225px;">
-      ${coord.aproximado?'<div style="background:#fef3c7;color:#92400e;padding:3px;border-radius:4px;font-size:10px;margin-bottom:5px;font-weight:bold;text-align:center;">⚠️ Localização Aproximada (Bairro)</div>':''}
+      ${coord.aproximado?'<div style="background:#fef3c7;color:#92400e;padding:3px;border-radius:4px;font-size:10px;margin-bottom:5px;font-weight:bold;text-align:center;">⚠️ Aproximado (configure chave em Precisão Mapa)</div>':''}
       <img src="${esc(img)}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:6px;cursor:pointer;" onclick="abrirFotoModal('${esc(img)}','${esc(im.titulo)}')">
       <b style="font-size:.82rem;display:block;margin-bottom:3px;">${esc(im.titulo||'Imóvel')}</b>
       <span style="color:var(--success-bright);font-weight:800;font-size:.98rem;display:block;margin-bottom:6px;">${esc(formatarMoeda(im.preco))}</span>
@@ -1136,7 +1267,7 @@ function renderizarCardsMapa(lista){
 }
 
 function centralizarMapa(cod, abrirPopup=false){
-  if(!mapaLeaflet) return; const m=dicionarioPinos[cod]; if(!m){ toast('Ainda localizando este endereço...',''); return; }
+  if(!mapaLeaflet) return; const m=dicionarioPinos[cod]; if(!m){ toast('Ainda localizando...',''); return; }
   if(marcadoresLayer.zoomToShowLayer) marcadoresLayer.zoomToShowLayer(m, ()=>{ mapaLeaflet.setView(m.getLatLng(), 17); if(abrirPopup) m.openPopup(); });
   else { mapaLeaflet.setView(m.getLatLng(), 16); if(abrirPopup) m.openPopup(); }
 }
@@ -1198,7 +1329,7 @@ function initSliderPreco(){
 function setarSliderPreco(a,b){ if($('precoMinRange')){$('precoMinRange').value=a||0;$('precoMaxRange').value=b||PRECO_MAX_SLIDER;$('precoMinInput').value=a>0?a:'';$('precoMaxInput').value=b&&b<PRECO_MAX_SLIDER?b:'';} }
 
 function setFiltro(f, el){ state.filtroStatus=f; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); salvarFiltrosLocal(); aplicarFiltrosNaTela(); }
-function abrirModalFiltro(){ popularSelectClientesMatch(); setarSliderPreco(state._filtrosAvancados.precoMin||0, state._filtrosAvancados.precoMax||PRECO_MAX_SLIDER); $('modalFiltro').classList.add('show'); }
+function abrirModalFiltro(){ if(!state.clientes.length) carregarClientesRapido(); popularSelectClientesMatch(); setarSliderPreco(state._filtrosAvancados.precoMin||0, state._filtrosAvancados.precoMax||PRECO_MAX_SLIDER); $('modalFiltro').classList.add('show'); }
 function fecharModalFiltro(){ $('modalFiltro').classList.remove('show'); }
 
 async function limparFiltros(){
@@ -1208,6 +1339,7 @@ async function limparFiltros(){
   if($('buscaHeaderInput')) $('buscaHeaderInput').value='';
   if($('buscaRapidaPC')) $('buscaRapidaPC').value='';
   if($('filtroClienteMatch')) $('filtroClienteMatch').value='';
+  if($('matchClienteFeedback')) $('matchClienteFeedback').textContent='';
   document.querySelectorAll('#modalFiltro .chip.active').forEach(c=>c.classList.remove('active'));
   document.querySelectorAll('#bairrosGrid input').forEach(c=>c.checked=false);
   state.filtroStatus='pendente';
@@ -1225,9 +1357,6 @@ async function aplicarFiltrosAvancados(){
   f.precoMin=mn>0?mn:null; f.precoMax=mx>0&&mx<PRECO_MAX_SLIDER?mx:null;
   f.quartos=$('filtroQuartos').value; f.suites=$('filtroSuites').value; f.vagasQtd=$('filtroVagasQtd').value;
   f.metragem=$('filtroMetragem').value; f.condominioMax=$('filtroCondominioMax').value; f.ordenacao=$('filtroOrdenacao').value;
-  const cliTel=$('filtroClienteMatch')?.value||''; state.filtroCliente=cliTel;
-  if(cliTel){ toastLoading(true,'Calculando compatíveis...'); const r=await api('listarMatchesDoCliente',{senha:SENHA_ADMIN,telefone:cliTel}); toastLoading(false); state.codigosMatchCliente=new Set((r.ok&&r.data)?r.data.map(m=>String(m.codigo||'').trim()):[]); }
-  else state.codigosMatchCliente=null;
   salvarFiltrosLocal();
   if(!temFiltroAtivo()){ $('avisoFiltroBackdrop').classList.add('show'); return; }
   fecharModalFiltro(); aplicarFiltrosNaTela();
@@ -1281,7 +1410,6 @@ function fecharClientesImovel(){ $('clientesModalBackdrop').classList.remove('sh
 async function toggleVendido(cod, v){ if(!cod||!await confirmarAcao({titulo:v?'Reativar?':'Marcar vendido?',btnSim:'Confirmar',tipo:v?'success':'danger'}))return; const r=await api('atualizarImovelPorCodigo',{senha:SENHA_ADMIN,codigo:cod,vendido:!v}); if(r.ok){toast('Atualizado!','success');await carregarTudo(true);} }
 function confirmarAcao(o){ return new Promise(res=>{ const bd=$('confirmBackdrop'); $('confirmTitulo').textContent=o.titulo||'Confirmar'; $('confirmTexto').textContent=o.texto||''; const bs=$('confirmBtnSim'),bn=$('confirmBtnNao'); bs.textContent=o.btnSim||'Confirmar'; bn.textContent=o.btnNao||'Cancelar'; const ns=bs.cloneNode(true),nn=bn.cloneNode(true); bs.parentNode.replaceChild(ns,bs); bn.parentNode.replaceChild(nn,bn); ns.onclick=()=>{bd.classList.remove('show');res(true);}; nn.onclick=()=>{bd.classList.remove('show');res(false);}; bd.classList.add('show'); }); }
 
-/* FORMULÁRIO IGUAL AO VITRINE-ADMIN */
 function abrirPainelNovoImovel(){ limparForm(); $('adCliente').value=''; $('adminPanelTitle').textContent='Adicionar imóvel'; $('btnSalvarImovel').textContent='Salvar no catálogo'; $('clienteFieldWrap').classList.remove('hidden'); $('editAviso').classList.add('hidden'); state._editandoCodigoAtual=''; $('adminPanel').classList.add('show'); setTimeout(()=>$('adLink').focus(),200); }
 function limparForm(){ ['editingId','adLink','adRua','adNumero','adApto','adBairro','adBloco','adChaveComplemento','adPreco','adCondominio','adIPTU','adDescricao','adImagem','adVaga','adElevador','adTipo','adSuites'].forEach(id=>{if($(id))$(id).value='';}); state._tipoEscolhido=''; state._corretorEscolhido=''; atualizarBtnsCorretor(''); atualizarPreview(''); atualizarBotaoBuscarEntrada(''); atualizarDescTipoPreview(); atualizarRequisitoCasa(); atualizarChavePreview(); validarBotaoSalvar(); }
 function fecharPainelImovel(){ $('adminPanel').classList.remove('show'); }
@@ -1306,8 +1434,22 @@ function escolherCorretor(nome){ state._corretorEscolhido=nome; atualizarBtnsCor
 function atualizarPreview(u){ const i=$('previewImg'),s=$('semImgTxt'); if(u&&/^https?:\/\//.test(u)){i.src=u;i.classList.remove('hidden');s.style.display='none';}else{i.src='';i.classList.add('hidden');s.style.display='';} }
 function atualizarBotaoBuscarEntrada(c){ state._codigoLinkAtual=c||''; $('btnBuscarEntrada').disabled=!c; }
 function abrirBuscarEntradaForm(){ if(state._codigoLinkAtual) window.open(`${BUSCAR_BASE}/${state._codigoLinkAtual}`,'_blank','noopener'); }
-function onLinkBlur(){ const u=$('adLink').value.trim(); if(u)atualizarBotaoBuscarEntrada(extrairCodigoDoLink(u)); }
-function onLinkImovelChanged(){ clearTimeout(state._linkDebounce); const u=$('adLink').value.trim(); validarBotaoSalvar(); atualizarBotaoBuscarEntrada(extrairCodigoDoLink(u)); if(/^https?:\/\//.test(u)) state._linkDebounce=setTimeout(async()=>{const r=await api('buscarImagem',{url:u});if(r.ok&&r.imagem){$('adImagem').value=r.imagem;atualizarPreview(r.imagem);}},900); }
+function tentarPreencherPorCodigo(cod){
+  if(!cod || $('editingId').value || $('adRua').value.trim()) return;
+  const ac = state.imoveisBrutos.find(im => String(im.codigo||'').trim()===String(cod)); if(!ac) return;
+  $('adRua').value=ac.rua||''; $('adNumero').value=ac.numero||''; $('adBairro').value=ac.bairro||'';
+  $('adPreco').value=ac.preco||''; $('adCondominio').value=ac.condominio||''; $('adIPTU').value=ac.iptu||'';
+  $('adDescricao').value=descricaoSemTipo(ac.descricao||''); $('adImagem').value=ac.imagem||'';
+  const info=extrairAptoBlocoChave(ac.chaveTexto||''); $('adApto').value=info.apto||''; $('adBloco').value=info.bloco||''; $('adChaveComplemento').value=info.resto||'';
+  $('adVaga').value=String(ac.vaga||'').trim(); $('adElevador').value=String(ac.elevador||'').trim(); $('adSuites').value=String(ac.suites||'');
+  const tipo=extrairTipoImovel(ac.descricao||''); if(tipo){state._tipoEscolhido=tipo;$('adTipo').value=tipo;}
+  if(ac.imagem) atualizarPreview(ac.imagem);
+  const cb=String(ac.corretor||'').split('/')[0].trim(); if(FINAIS_LINK[cb]) escolherCorretor(cb);
+  atualizarDescTipoPreview(); atualizarRequisitoCasa(); atualizarChavePreview(); validarBotaoSalvar();
+  toast('✨ Preenchido automaticamente!', 'success');
+}
+function onLinkBlur(){ const u=$('adLink').value.trim(); if(u){ const c=extrairCodigoDoLink(u); atualizarBotaoBuscarEntrada(c); if(c) tentarPreencherPorCodigo(c); } }
+function onLinkImovelChanged(){ clearTimeout(state._linkDebounce); const u=$('adLink').value.trim(); validarBotaoSalvar(); const c=extrairCodigoDoLink(u); atualizarBotaoBuscarEntrada(c); if(/^https?:\/\//.test(u)) state._linkDebounce=setTimeout(async()=>{const r=await api('buscarImagem',{url:u});if(r.ok&&r.imagem){$('adImagem').value=r.imagem;atualizarPreview(r.imagem);} if(c) tentarPreencherPorCodigo(c);},800); }
 function onTipoChange(s){ state._tipoEscolhido=s.value; atualizarDescTipoPreview(); atualizarRequisitoCasa(); validarBotaoSalvar(); }
 function atualizarRequisitoCasa(){ const c=state._tipoEscolhido==='Casa'; if($('reqApto'))$('reqApto').style.display=c?'none':''; if($('reqCond'))$('reqCond').style.display=c?'none':''; }
 function atualizarDescTipoPreview(){ $('descTipoTexto').textContent=state._tipoEscolhido?'*'+state._tipoEscolhido+'*':'Selecione o tipo acima (fixo na 1ª linha)'; }
@@ -1369,7 +1511,7 @@ function renderizarSugestoesHeader(termo){
   state.imoveisBrutos.forEach(im=>{ if(im.rua)map.set('r|'+normalizaTexto(im.rua),{label:im.rua,tipo:'rua'}); if(im.bairro)map.set('b|'+normalizaTexto(im.bairro),{label:im.bairro,tipo:'bairro'}); if(im.codigo)map.set('c|'+im.codigo,{label:im.codigo,tipo:'codigo'}); });
   const todas=[...map.values()];
   _buscaHeaderSugestoes=(!nt?todas:todas.filter(s=>s.tipo==='codigo'?s.label.includes(termo.trim()):normalizaTexto(s.label).includes(nt))).slice(0,20);
-  $('buscaHeaderSugestoes').innerHTML=!_buscaHeaderSugestoes.length?'<div class="bs-vazio">Pressione Enter para buscar.</div>':_buscaHeaderSugestoes.map((s,i)=>`<div class="bs-item" onclick="aplicarBuscaHeader('${esc(s.label).replace(/'/g,"\\'")}')"><span class="bs-tag tag-${s.tipo}">${s.tipo==='codigo'?'Cód':s.tipo}</span><span class="bs-label">${esc(s.label)}</span></div>`).join('');
+  $('buscaHeaderSugestoes').innerHTML=!_buscaHeaderSugestoes.length?'<div class="bs-vazio">Pressione Enter para buscar.</div>':_buscaHeaderSugestoes.map(s=>`<div class="bs-item" onclick="aplicarBuscaHeader('${esc(s.label).replace(/'/g,"\\'")}')"><span class="bs-tag tag-${s.tipo}">${s.tipo==='codigo'?'Cód':s.tipo}</span><span class="bs-label">${esc(s.label)}</span></div>`).join('');
 }
 function aplicarBuscaHeader(termo){
   state.buscaTexto=String(termo||'').toLowerCase().trim();
@@ -1389,3 +1531,4 @@ document.addEventListener('DOMContentLoaded', ()=>{
 </script>
 </body>
 </html>
+ 
