@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<title>Gestor — Lima Ribeiro Imóveis</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f97316'/><text x='50' y='68' font-family='-apple-system,sans-serif' font-size='48' font-weight='800' fill='white' text-anchor='middle'>ADM</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --primary:#3d2b20; --primary-hover:#2a1d15; --primary-soft:#f0e9e2;
+    --accent:#8b7355;
+    --success:#2f6b4f; --success-hover:#245540; --success-soft:#e6efe9;
+    --success-bright:#16a34a;
+    --danger:#8b3a3a; --danger-hover:#6f2d2d; --danger-soft:#f4e6e6;
+    --warn:#8b6f3a; --warn-hover:#6f582d; --warn-soft:#f5efe0;
+    --info:#2c5a8c; --info-soft:#e6eef7;
+    --purple:#a0522d; --purple-soft:#f5e8e0;
+    --leads:#6d4c41; --leads-soft:#efebe9;
+    --bg:#f1f3f5; --bg-alt:#e2e6ea;
+    --card:#ffffff;
+    --text:#0f172a; --text-soft:#475569; --muted:#94a3b8;
+    --border:#e2e8f0; --border-strong:#cbd5e1;
+    --radius:8px; --radius-sm:6px; --radius-lg:12px;
+    --shadow-xs: 0 1px 2px rgba(15,23,42,.04);
+    --shadow-sm: 0 1px 3px rgba(15,23,42,.08), 0 1px 2px rgba(15,23,42,.04);
+    --shadow-md: 0 4px 12px rgba(15,23,42,.08), 0 1px 3px rgba(15,23,42,.05);
+    --shadow-lg: 0 12px 32px rgba(15,23,42,.12), 0 2px 6px rgba(15,23,42,.06);
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html, body { height: 100%; }
+  body{
+    font-family: var(--font);
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5; font-size: 14px;
+  }
+  .container{ max-width: 1320px; margin: 0 auto; padding: 20px; }
+  @media(max-width:640px){ .container{ padding: 12px; } }
+
+  .ico{
+    display: inline-block; width: 16px; height: 16px;
+    vertical-align: -3px; flex-shrink: 0;
+    stroke: currentColor; fill: none; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ico-sm{ width: 14px; height: 14px; vertical-align: -3px; }
+  .ico-lg{ width: 20px; height: 20px; }
+
+  header.app-header{
+    background: #3d2b20; color: #fff; padding: 8px 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.18);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .header-inner{ max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+  .brand{ display: flex; align-items: center; gap: 10px; cursor: pointer; transition: opacity .15s; flex-shrink: 0; }
+  .brand:hover{ opacity: .85; }
+  .brand-icon{
+    width: 32px; height: 32px; background: #f5e8d8; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .82rem; color: #3d2b20; font-weight: 800; letter-spacing: .5px; flex-shrink: 0;
+  }
+  .brand-text{ display: flex; flex-direction: column; line-height: 1.05; }
+  .brand-title{ font-size: .85rem; font-weight: 700; letter-spacing: .2px; color: #fff; }
+  .brand-sub{ font-size: .58rem; opacity: .6; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
+  .header-right{ display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  .btn-header{
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 34px; padding: 0 12px; border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: #e0d6cc;
+    font-family: inherit; font-size: .74rem; font-weight: 600; cursor: pointer;
+    transition: all .15s; white-space: nowrap; text-decoration: none; position: relative; line-height: 1;
+  }
+  .btn-header:hover{ background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); }
+  .btn-header:active{ transform: translateY(1px); }
+  .btn-header .ico{ width: 15px; height: 15px; }
+  .btn-header .lbl-txt{ font-size: .74rem; font-weight: 600; }
+  .btn-header .badge-num, .btn-header .badge-pend {
+    position: absolute; top: -6px; right: -6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #16a34a !important; color: #fff !important;
+    padding: 0 5px; border-radius: 999px; font-size: .58rem; font-weight: 800;
+    min-width: 16px; height: 16px; line-height: 1;
+    border: 1.5px solid #3d2b20; box-shadow: 0 1px 3px rgba(0,0,0,.3);
+    pointer-events: none; z-index: 10;
+  }
+  .btn-header .badge-num.zero, .btn-header .badge-pend.zero { display: none !important; }
+  .btn-header.correcoes .badge-num { background: #dc2626 !important; }
+  .btn-header.notas{ color: #f5e8d8; border-color: rgba(160,82,45,.5); background: rgba(160,82,45,.18); }
+  .btn-header.atualizar{ color: #eaddd3; border-color: rgba(180,150,120,.6); background: rgba(180,150,120,.25); }
+  .btn-header.espaco-esq { margin-right: 10px; }
+  .btn-header.captar{ color: #f5efe0; border-color: rgba(139,111,58,.55); background: rgba(139,111,58,.18); }
+  .btn-header.leads{ color: #efebe9; border-color: rgba(109,76,65,.6); background: rgba(109,76,65,.25); }
+  .btn-header.imoveis{ color: #efebe9; border-color: rgba(93,64,55,.6); background: rgba(93,64,55,.22); }
+  .btn-header.indique{ color: #f5efe0; border-color: rgba(139,111,58,.55); background: rgba(139,111,58,.18); }
+  .btn-header.correcoes{ color: #fecaca; border-color: rgba(220,38,38,.4); background: rgba(220,38,38,.1); }
+  .btn-header.sair{ color: #fca5a5; border-color: rgba(220,38,38,.35); background: rgba(220,38,38,.08); }
+
+  .btn-menu-mobile{
+    display: none; align-items: center; justify-content: center; height: 34px; width: 34px;
+    border-radius: 7px; background: rgba(255,255,255,.05); color: #e0d6cc;
+    border: 1px solid rgba(255,255,255,.15); cursor: pointer;
+  }
+  .menu-mobile-backdrop{ position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 500; display: none; align-items: flex-end; justify-content: flex-end; padding: 60px 12px 12px; }
+  .menu-mobile-backdrop.show{ display: flex; }
+  .menu-mobile-painel{ background: #fff; border-radius: 12px; box-shadow: var(--shadow-lg); min-width: 220px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .menu-mobile-item{ display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: transparent; border: none; cursor: pointer; font-family: inherit; font-size: .84rem; font-weight: 600; color: var(--text); text-align: left; width: 100%; }
+  .menu-mobile-item:hover{ background: var(--bg); }
+  .menu-mobile-item.danger{ color: var(--danger); }
+  .menu-mobile-item .badge-num{ background: #dc2626; color: #fff; padding: 1px 6px; border-radius: 4px; font-size: .62rem; font-weight: 800; margin-left: auto; }
+
+  @media(max-width:1100px){ .btn-header .lbl-txt{ display: none; } .btn-header{ padding: 0 10px; } .btn-header.espaco-esq { margin-right: 8px; } }
+  @media(max-width:768px){
+    .btn-header.mobile-hidden, .btn-header.sair-desktop-only{ display: none !important; }
+    .btn-menu-mobile{ display: inline-flex; }
+    .brand-text, .brand-icon{ display: none; }
+    header.app-header{ padding: 8px 10px; }
+    .header-right{ gap: 5px; }
+  }
+  @media(max-width:480px){ .btn-header{ padding: 0 8px; gap: 4px; } }
+
+  /* LOGIN */
+  .login-wrap{ display: flex; justify-content: center; align-items: center; min-height: 82vh; padding: 20px; }
+  .login-card{ background: var(--card); padding: 40px 36px; border-radius: 12px; box-shadow: var(--shadow-lg); width: 100%; max-width: 420px; border: 1px solid var(--border); }
+  .login-logo{ width: 56px; height: 56px; margin: 0 auto 20px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: .95rem; color: #fff; font-weight: 800; }
+  .login-card h2{ margin-bottom: 6px; font-size: 1.25rem; text-align: center; font-weight: 700; }
+  .login-card .sub{ color: var(--text-soft); margin-bottom: 28px; font-size: .85rem; text-align: center; }
+
+  input, textarea, select{ width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: .88rem; font-family: inherit; transition: all .15s; background: #fff; color: var(--text); }
+  input:focus, textarea:focus, select:focus{ outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(61,43,32,.1); }
+  textarea{ resize: vertical; min-height: 76px; line-height: 1.5; }
+  label{ display: block; font-size: .74rem; font-weight: 600; margin-bottom: 6px; color: var(--text-soft); text-transform: uppercase; letter-spacing: .4px; }
+  label .req{ color: var(--danger); }
+  .form-group{ margin-bottom: 16px; }
+  .input-pass-wrap{ position: relative; }
+  .input-pass-wrap input{ padding-right: 44px; }
+  .btn-eye{ position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; padding: 6px 8px; border-radius: 6px; color: var(--muted); display: inline-flex; }
+
+  .btn{ display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; font-size: .85rem; font-weight: 600; transition: all .15s; text-decoration: none; font-family: inherit; white-space: nowrap; }
+  .btn:disabled{ opacity: .5; cursor: not-allowed; }
+  .btn-primary{ background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled){ background: var(--primary-hover); }
+  .btn-success{ background: var(--success); color: #fff; }
+  .btn-success:hover:not(:disabled){ background: var(--success-hover); }
+  .btn-danger{ background: var(--danger); color: #fff; }
+  .btn-danger:hover:not(:disabled){ background: var(--danger-hover); }
+  .btn-warn{ background: var(--warn); color: #fff; }
+  .btn-purple{ background: var(--purple); color: #fff; }
+  .btn-ghost{ background: #fff; color: var(--text-soft); border: 1px solid var(--border-strong); }
+  .btn-ghost:hover:not(:disabled){ background: var(--bg-alt); color: var(--text); }
+  .btn-soft{ background: var(--primary-soft); color: var(--primary); }
+  .btn-full{ width: 100%; }
+  .btn-sm{ padding: 7px 12px; font-size: .78rem; gap: 5px; }
+  .btn-xs{ padding: 5px 9px; font-size: .72rem; gap: 4px; }
+  .btn-evento{ background: var(--purple); color: #fff; border: 1px solid var(--purple); }
+
+  /* ============================================================
+     BIG CARDS — GRID SIMÉTRICO 2x4 (Propostas em destaque span-2)
+  ============================================================ */
+  .big-cards{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  @media(max-width:1000px){ .big-cards{ grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+
+  .big-card{
+    background: #fff; border-radius: var(--radius-lg); padding: 18px 18px; cursor: pointer;
+    border: 1px solid var(--border); transition: all .18s; position: relative;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 122px;
+    box-shadow: var(--shadow-xs);
+  }
+  .big-card:hover{ transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+  .big-card.active{ border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--shadow-sm); background: linear-gradient(180deg, #fff 0%, var(--primary-soft) 100%); }
+  .big-card .card-ico-wrap{ width: 38px; height: 38px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .big-card.active .card-ico-wrap{ background: var(--primary); color: #fff; }
+  .big-card .titulo{ font-size: .96rem; font-weight: 700; color: var(--text); }
+  .big-card .sub{ font-size: .72rem; color: var(--muted); font-weight: 500; }
+  .big-card .bal{ position: absolute; top: 14px; right: 14px; background: var(--danger); color: #fff; font-size: .68rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; min-width: 24px; text-align: center; }
+  .big-card .bal.zero{ background: var(--bg-alt); color: var(--muted); }
+  .big-card .bal.blue{ background: var(--primary); }
+
+  /* CARD DESTAQUE DE PROPOSTAS */
+  .big-card.card-propostas{
+    grid-column: span 2;
+    background: linear-gradient(135deg, #fffdf7 0%, #fef9e7 100%);
+    border: 1.5px solid #e6c478;
+    box-shadow: 0 4px 14px rgba(180,130,40,.10);
+  }
+  .big-card.card-propostas.tem-novas{
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-color: #4ade80;
+    box-shadow: 0 6px 20px rgba(22,163,74,.16);
+  }
+  .big-card.card-propostas.active{
+    border-color: var(--success-bright);
+    box-shadow: 0 0 0 2px rgba(22,163,74,.25), var(--shadow-md);
+  }
+  .big-card.card-propostas .card-ico-wrap{ background: #16a34a; color: #fff; }
+  .big-card.card-propostas .bal{ background: #16a34a; font-size: .76rem; padding: 3px 11px; }
+  .big-card.card-propostas .bal.zero{ background: var(--bg-alt); color: var(--muted); }
+  .propostas-preview-strip{
+    width: 100%; margin-top: auto; padding-top: 8px;
+    border-top: 1px dashed rgba(15,23,42,.12);
+    font-size: .74rem; color: var(--text-soft);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .propostas-preview-strip strong{ color: var(--text); }
+  .propostas-preview-valor{ font-weight: 800; color: var(--success-bright); font-size: .82rem; }
+  @media(max-width:1000px){
+    .big-card.card-propostas{ grid-column: 1 / -1; }
+  }
+
+  .agenda-corretores-lista{ display: flex; flex-direction: column; gap: 3px; margin-top: 4px; width: 100%; }
+  .agenda-corretores-lista .linha-corr{ display: flex; align-items: center; justify-content: space-between; font-size: .68rem; color: var(--text-soft); font-weight: 600; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+  .agenda-corretores-lista .linha-corr:last-child{ border-bottom: none; }
+  .agenda-corretores-lista .nome-corr{ display: inline-flex; align-items: center; gap: 5px; }
+  .agenda-corretores-lista .dot-corr{ width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .agenda-corretores-lista .num-corr{ font-weight: 800; color: var(--text); background: var(--bg-alt); padding: 0 7px; border-radius: 999px; font-size: .64rem; }
+
+  @media(max-width:780px){
+    .big-card{ padding: 12px 10px; gap: 6px; min-height: 82px; align-items: center; text-align: center; }
+    .big-card.card-propostas{ align-items: flex-start; text-align: left; padding: 14px; }
+    .big-card:not(.card-propostas) .card-ico-wrap{ width: 30px; height: 30px; }
+    .big-card:not(.card-propostas) .titulo{ font-size: .74rem; line-height: 1.2; }
+    .big-card:not(.card-propostas) .sub{ display: none; }
+    .big-card .bal{ top: 8px; right: 8px; font-size: .62rem; padding: 1px 7px; min-width: 20px; }
+    .agenda-corretores-lista{ display: none; }
+  }
+
+  .panel{ background: #ede8e3; border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); margin-top: 16px; border: 1px solid var(--border); overflow: hidden; }
+  .panel-head{ padding: 16px 20px; background: #ede8e3; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .panel-head h2{ font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 9px; }
+  .panel-head h2 .ico{ color: var(--primary); }
+  .panel-head-actions{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .panel-body{ padding: 16px 20px; }
+  @media(max-width:640px){ .panel-head{ padding: 12px 14px; } .panel-body{ padding: 12px 14px; } }
+
+  .filtros-wrap{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; padding: 12px 14px; background: var(--bg); border-radius: var(--radius); border: 1px solid var(--border); }
+  .filtro-grupo{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .filtro-grupo .lbl{ font-size: .66rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-right: 4px; }
+  .chip{ display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--border-strong); font-size: .74rem; font-weight: 600; cursor: pointer; transition: all .15s; font-family: inherit; color: var(--text-soft); white-space: nowrap; }
+  .chip:hover{ border-color: var(--primary); color: var(--primary); }
+  .chip.active{ background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chip.chip-corretor{ color: #fff; }
+  .chip.chip-corretor:not(.active){ background: #fff !important; color: var(--text-soft) !important; }
+  .chip .cnt{ background: rgba(15,23,42,.08); padding: 0 6px; border-radius: 999px; font-size: .62rem; font-weight: 700; min-width: 16px; text-align: center; }
+  .chip.active .cnt{ background: rgba(255,255,255,.25); }
+  .chip-concluidas{ margin-left: auto; background: transparent; border-style: dashed; color: var(--muted); font-size: .7rem; padding: 4px 10px; }
+  .chip-concluidas.ativo{ background: #64748b; color: #fff; border-color: #64748b; border-style: solid; }
+
+  /* AGENDA E BOTÃO CHECK DE CONFIRMAÇÃO COM PROPRIETÁRIO */
+  .agenda-lista{ display: flex; flex-direction: column; gap: 10px; }
+  .agenda-row-v2{
+    display: flex; flex-direction: column; gap: 10px; padding: 14px 16px;
+    border-radius: var(--radius); background: #fff; border: 1px solid var(--border);
+    border-left-width: 4px; position: relative; transition: all .15s;
+  }
+  .agenda-row-v2:hover{ border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+  .agenda-row-v2.visita-confirmada-prop{ background: #f3fcf6; border-color: #a7f3d0; }
+  .agenda-row-v2 .cabecalho{ display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .agenda-row-v2 .quando{ font-size: .76rem; font-weight: 700; padding: 5px 10px; border-radius: var(--radius-sm); white-space: nowrap; flex-shrink: 0; }
+  .agenda-row-v2 .quando.hoje{ background: var(--info-soft); color: var(--info); }
+  .agenda-row-v2 .quando.amanha{ background: var(--warn-soft); color: var(--warn); }
+  .agenda-row-v2 .quando.semana{ background: var(--success-soft); color: var(--success); }
+  .agenda-row-v2 .quando.distante{ background: var(--bg-alt); color: var(--text-soft); }
+
+  .agenda-row-v2 .info{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .agenda-row-v2 .cliente{ font-size: .88rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .agenda-row-v2 .cliente .tel{ font-size: .74rem; color: var(--text-soft); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+  .agenda-row-v2 .detalhe{ font-size: .74rem; color: var(--text-soft); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .agenda-row-v2 .detalhe .codigo{ font-family: var(--mono); background: var(--bg-alt); color: var(--text-soft); padding: 1px 7px; border-radius: 4px; font-size: .68rem; font-weight: 700; }
+
+  .btn-confirmar-prop{
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px;
+    border: 1.5px solid #fcd34d; background: #fffbeb; color: #92400e;
+    font-family: inherit; font-size: .72rem; font-weight: 700;
+    cursor: pointer; transition: all .18s; align-self: flex-start; margin-top: 2px;
+  }
+  .btn-confirmar-prop:hover{ background: #fef3c7; border-color: #f59e0b; }
+  .btn-confirmar-prop.confirmado{
+    background: #16a34a; border-color: #15803d; color: #fff;
+    box-shadow: 0 2px 6px rgba(22,163,74,.25);
+  }
+  .btn-confirmar-prop .chk-circle{
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 1.5px solid currentColor; display: inline-flex;
+    align-items: center; justify-content: center; font-size: .62rem; font-weight: 900;
+  }
+  .btn-confirmar-prop.confirmado .chk-circle{
+    background: #fff; border-color: #fff; color: #16a34a;
+  }
+
+  .agenda-row-v2 .conflito-badge{ display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 4px; font-size: .68rem; font-weight: 700; align-self: flex-start; }
+  .agenda-row-v2 .conflito-badge.alto{ background: var(--danger-soft); color: var(--danger); border: 1px solid #e0c4c4; }
+  .agenda-row-v2 .conflito-badge.medio{ background: var(--warn-soft); color: var(--warn); border: 1px solid #e2d3a8; }
+
+  .agenda-row-v2 .cabecalho-acoes{ margin-left: auto; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+  .agenda-row-v2 .btn-finalizar, .agenda-row-v2 .btn-editar-visita, .agenda-row-v2 .btn-excluir-evento, .agenda-row-v2 .btn-relatorio{
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 14px;
+    border-radius: var(--radius-sm); cursor: pointer; font-family: inherit; font-size: .76rem; font-weight: 700; transition: all .15s;
+  }
+  .agenda-row-v2 .btn-finalizar{ background: var(--primary); color: #fff; border: none; }
+  .agenda-row-v2 .btn-editar-visita{ background: #fff; color: var(--text-soft); border: 1px solid var(--border-strong); }
+  .agenda-row-v2 .btn-excluir-evento{ background: #fff; color: var(--danger); border: 1px solid #e0c4c4; }
+  .agenda-row-v2 .btn-relatorio{ background: #fff; color: var(--purple); border: 1px solid #e0c9b8; }
+
+  .agenda-row-v2 .barra-acoes{ display: flex; gap: 6px; flex-wrap: wrap; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .agenda-row-v2 .barra-acoes .acao-btn{ display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--border); cursor: pointer; font-family: inherit; font-size: .74rem; font-weight: 600; color: var(--text-soft); transition: all .15s; }
+  .agenda-row-v2 .barra-acoes .acao-btn:hover{ background: var(--bg); color: var(--text); border-color: var(--border-strong); }
+  .agenda-row-v2.evento{ background: #fbf6f2; border-color: #e0d5c9; border-left-color: var(--purple) !important; }
+  .evento-badge{ display: inline-flex; align-items: center; gap: 4px; font-size: .62rem; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: var(--purple-soft); color: var(--purple); }
+
+  /* CARDS DE PROPOSTAS */
+  .proposta-card{
+    background: #fff; border: 1px solid var(--border); border-left: 4px solid #16a34a;
+    border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: var(--shadow-xs);
+  }
+  .proposta-card.atendida{ opacity: .72; border-left-color: var(--muted); background: #f8fafc; }
+  .proposta-top{ display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .proposta-valores-grid{
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px; background: var(--bg); padding: 10px 12px; border-radius: var(--radius-sm);
+  }
+  .proposta-val-item .lbl{ font-size: .6rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .proposta-val-item .val{ font-size: .86rem; font-weight: 800; color: var(--text); }
+  .proposta-val-item.total .val{ color: var(--success-bright); font-size: .98rem; }
+  .proposta-diff-pill{
+    display: inline-block; font-size: .66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  }
+  .proposta-diff-pill.ok{ background: #dcfce7; color: #166534; }
+  .proposta-diff-pill.abaixo{ background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+
+  @media(max-width:640px){
+    .agenda-row-v2{ padding: 10px 12px; gap: 8px; }
+    .agenda-row-v2 .cabecalho{ display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    .agenda-row-v2 .cabecalho .quando{ order: 1; justify-self: start; font-size: .7rem; padding: 4px 8px; }
+    .agenda-row-v2 .cabecalho .info{ order: 2; grid-column: 1 / -1; gap: 3px; }
+    .agenda-row-v2 .cabecalho-acoes{ order: 1; justify-self: end; margin-left: 0; flex-direction: column; gap: 4px; }
+    .agenda-row-v2 .barra-acoes{ flex-wrap: nowrap; justify-content: space-between; padding-top: 8px; }
+    .agenda-row-v2 .barra-acoes .acao-btn{ flex: 1; max-width: 52px; padding: 8px 0; justify-content: center; }
+    .agenda-row-v2 .barra-acoes .acao-btn .lbl-btn{ display: none; }
+  }
+
+  .corretor-badge{ display: inline-flex; align-items: center; gap: 4px; font-size: .64rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .clientes-lista{ display: flex; flex-direction: column; gap: 8px; }
+  .cliente-row-v2{
+    display: grid; grid-template-columns: 32px minmax(0, 1fr) 180px 240px auto;
+    gap: 12px; align-items: center; padding: 12px 16px; border-radius: var(--radius);
+    background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  }
+  .cliente-row-v2.inativo{ opacity: .65; background: #f8f9fa; border-left: 3px solid var(--danger); }
+  .cliente-row-v2 .temp{ font-size: 1.2rem; text-align: center; cursor: pointer; grid-row: span 3; }
+  .cliente-row-v2 .info{ min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .cliente-row-v2 .nome{ font-size: .86rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cliente-row-v2 .linha2, .cliente-row-v2 .linha3{ font-size: .7rem; color: var(--text-soft); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cliente-row-v2 .linha2 .item-tel-click{ cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+  .cliente-row-v2 .linha2 .item-tel-click:hover{ background: #dcfce7; color: #15803d; }
+
+  .cliente-row-v2 .acesso-cell{ display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--muted); border-radius: var(--radius); font-size: .68rem; min-height: 60px; justify-content: center; }
+  .cliente-row-v2 .acesso-cell.tipo-acesso{ border-left-color: var(--success); background: #f0f9f4; }
+  .cliente-row-v2 .acesso-cell.tipo-acao{ border-left-color: var(--info); background: #f0f6fc; }
+  .cliente-row-v2 .acesso-cell .acesso-head{ display: flex; align-items: center; gap: 5px; font-size: .58rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+  .cliente-row-v2 .acesso-cell .acesso-data{ font-family: var(--mono); font-size: .76rem; font-weight: 700; color: var(--text); }
+  .cliente-row-v2 .acesso-cell .acesso-disp{ font-size: .68rem; color: var(--text-soft); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cliente-row-v2 .cutucada-cell{ display: flex; align-items: stretch; width: 240px; }
+  .cliente-row-v2 .tags{ display: flex; align-items: center; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
+
+  @media(max-width:1100px){
+    .cliente-row-v2{ grid-template-columns: 32px 1fr auto; }
+    .cliente-row-v2 .temp{ grid-row: span 2; }
+    .cliente-row-v2 .acesso-cell{ grid-column: 2 / 3; grid-row: 3; width: 100%; }
+    .cliente-row-v2 .cutucada-cell{ grid-column: 2 / 3; grid-row: 4; width: 100%; }
+    .cliente-row-v2 .tags{ grid-column: 1 / -1; grid-row: 5; justify-content: flex-start; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  }
+  @media(max-width:640px){
+    .cliente-row-v2{ grid-template-columns: 26px 1fr; gap: 8px; padding: 9px 10px; }
+    .cliente-row-v2 .temp{ font-size: 1.05rem; grid-row: span 1; }
+    .cliente-row-v2 .acesso-cell{ grid-column: 1 / 2; grid-row: 3; }
+    .cliente-row-v2 .cutucada-cell{ grid-column: 2 / 3; grid-row: 3; width: 100%; }
+    .cliente-row-v2 .prefs-bar, .cliente-row-v2 .prefs-expandido{ display: none !important; }
+  }
+
+  .cutucada-wrap{ display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; background: linear-gradient(135deg, #f5e8e0 0%, #e8d4c4 100%); border: 1px solid #d4a888; border-left: 3px solid #a0522d; border-radius: var(--radius); cursor: pointer; width: 100%; min-height: 68px; }
+  .cutucada-wrap .cutucada-head{ display: flex; align-items: center; justify-content: space-between; font-size: .62rem; font-weight: 800; color: #7d3f22; text-transform: uppercase; }
+  .cutucada-wrap .cutucada-texto{ font-size: .72rem; color: #5d2f10; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cutucada-wrap .cutucada-vazia{ font-size: .7rem; color: #7d3f22; font-style: italic; opacity: .8; }
+  .cutucada-lista{ display: flex; flex-direction: column; gap: 10px; max-height: 55vh; overflow-y: auto; margin-bottom: 12px; }
+  .cutucada-item{ padding: 12px 14px; background: #fdf8f4; border: 1px solid #e8d4c4; border-left: 3px solid #a0522d; border-radius: var(--radius); display: flex; flex-direction: column; gap: 6px; }
+  .cutucada-nova-wrap{ display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+  .cutucada-nova-wrap .row-btn{ display: flex; justify-content: flex-end; gap: 8px; }
+
+  .tag{ font-size: .62rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+  .tag-tqc{ background: var(--primary-soft); color: var(--primary); }
+  .tag-car{ background: var(--success-soft); color: var(--success); }
+  .tag-inativo{ background: var(--danger-soft); color: var(--danger); }
+
+  .modal-backdrop{ position: fixed; inset: 0; background: rgba(15,23,42,.6); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(3px); }
+  .modal-backdrop.show{ display: flex; }
+  .modal{ background: #fff; border-radius: var(--radius-lg); max-width: 720px; width: 100%; max-height: 92vh; overflow: auto; padding: 24px; position: relative; box-shadow: var(--shadow-lg); }
+  .modal-close{ position: absolute; top: 14px; right: 14px; background: transparent; border: none; cursor: pointer; color: var(--text-soft); width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+  .modal h2{ font-size: 1.05rem; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 9px; }
+
+  .modal-obs{ background: #fff; border-radius: var(--radius-lg); width: 92vw; height: 88vh; padding: 24px; position: relative; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; }
+  .modal-obs textarea{ flex: 1; resize: none; padding: 16px; }
+  .modal-obs .foot{ display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+
+  .confirm-backdrop{ position: fixed; inset: 0; background: rgba(15,23,42,.65); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .confirm-backdrop.show{ display: flex; }
+  .confirm-box{ background: #fff; border-radius: var(--radius-lg); padding: 26px; max-width: 400px; width: 100%; text-align: center; }
+  .confirm-box .icon-wrap{ width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; background: var(--warn-soft); color: var(--warn); }
+  .confirm-box .icon-wrap.danger{ background: var(--danger-soft); color: var(--danger); }
+  .confirm-box .icon-wrap.success{ background: var(--success-soft); color: var(--success); }
+  .confirm-box .confirm-actions{ display: flex; gap: 8px; margin-top: 18px; }
+  .confirm-box .confirm-actions .btn{ flex: 1; }
+
+  .correcao-item{ padding: 14px 16px; border-radius: var(--radius); background: #fff; margin-bottom: 8px; border: 1px solid var(--border); border-left-width: 3px; display: flex; gap: 12px; font-size: .82rem; }
+  .correcao-item.alta{ border-left-color: var(--danger); background: #fdf7f7; }
+  .correcao-item.media{ border-left-color: var(--warn); background: #fdfaf3; }
+  .correcao-item.baixa{ border-left-color: var(--info); background: #f6fafd; }
+
+  .link-box{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .link-box.cliente{ border-left: 3px solid var(--success); }
+  .link-box.admin{ border-left: 3px solid var(--purple); background: var(--purple-soft); }
+  .link-box .link-senha{ font-family: var(--mono); font-size: 1.35rem; font-weight: 700; letter-spacing: 4px; color: var(--primary); background: #fff; padding: 8px 14px; border-radius: var(--radius-sm); border: 1px dashed var(--border-strong); text-align: center; }
+  .link-box .link-acoes{ display: flex; gap: 6px; flex-wrap: wrap; }
+  .link-box .link-acoes .btn{ flex: 1; }
+
+  .ativ-resumo{ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .ativ-card{ background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .ativ-card .lbl{ font-size: .64rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .ativ-card .val{ font-size: 1.05rem; font-weight: 700; }
+  .timeline{ max-height: 50vh; overflow-y: auto; }
+  .timeline-item{ display: flex; gap: 12px; padding: 12px 6px; border-bottom: 1px solid var(--border); font-size: .82rem; }
+  .timeline-filtros{ display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+  .toast{ position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 30px); background: #3d2b20; color: #fff; padding: 12px 22px; border-radius: var(--radius); box-shadow: var(--shadow-lg); opacity: 0; transition: all .3s; z-index: 2001; font-size: .85rem; font-weight: 600; pointer-events: none; text-align: center; }
+  .toast.show{ opacity: 1; transform: translate(-50%, 0); }
+  .toast.success{ background: var(--success); }
+  .toast.error{ background: var(--danger); }
+
+  .loader{ display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .6s linear infinite; }
+  .loader-lg{ width: 34px; height: 34px; border-width: 3px; }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .loading-inline{ text-align: center; padding: 40px 20px; color: var(--primary); }
+  .empty-state{ text-align: center; padding: 50px 20px; color: var(--muted); }
+  .empty-state .empty-ico{ width: 48px; height: 48px; margin: 0 auto 12px; color: var(--border-strong); }
+
+  .grupo-cliente{ background: #fff; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 8px; overflow: hidden; }
+  .grupo-cliente.aberto{ border-color: var(--primary); }
+  .grupo-cliente-head{ display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; border-left: 3px solid var(--primary); }
+  .grupo-cliente-head .nome-grupo{ font-size: .9rem; font-weight: 700; flex: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .grupo-cliente-head .qtd-badge{ background: var(--primary); color: #fff; padding: 2px 9px; border-radius: 999px; font-size: .68rem; font-weight: 800; }
+  .grupo-cliente-body{ display: none; padding: 10px 8px; border-top: 1px dashed var(--border); }
+  .grupo-cliente.aberto .grupo-cliente-body{ display: block; }
+
+  .hidden{ display: none !important; }
+  .mt-2{ margin-top: 8px; }
+  .text-muted{ color: var(--muted); }
+  .saving-overlay{ position: fixed; inset: 0; background: rgba(61,43,32,.75); z-index: 9999; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; color: #fff; }
+  .saving-overlay.show{ display: flex; }
+  .saving-overlay .spinner{ width: 46px; height: 46px; border: 3px solid rgba(255,255,255,.2); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+
+  .hist-item{ display: flex; gap: 12px; padding: 12px 10px; border-bottom: 1px solid var(--border); font-size: .8rem; }
+  .hist-item .origem{ font-size: .62rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+  .hist-item .origem.admin{ background: var(--primary-soft); color: var(--primary); }
+  .hist-item .origem.cliente{ background: var(--success-soft); color: var(--success); }
+
+  .cliente-row-v2 .prefs-bar{ grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: var(--radius); font-size: .68rem; color: #334155; margin-top: 6px; cursor: pointer; }
+  .cliente-row-v2 .prefs-bar .prefs-texto{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cliente-row-v2 .prefs-bar .pref-item{ margin-right: 12px; }
+  .cliente-row-v2 .prefs-expandido{ grid-column: 1 / -1; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 var(--radius) var(--radius); margin-top: -7px; font-size: .72rem; display: none; }
+  .cliente-row-v2 .prefs-expandido.show{ display: block; }
+  .cliente-row-v2 .prefs-expandido .prefs-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 20px; }
+  .cliente-row-v2 .prefs-expandido .prefs-bairro-chip{ background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 999px; font-size: .66rem; font-weight: 700; margin-right: 4px; }
+
+  .notas-corretor-tabs{ display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .nota-tab{ padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--border-strong); font-size: .76rem; font-weight: 700; cursor: pointer; }
+  .nota-tab.active{ background: var(--purple); color: #fff; border-color: var(--purple); }
+  .notas-lista{ display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-height: 55vh; overflow-y: auto; margin-bottom: 14px; }
+  .post-it{ padding: 12px 14px; border-radius: 10px; box-shadow: 0 2px 8px rgba(15,23,42,.08); display: flex; flex-direction: column; gap: 8px; min-height: 120px; }
+  .post-it.cor-amarelo{ background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 1px solid #fcd34d; }
+  .post-it.cor-azul{ background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border: 1px solid #93c5fd; }
+  .post-it.cor-verde{ background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border: 1px solid #6ee7b7; }
+  .post-it.cor-rosa{ background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border: 1px solid #f9a8d4; }
+  .post-it.cor-roxo{ background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border: 1px solid #c4b5fd; }
+  .post-it.fixada{ border: 2px solid var(--purple); }
+  .nota-nova-wrap{ display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+  .cor-picker{ display: flex; gap: 5px; }
+  .cor-dot{ width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .cor-dot.active{ border-color: #1e293b; }
+
+  .busca-cliente-wrap{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: stretch; }
+  .busca-cliente-wrap input[type="search"]{ flex: 1; min-width: 200px; }
+  .busca-cliente-wrap select{ width: auto; min-width: 220px; }
+  .btn-busca-avancada{ display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--purple); color: #fff; border: none; border-radius: var(--radius-sm); cursor: pointer; font-weight: 700; }
+  .filtros-avancados-panel{ background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; display: none; }
+  .filtros-avancados-panel.show{ display: block; }
+  .filtros-avancados-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .bairros-add-wrap{ display: flex; gap: 6px; }
+  .bairros-add-wrap button{ padding: 8px 12px; background: var(--primary); color: #fff; border: none; border-radius: var(--radius-sm); cursor: pointer; font-weight: 700; }
+  .filtro-bairro-chip{ display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; background: #f5e8e0; color: #7d3f22; border-radius: 999px; font-size: .7rem; font-weight: 700; margin: 2px; }
+
+  .prefs-opcoes{ display: flex; flex-wrap: wrap; gap: 6px; }
+  .prefs-opcao{ padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border-strong); font-size: .76rem; font-weight: 600; cursor: pointer; }
+  .prefs-opcao.active{ background: var(--primary); color: #fff; border-color: var(--primary); }
+  .prefs-tipo-btn{ padding: 10px 8px; background: #fff; border: 2px solid var(--border-strong); border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; }
+  .prefs-tipo-btn.ativo{ background: var(--primary); color: #fff; border-color: var(--primary); }
+  .prefs-aquis-btn{ padding: 10px 12px; background: #fff; border: 2px solid var(--border-strong); border-radius: 8px; font-size: .8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .prefs-aquis-btn.ativo{ background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .big-card.card-cutucada .card-ico-wrap{ background: #fef3c7; color: #b45309; }
+  .big-card.card-cutucada.active .card-ico-wrap{ background: #b45309; color: #fff; }
+  .cutucada-dias{ display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+  .cutucada-dias.ok{ background: #dcfce7; color: #166534; }
+  .cutucada-dias.atencao{ background: #fef3c7; color: #92400e; }
+  .cutucada-dias.atrasado, .cutucada-dias.nunca{ background: #fee2e2; color: #991b1b; }
+  .cutucada-atrasado-selo{ padding: 2px 8px; border-radius: 4px; font-size: .62rem; font-weight: 800; background: #fecaca; color: #991b1b; }
+
+  .relatorio-modal{ max-width: 780px; }
+  .relatorio-secao{ margin-bottom: 18px; }
+  .relatorio-secao-titulo{ font-size: .7rem; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .relatorio-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .relatorio-grid.full{ grid-template-columns: 1fr; }
+  .relatorio-campo{ background: var(--bg); padding: 10px 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--border-strong); }
+  .relatorio-campo .lbl{ font-size: .6rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .relatorio-campo .val{ font-size: .88rem; font-weight: 700; }
+  .relatorio-descricao-box{ background: #fefce8; border: 1px solid #fde68a; border-radius: var(--radius-sm); padding: 12px 14px; font-size: .82rem; white-space: pre-wrap; max-height: 240px; overflow-y: auto; }
+  .relatorio-link-item{ display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); text-decoration: none; color: var(--text); font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+  .relatorio-rodape{ display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+  .iframe-captar-backdrop{ position: fixed; inset: 0; background: rgba(61,43,32,.78); z-index: 1500; display: none; align-items: center; justify-content: center; padding: 24px; }
+  .iframe-captar-backdrop.show{ display: flex; }
+  .iframe-captar-wrap{ background: #fff; border-radius: 14px; width: 100%; height: 100%; max-width: 1500px; max-height: 95vh; display: flex; flex-direction: column; overflow: hidden; }
+  .iframe-captar-head{ display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: #3d2b20; color: #fff; }
+  .iframe-captar-body{ flex: 1; position: relative; }
+  .iframe-captar-body iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand" onclick="irParaHomeAdmin()" title="Ir para o início">
+      <div class="brand-icon">ADM</div>
+      <div class="brand-text">
+        <div class="brand-title">Lima Ribeiro</div>
+        <div class="brand-sub">Gestor Admin</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="btn-header notas" id="btnNotas" onclick="abrirNotas()" title="Bloco de notas por corretor">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        <span class="lbl-txt">Notas</span>
+        <span class="badge-num zero" id="notasBadgeNum"></span>
+      </button>
+
+      <button class="btn-header atualizar espaco-esq" id="btnAtualizar" onclick="atualizarSomenteBadges()" title="Atualizar badges">
+        <svg class="ico" id="icoAtualizar" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span class="lbl-txt">Atualizar</span>
+      </button>
+
+      <button class="btn-header captar" id="btnCaptar" onclick="abrirCaptacoes()" title="Captações QPreço">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span class="lbl-txt">Captar</span>
+        <span class="badge-num zero" id="captarBadgeNum"></span>
+      </button>
+
+      <button class="btn-header leads" id="btnLeads" onclick="abrirLeads()" title="Leads">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="lbl-txt">Leads</span>
+        <span class="badge-num zero" id="leadsBadgeNum"></span>
+      </button>
+
+      <button class="btn-header indique" id="btnIndiqueGanhe" onclick="abrirIndiqueGanhe()" title="Gestor de Indicações">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+        <span class="lbl-txt">Indique</span>
+        <span class="badge-pend zero" id="badgeIndiquePend"></span>
+      </button>
+
+      <button class="btn-header imoveis" onclick="abrirImoveisAdmin()" title="Catálogo geral de imóveis">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="lbl-txt">Imóveis</span>
+      </button>
+
+      <button class="btn-header mobile-hidden" onclick="abrirLinkTQC()" title="Traga seu cliente">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="lbl-txt">Link TQC</span>
+      </button>
+
+      <button class="btn-header correcoes mobile-hidden" id="btnCorrecoes" onclick="abrirCorrecoes()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span class="lbl-txt">Correções</span>
+        <span class="badge-num zero" id="correcoesBadgeNum"></span>
+      </button>
+
+      <button class="btn-header sair sair-desktop-only" id="btnSair" onclick="sair()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span class="lbl-txt">Sair</span>
+      </button>
+
+      <button class="btn-menu-mobile" id="btnMenuMobile" onclick="abrirMenuMobile()" title="Menu">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-mobile-backdrop" id="menuMobileBackdrop" onclick="fecharMenuMobile(event)">
+  <div class="menu-mobile-painel" onclick="event.stopPropagation()">
+    <button class="menu-mobile-item" onclick="menuMobileAcao('tqc')">Link TQC</button>
+    <button class="menu-mobile-item" onclick="menuMobileAcao('correcoes')">Correções <span class="badge-num" id="correcoesBadgeNumMobile">0</span></button>
+    <button class="menu-mobile-item danger" onclick="menuMobileAcao('sair')">Sair</button>
+  </div>
+</div>
+
+<div class="login-wrap hidden" id="adminLoginView">
+  <div class="login-card">
+    <div class="login-logo">LR</div>
+    <h2>Painel Administrativo</h2>
+    <p class="sub" id="adminLoginSub">Acesso restrito à equipe Lima Ribeiro.</p>
+    <div class="form-group">
+      <label>Senha do administrador</label>
+      <div class="input-pass-wrap">
+        <input type="password" id="inputAdminSenha" placeholder="Digite a senha" onkeydown="if(event.key==='Enter') entrarAdmin()">
+        <button type="button" class="btn-eye" onclick="toggleSenhaAdmin(this)" title="Mostrar senha">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-full" id="btnEntrarAdmin" onclick="entrarAdmin()">Entrar no painel</button>
+  </div>
+</div>
+
+<div class="container hidden" id="homeView">
+  <div class="big-cards">
+    <!-- CARD EM DESTAQUE: PROPOSTAS ENVIADAS POR CLIENTES -->
+    <div class="big-card card-propostas" id="cardPropostas" onclick="abrirPainel('propostas')">
+      <span class="bal zero" id="balPropostas">0</span>
+      <div class="card-ico-wrap">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+      </div>
+      <div style="width:100%;">
+        <div class="titulo">Propostas Recebidas</div>
+        <div class="sub">Intenções de compra e condições enviadas</div>
+      </div>
+      <div class="propostas-preview-strip" id="propostasPreviewStrip">
+        <span>Nenhuma proposta pendente no momento</span>
+      </div>
+    </div>
+
+    <div class="big-card active" id="cardAgenda" onclick="abrirPainel('agenda')">
+      <span class="bal zero" id="balAgenda">0</span>
+      <div class="card-ico-wrap">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div style="width:100%;">
+        <div class="titulo">Agenda</div>
+        <div class="sub">Visitas agendadas</div>
+        <div class="agenda-corretores-lista" id="agendaCorretoresLista"></div>
+      </div>
+    </div>
+
+    <div class="big-card" id="cardVisitar" onclick="abrirPainel('visitar')">
+      <span class="bal zero" id="balVisitar">0</span>
+      <div class="card-ico-wrap" style="background:var(--warn-soft); color:var(--warn);">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 12 19 16 14"/></svg>
+      </div>
+      <div style="width:100%;">
+        <div class="titulo">Querem Visitar</div>
+        <div class="sub">Solicitações dos clientes</div>
+        <div class="agenda-corretores-lista" id="visitarCorretoresLista"></div>
+      </div>
+    </div>
+
+    <div class="big-card" id="cardGostei" onclick="abrirPainel('gostei')">
+      <span class="bal zero" id="balGostei">0</span>
+      <div class="card-ico-wrap" style="background:var(--success-soft); color:var(--success);">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div style="width:100%;">
+        <div class="titulo">Gostei</div>
+        <div class="sub">Clientes interessados</div>
+        <div class="agenda-corretores-lista" id="gosteiCorretoresLista"></div>
+      </div>
+    </div>
+
+    <div class="big-card" id="cardClientes" onclick="abrirPainel('clientes')">
+      <span class="bal blue" id="balClientes">0</span>
+      <div class="card-ico-wrap">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div style="width:100%;">
+        <div class="titulo">Clientes</div>
+        <div class="sub">Cadastro e gestão</div>
+        <div class="agenda-corretores-lista" id="clientesCorretoresLista"></div>
+      </div>
+    </div>
+
+    <div class="big-card card-cutucada" id="cardCutucadaHugo" onclick="abrirPainel('cutucadaHugo')">
+      <span class="bal zero" id="balCutucadaHugo">0</span>
+      <div class="card-ico-wrap">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+      <div style="width:100%;">
+        <div class="titulo">Cutucada Hugo</div>
+        <div class="sub">Sem interação há 3+ dias</div>
+        <div class="agenda-corretores-lista" id="cutucadaHugoCorretoresLista"></div>
+      </div>
+    </div>
+
+    <div class="big-card card-cutucada" id="cardCutucadaCarol" onclick="abrirPainel('cutucadaCarol')">
+      <span class="bal zero" id="balCutucadaCarol">0</span>
+      <div class="card-ico-wrap">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+      <div style="width:100%;">
+        <div class="titulo">Cutucada Carol</div>
+        <div class="sub">Sem interação há 3+ dias</div>
+        <div class="agenda-corretores-lista" id="cutucadaCarolCorretoresLista"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL PROPOSTAS -->
+  <div class="panel hidden" id="panelPropostas">
+    <div class="panel-head">
+      <h2>
+        <svg class="ico ico-lg" viewBox="0 0 24 24" style="color:var(--success-bright);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+        Propostas e Condições Enviadas
+      </h2>
+      <div class="panel-head-actions">
+        <button class="btn btn-ghost btn-sm" onclick="recarregarPainel('propostas')">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Atualizar
+        </button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="filtros-wrap">
+        <div class="filtro-grupo" id="filtrosPropostasCorretores"><span class="lbl">Corretor:</span></div>
+        <button class="chip chip-concluidas" id="btnVerAtendidasPropostas" onclick="alternarPropostasAtendidas()">Ver atendidas</button>
+      </div>
+      <div class="busca-cliente-wrap">
+        <input type="search" id="buscaPropostas" placeholder="Buscar por cliente, rua, bairro ou código..." oninput="renderizarPropostas()">
+      </div>
+      <div class="agenda-lista" id="propostasLista">
+        <div class="loading-inline"><span class="loader loader-lg"></span><p>Carregando propostas...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL AGENDA -->
+  <div class="panel hidden" id="panelAgenda">
+    <div class="panel-head">
+      <h2>
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agenda de Visitas
+      </h2>
+      <div class="panel-head-actions">
+        <button class="btn btn-soft btn-sm" onclick="copiarAgendaHoje()" title="Copiar visitas de hoje para WhatsApp">
+          📲 Copiar hoje
+        </button>
+        <button class="btn btn-evento btn-sm" onclick="abrirNovoEvento()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Novo evento
+        </button>
+        <button class="btn btn-ghost btn-sm" onclick="atualizarAgendaForte()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Atualizar
+        </button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div id="filtrosAgenda" class="filtros-wrap"></div>
+      <div class="agenda-lista" id="agendaLista">
+        <div class="loading-inline"><span class="loader loader-lg"></span><p>Carregando agenda...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL QUEREM VISITAR -->
+  <div class="panel hidden" id="panelVisitar">
+    <div class="panel-head">
+      <h2>
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 12 19 16 14"/></svg>
+        Querem Visitar
+      </h2>
+      <button class="btn btn-ghost btn-sm" onclick="recarregarPainel('visitar')">Atualizar</button>
+    </div>
+    <div class="panel-body">
+      <div class="filtros-wrap">
+        <div class="filtro-grupo" id="filtrosVisitarCorretores"><span class="lbl">Corretor:</span></div>
+        <button class="chip chip-concluidas" id="btnVerConcluidasVisitar" onclick="alternarConcluidas('visitar')">Ver concluídas</button>
+      </div>
+      <div class="agenda-lista" id="visitarLista"></div>
+    </div>
+  </div>
+
+  <!-- PAINEL GOSTEI -->
+  <div class="panel hidden" id="panelGostei">
+    <div class="panel-head">
+      <h2>
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Gostei
+      </h2>
+      <button class="btn btn-ghost btn-sm" onclick="recarregarPainel('gostei')">Atualizar</button>
+    </div>
+    <div class="panel-body">
+      <div class="filtros-wrap">
+        <div class="filtro-grupo" id="filtrosGosteiCorretores"><span class="lbl">Corretor:</span></div>
+        <button class="chip chip-concluidas" id="btnVerConcluidasGostei" onclick="alternarConcluidas('gostei')">Ver concluídas</button>
+      </div>
+      <div class="agenda-lista" id="gosteiLista"></div>
+    </div>
+  </div>
+
+  <!-- PAINEL CLIENTES -->
+  <div class="panel hidden" id="panelClientes">
+    <div class="panel-head">
+      <h2>
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Clientes
+      </h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="recarregarPainel('clientes')">Atualizar</button>
+        <button class="btn btn-primary btn-sm" onclick="abrirNovoCliente()">+ Novo cliente</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="filtros-wrap" id="filtrosClientes"></div>
+      <div class="busca-cliente-wrap">
+        <input type="search" id="buscaCliente" placeholder="Buscar nome, telefone, bairro, valor..." oninput="onBuscaClienteChanged()">
+        <select id="ordenacaoCliente" onchange="renderizarClientes()">
+          <option value="alfabetica">Nome (A-Z)</option>
+          <option value="recentes">Recentes (edição admin)</option>
+          <option value="data">Cadastro (mais novo)</option>
+          <option value="acao-cliente">Última ação do cliente</option>
+          <option value="acao-admin">Última ação do admin</option>
+          <option value="acesso-recente">Último acesso (mais recente)</option>
+          <option value="acesso-antigo">Último acesso (mais antigo)</option>
+          <option value="cutucada-recente">Cutucadas (mais recentes)</option>
+          <option value="cutucada-antiga">Cutucadas (mais antigas)</option>
+          <option value="sem-cutucada">Sem cutucada</option>
+        </select>
+        <button class="btn-busca-avancada" id="btnBuscaAvancada" onclick="toggleBuscaAvancada()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="lbl-btn-avancada">Busca avançada</span>
+        </button>
+      </div>
+
+      <div class="filtros-avancados-panel" id="filtrosAvancadosPanel">
+        <div class="filtros-avancados-grid">
+          <div class="campo full">
+            <label>Bairros de preferência</label>
+            <div class="bairros-add-wrap">
+              <input type="text" id="faBairroInput" placeholder="Digite um bairro e clique em +" onkeydown="if(event.key==='Enter'){event.preventDefault();adicionarBairroBuscaAvancada();}">
+              <button type="button" onclick="adicionarBairroBuscaAvancada()">+ Add</button>
+            </div>
+            <div class="filtros-avancados-bairros" id="faBairrosChips"></div>
+          </div>
+          <div class="campo"><label>Preço do imóvel (R$)</label><input type="text" id="faPreco" placeholder="Ex: 800000" inputmode="numeric"></div>
+          <div class="campo"><label>Condomínio (R$)</label><input type="text" id="faCondominio" placeholder="Ex: 800" inputmode="numeric"></div>
+          <div class="campo"><label>Quartos (mínimo)</label><select id="faQuartos"><option value="">Tanto faz</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
+          <div class="campo"><label>Suítes (mínimo)</label><select id="faSuites"><option value="">Tanto faz</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
+          <div class="campo"><label>Vagas (mínimo)</label><select id="faVagas"><option value="">Tanto faz</option><option value="0">0</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+          <div class="campo"><label>Acessibilidade</label><select id="faAcessibilidade"><option value="tanto faz">Tanto faz</option><option value="sim">Sim</option><option value="nao">Não</option></select></div>
+          <div class="campo"><label>Elevador</label><select id="faElevador"><option value="tanto faz">Tanto faz</option><option value="sim">Sim</option><option value="nao">Não</option></select></div>
+          <div class="campo"><label>Tipo</label><select id="faTipo"><option value="tanto faz">Tanto faz</option><option value="cobertura">Cobertura</option><option value="area privativa">Área privativa</option><option value="apartamento">Apartamento</option><option value="casa">Casa</option></select></div>
+          <div class="campo full"><label>Outros (texto livre)</label><input type="text" id="faOutros" placeholder="Ex: piscina, varanda gourmet..."></div>
+        </div>
+        <div class="filtros-avancados-info" id="faInfo"></div>
+        <div class="filtros-avancados-acoes">
+          <button class="btn btn-ghost btn-sm" onclick="limparBuscaAvancada()">Limpar</button>
+          <button class="btn btn-primary btn-sm" onclick="executarBuscaAvancada()">Buscar clientes</button>
+        </div>
+      </div>
+
+      <div class="clientes-lista" id="clientesLista"></div>
+      <div class="empty-state hidden" id="clientesEmpty"><h3>Nenhum cliente encontrado</h3><p>Ajuste os filtros ou cadastre um novo.</p></div>
+    </div>
+  </div>
+
+  <!-- PAINEL CUTUCADA HUGO -->
+  <div class="panel hidden" id="panelCutucadaHugo">
+    <div class="panel-head">
+      <h2>Cutucada Hugo — Clientes sem interação</h2>
+      <button class="btn btn-ghost btn-sm" onclick="recarregarPainel('cutucadaHugo')">Atualizar</button>
+    </div>
+    <div class="panel-body">
+      <div style="background:#fef3c7; border-left:3px solid #f59e0b; padding:10px 14px; border-radius:var(--radius-sm); font-size:.78rem; color:#78350f; margin-bottom:14px;">
+        ⚠️ <strong>Clientes da carteira do Hugo</strong> sem cutucada há mais de <strong>3 dias</strong> (ou nunca cutucados).
+      </div>
+      <div class="filtros-wrap" id="filtrosCutucadaHugo"></div>
+      <div class="busca-cliente-wrap">
+        <input type="search" id="buscaCutucadaHugo" placeholder="Buscar nome, telefone..." oninput="onBuscaCutucadaChanged()">
+        <select id="ordenacaoCutucadaHugo" onchange="renderizarCutucadas()">
+          <option value="mais-atrasado">Mais tempo sem cutucada</option>
+          <option value="menos-atrasado">Menos tempo sem cutucada</option>
+          <option value="alfabetica">Nome (A-Z)</option>
+        </select>
+      </div>
+      <div class="clientes-lista" id="cutucadaListaHugo"></div>
+      <div class="empty-state hidden" id="cutucadaEmptyHugo"><h3>Todos os clientes do Hugo em dia 🎉</h3></div>
+    </div>
+  </div>
+
+  <!-- PAINEL CUTUCADA CAROL -->
+  <div class="panel hidden" id="panelCutucadaCarol">
+    <div class="panel-head">
+      <h2>Cutucada Carol — Clientes sem interação</h2>
+      <button class="btn btn-ghost btn-sm" onclick="recarregarPainel('cutucadaCarol')">Atualizar</button>
+    </div>
+    <div class="panel-body">
+      <div style="background:#fef3c7; border-left:3px solid #f59e0b; padding:10px 14px; border-radius:var(--radius-sm); font-size:.78rem; color:#78350f; margin-bottom:14px;">
+        ⚠️ <strong>Clientes da carteira da Carol</strong> sem cutucada há mais de <strong>3 dias</strong> (ou nunca cutucados).
+      </div>
+      <div class="filtros-wrap" id="filtrosCutucadaCarol"></div>
+      <div class="busca-cliente-wrap">
+        <input type="search" id="buscaCutucadaCarol" placeholder="Buscar nome, telefone..." oninput="onBuscaCutucadaChanged()">
+        <select id="ordenacaoCutucadaCarol" onchange="renderizarCutucadas()">
+          <option value="mais-atrasado">Mais tempo sem cutucada</option>
+          <option value="menos-atrasado">Menos tempo sem cutucada</option>
+          <option value="alfabetica">Nome (A-Z)</option>
+        </select>
+      </div>
+      <div class="clientes-lista" id="cutucadaListaCarol"></div>
+      <div class="empty-state hidden" id="cutucadaEmptyCarol"><h3>Todos os clientes da Carol em dia 🎉</h3></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAIS -->
+<div class="modal-backdrop" id="linkVitrineBackdrop">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-close" onclick="fecharLinkVitrine()">✕</button>
+    <h2>Link da Vitrine — <span id="linkVitrineNome" style="color:var(--text-soft);font-weight:600;"></span></h2>
+    <div id="linkVitrineLoading" class="loading-inline"><span class="loader loader-lg"></span><p>Gerando links...</p></div>
+    <div id="linkVitrineConteudo" class="hidden">
+      <div class="link-box cliente">
+        <div class="link-titulo">Para enviar ao cliente</div>
+        <div class="link-apelido"><strong id="linkClienteApelido">—</strong> · senha abaixo</div>
+        <div class="link-senha" id="linkClienteSenha">------</div>
+        <div class="link-acoes">
+          <button class="btn btn-success btn-sm" onclick="copiarLinkCliente()">Copiar link</button>
+          <button class="btn btn-ghost btn-sm" onclick="gerarTextoWhatsAppLinkCliente()">Texto WhatsApp</button>
+        </div>
+      </div>
+      <div style="height:14px;"></div>
+      <div class="link-box admin">
+        <div class="link-titulo">Para você (admin)</div>
+        <div class="link-apelido"><strong id="linkAdminApelido">—</strong> · senha abaixo</div>
+        <div class="link-senha" id="linkAdminSenha">------</div>
+        <div class="link-acoes">
+          <button class="btn btn-purple btn-sm" onclick="abrirVitrineComoAdmin()">Abrir vitrine admin</button>
+          <button class="btn btn-ghost btn-sm" onclick="copiarLinkAdmin()">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="atividadeBackdrop">
+  <div class="modal" style="max-width:720px;">
+    <button class="modal-close" onclick="fecharAtividade()">✕</button>
+    <h2>Atividade — <span id="ativNomeCliente" style="color:var(--text-soft);font-weight:600;"></span></h2>
+    <div class="ativ-resumo" id="ativResumo"></div>
+    <div class="timeline-filtros">
+      <button class="chip active" data-ativ-filter="todos" onclick="setFiltroAtividade('todos', this)">Tudo</button>
+      <button class="chip" data-ativ-filter="acessos" onclick="setFiltroAtividade('acessos', this)">🔐 Acessos</button>
+      <button class="chip" data-ativ-filter="cliente" onclick="setFiltroAtividade('cliente', this)">👤 Ações do cliente</button>
+      <button class="chip" data-ativ-filter="admin" onclick="setFiltroAtividade('admin', this)">🛡️ Ações do admin</button>
+    </div>
+    <div class="timeline" id="ativTimeline"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="clienteModalBackdrop">
+  <div class="modal" style="max-width:640px;">
+    <button class="modal-close" onclick="fecharClienteModal()">✕</button>
+    <h2 id="clienteModalTitle">Cadastrar cliente</h2>
+    <div class="form-group"><label>Telefone <span class="req">*</span></label><input type="tel" id="cliTelefone" inputmode="numeric" maxlength="16" oninput="mascaraTelefone(this)"></div>
+    <div class="form-group"><label>Nome completo <span class="req">*</span></label><input type="text" id="cliNome"></div>
+    <div class="form-group"><label>Corretor <span class="req">*</span></label><select id="cliCorretor"></select></div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px;">
+      <div class="form-group"><label>TQC</label><select id="cliTQC"><option value="">Não</option><option value="Sim">Sim</option></select></div>
+      <div class="form-group"><label>Investidor</label><select id="cliCAR"><option value="">Não</option><option value="Sim">Sim</option></select></div>
+      <div class="form-group"><label>Inativo</label><select id="cliInativo"><option value="">Não</option><option value="Sim">Sim</option></select></div>
+    </div>
+    <div class="form-group"><label>Link da vitrine</label><input type="text" id="cliLinkVitrine" readonly style="background:var(--bg); font-size:.78rem; font-family:var(--mono);"></div>
+    <div class="form-group"><label>Link Filtro QuintoAndar — Novidades 15 dias</label><input type="url" id="cliLinkNovidades" placeholder="https://www.quintoandar.com.br/..."></div>
+    <div class="form-group"><label>Link Filtro QuintoAndar — Todos no perfil</label><input type="url" id="cliLinkPerfil" placeholder="https://www.quintoandar.com.br/..."></div>
+    <div class="form-group">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+        <label style="margin-bottom:0;">Preferências de imóvel</label>
+        <button type="button" class="btn btn-soft btn-xs" onclick="abrirPrefsDoClienteModal()">Editar preferências</button>
+      </div>
+      <div id="cliPrefsResumo" style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; font-size:.78rem;">Nenhuma preferência cadastrada ainda.</div>
+    </div>
+    <div class="form-group">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+        <label style="margin-bottom:0;">Observações internas</label>
+        <button type="button" class="btn btn-soft btn-xs" onclick="abrirModalObs()">Abrir</button>
+      </div>
+      <textarea id="cliObservacao" readonly style="background:var(--bg);"></textarea>
+    </div>
+    <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap;">
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-ghost" id="btnHistoricoCliente" onclick="abrirHistoricoCliente()">Histórico</button>
+        <button type="button" class="btn btn-purple hidden" id="btnCriarAcessoAdmin" onclick="criarAcessoAdminDoCliente()">Criar acesso admin</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-ghost" onclick="fecharClienteModal()">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btnSalvarCliente" onclick="salvarCliente()">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="prefsModalBackdrop">
+  <div class="modal" style="max-width:640px;">
+    <button class="modal-close" onclick="fecharPrefsModal()">✕</button>
+    <h2 style="justify-content:space-between; flex-wrap:wrap;">
+      <span>Preferências — <span id="prefsModalNome" style="color:var(--text-soft); font-weight:600;"></span></span>
+      <button type="button" class="btn btn-soft btn-xs" onclick="copiarLinkFormulario()">Copiar link</button>
+    </h2>
+    <div class="form-group"><label>Bairros / Regiões</label><textarea id="prefsBairrosTxt" rows="2" style="min-height:56px;"></textarea></div>
+    <div class="form-group">
+      <label>Tipo de imóvel</label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <button type="button" class="prefs-tipo-btn" data-tipo="apartamento padrao" onclick="togglePrefsTipo(this)"><span>🏢</span><span>Apartamento Padrão</span></button>
+        <button type="button" class="prefs-tipo-btn" data-tipo="apartamento cobertura" onclick="togglePrefsTipo(this)"><span>🏙️</span><span>Apartamento Cobertura</span></button>
+        <button type="button" class="prefs-tipo-btn" data-tipo="apartamento area privativa" onclick="togglePrefsTipo(this)"><span>🏘️</span><span>Apartamento Área Privativa</span></button>
+        <button type="button" class="prefs-tipo-btn" data-tipo="casa" onclick="togglePrefsTipo(this)"><span>🏡</span><span>Casa</span></button>
+      </div>
+    </div>
+    <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div><label>Valor máximo (R$)</label><input type="text" id="prefsPrecoMax" inputmode="numeric"></div>
+      <div id="prefsBlocoCond" style="display:none;"><label>Condomínio aceitável (R$)</label><input type="text" id="prefsCondMax" inputmode="numeric"></div>
+    </div>
+    <div class="form-group">
+      <label>Como pretende adquirir</label>
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <button type="button" class="prefs-aquis-btn" data-aquis="avista" onclick="escolherPrefsAquisicao('avista', this)">💵 Recursos próprios (à vista)</button>
+        <button type="button" class="prefs-aquis-btn" data-aquis="financiado" onclick="escolherPrefsAquisicao('financiado', this)">🏦 Financiado</button>
+        <button type="button" class="prefs-aquis-btn" data-aquis="misto" onclick="escolherPrefsAquisicao('misto', this)">🔀 Parte à vista, parte financiado</button>
+      </div>
+      <div id="prefsMisturaWrap" style="display:none; background:#f5e8d8; border:1px dashed #3d2b20; border-radius:8px; padding:10px; margin-top:8px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div><label>% à vista</label><input type="number" id="prefsMisturaAvista" min="1" max="99" oninput="calcPrefsMistura()"></div>
+          <div><label>% financiado</label><input type="number" id="prefsMisturaFinanc" min="1" max="99" oninput="calcPrefsMistura()"></div>
+        </div>
+        <div id="prefsMisturaInfo" style="margin-top:6px; font-size:.68rem; font-weight:700; text-align:center;"></div>
+      </div>
+    </div>
+    <div class="form-group"><label>Quartos</label><div class="prefs-opcoes" id="prefsQuartosOpcoes" data-campo="quartos"></div></div>
+    <div class="form-group"><label>Suítes</label><div class="prefs-opcoes" id="prefsSuitesOpcoes" data-campo="suites"></div></div>
+    <div class="form-group"><label>Vagas</label><div class="prefs-opcoes" id="prefsVagasOpcoes" data-campo="vagas"></div></div>
+    <div class="form-group"><label>📐 Metragem mínima (m²)</label><input type="text" id="prefsMetragemMin" inputmode="numeric" maxlength="5"></div>
+    <div class="form-group"><label>Precisa de acessibilidade?</label><div class="prefs-opcoes" id="prefsAcessoOpcoes" data-campo="acessibilidade"></div></div>
+    <div class="form-group"><label>Obrigatório ter elevador?</label><div class="prefs-opcoes" id="prefsElevadorOpcoes" data-campo="elevador"></div></div>
+    <div class="form-group"><label>Sem escada?</label><div class="prefs-opcoes" id="prefsSemEscadaOpcoes" data-campo="semEscada"></div></div>
+    <div class="form-group"><label>Detalhes extras</label><textarea id="prefsExtras" style="min-height:70px;"></textarea></div>
+    <div style="display:flex; gap:8px; justify-content:space-between;">
+      <button type="button" class="btn btn-ghost" onclick="fecharPrefsModal()">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="btnSalvarPrefs" onclick="salvarPrefsCliente()">Salvar preferências</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="notasBackdrop">
+  <div class="modal" style="max-width:760px;">
+    <button class="modal-close" onclick="fecharNotas()">✕</button>
+    <h2>Bloco de Notas</h2>
+    <div class="notas-corretor-tabs" id="notasCorretorTabs"></div>
+    <div class="notas-lista" id="notasLista"></div>
+    <div class="nota-nova-wrap">
+      <input type="text" id="notaNovaTitulo" placeholder="Título (opcional)" maxlength="80">
+      <textarea id="notaNovaTexto" placeholder="Escreva sua anotação..." maxlength="2000"></textarea>
+      <div class="cor-picker" id="notaNovaCores">
+        <div class="cor-dot" data-cor="amarelo" style="background:#fcd34d;" onclick="escolherCorNovaNota('amarelo')"></div>
+        <div class="cor-dot" data-cor="azul" style="background:#93c5fd;" onclick="escolherCorNovaNota('azul')"></div>
+        <div class="cor-dot" data-cor="verde" style="background:#6ee7b7;" onclick="escolherCorNovaNota('verde')"></div>
+        <div class="cor-dot" data-cor="rosa" style="background:#f9a8d4;" onclick="escolherCorNovaNota('rosa')"></div>
+        <div class="cor-dot" data-cor="roxo" style="background:#c4b5fd;" onclick="escolherCorNovaNota('roxo')"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <label style="margin:0; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="notaNovaFixada" style="width:auto;"> Fixar no topo</label>
+        <button class="btn btn-primary btn-sm" id="btnSalvarNota" onclick="salvarNovaNota()">Adicionar nota</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="obsModalBackdrop">
+  <div class="modal-obs">
+    <button class="modal-close" onclick="fecharModalObs()">✕</button>
+    <h2>Observações internas</h2>
+    <textarea id="obsGrande" placeholder="Escreva tudo que quiser sobre esse cliente..."></textarea>
+    <div class="foot">
+      <span class="contador" id="obsContador">0 caracteres</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" onclick="fecharModalObs()">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarModalObs()">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="tempModalBackdrop">
+  <div class="modal" style="max-width:440px;">
+    <button class="modal-close" onclick="fecharTempModal()">✕</button>
+    <h2>Temperatura do cliente</h2>
+    <p class="text-muted" style="margin-bottom:18px; font-size:.82rem;" id="tempModalSub">—</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button class="btn btn-ghost" style="justify-content:flex-start;" onclick="escolherTemperatura('quente')">🔥 Quente</button>
+      <button class="btn btn-ghost" style="justify-content:flex-start;" onclick="escolherTemperatura('morno')">🌡️ Morno</button>
+      <button class="btn btn-ghost" style="justify-content:flex-start;" onclick="escolherTemperatura('frio')">❄️ Frio</button>
+      <button class="btn btn-ghost" style="justify-content:flex-start; border-style:dashed;" onclick="escolherTemperatura('automatico')">↻ Voltar ao automático</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="chaveModalBackdrop">
+  <div class="modal" style="max-width:520px;">
+    <button class="modal-close" onclick="fecharChaveModal()">✕</button>
+    <h2>Onde pegar a chave</h2>
+    <p class="text-muted" style="margin-bottom:16px; font-size:.82rem;" id="chaveModalSub">—</p>
+    <div id="chaveModalTexto" style="background:var(--warn-soft); border:1px solid #e2d3a8; border-radius:var(--radius); padding:16px; white-space:pre-wrap;"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="zapModalBackdrop">
+  <div class="modal" style="max-width:440px;">
+    <button class="modal-close" onclick="fecharModalWhatsAppAgenda()">✕</button>
+    <h2>Enviar WhatsApp</h2>
+    <p class="text-muted" style="margin-bottom:18px; font-size:.82rem;" id="zapModalSub">—</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button class="btn btn-success" onclick="zapConfirmarVisita()">Confirmar visita (texto pronto)</button>
+      <button class="btn btn-ghost" onclick="zapConversaEmBranco()">Conversa em branco</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="finalizarBackdrop">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-close" onclick="fecharModalFinalizar()">✕</button>
+    <h2>Registro de Visita</h2>
+    <p class="text-muted" style="margin-bottom:16px; font-size:.82rem;" id="finalizarModalSub">—</p>
+    <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:18px;">
+      <div style="font-size:.66rem; font-weight:800; color:var(--muted); text-transform:uppercase; margin-bottom:8px;">Link das condições de compra</div>
+      <div id="finalizarLinkTexto" style="font-family:var(--mono); font-size:.74rem; background:#fff; padding:10px 12px; border-radius:var(--radius-sm); border:1px dashed var(--border-strong); word-break:break-all;">Carregando...</div>
+      <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" id="btnCopiarLinkCondicao" onclick="copiarLinkCondicaoFinalizar()" style="flex:1;">Copiar link</button>
+        <button class="btn btn-success btn-sm" id="btnEnviarLinkWhatsApp" onclick="enviarLinkCondicaoWhatsApp()" style="flex:1;">Enviar no WhatsApp</button>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="fecharModalFinalizar()">Fechar sem finalizar</button>
+      <button class="btn btn-success" style="flex:1;" onclick="finalizarConcluirEtapa1()">Concluir e finalizar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="finalizarEtapa2Backdrop">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal-close" onclick="fecharFinalizarEtapa2()">✕</button>
+    <h2>A visita aconteceu?</h2>
+    <p class="text-muted" style="margin-bottom:18px; font-size:.82rem;" id="finalizarEtapa2Sub">—</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button class="btn btn-success" onclick="finalizarRegistrar()">Sim, registrar visita</button>
+      <button class="btn btn-danger" onclick="finalizarCancelar()">Não, cancelar visita</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="visitaBackdrop">
+  <div class="modal" style="max-width:480px;">
+    <button class="modal-close" onclick="fecharVisitaModal()">✕</button>
+    <h2>Registrar visita realizada</h2>
+    <input type="hidden" id="visitaImovelId">
+    <div class="form-group"><label>Data da visita <span class="req">*</span></label><input type="date" id="visitaData"></div>
+    <div class="form-group"><label>O que o cliente achou?</label><textarea id="visitaAvaliacao"></textarea></div>
+    <button class="btn btn-primary btn-full" onclick="salvarVisita(event)">Salvar</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="eventoBackdrop">
+  <div class="modal" style="max-width:520px;">
+    <button class="modal-close" onclick="fecharEventoModal()">✕</button>
+    <h2><span id="eventoModalTitulo">Novo evento</span></h2>
+    <input type="hidden" id="eventoId">
+    <div class="form-group"><label>Título <span class="req">*</span></label><input type="text" id="eventoTitulo"></div>
+    <div class="form-group"><label>Descrição</label><textarea id="eventoDescricao" style="min-height:80px;"></textarea></div>
+    <div class="form-group"><label>Data e hora <span class="req">*</span></label><input type="datetime-local" id="eventoDataHora"></div>
+    <div class="form-group"><label>Corretor <span class="req">*</span></label><select id="eventoCorretor"></select></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="fecharEventoModal()">Cancelar</button>
+      <button class="btn btn-evento" id="btnSalvarEvento" onclick="salvarEvento(event)">Salvar evento</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="agendarBackdrop">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-close" onclick="fecharAgendarModal()">✕</button>
+    <h2>Editar agendamento</h2>
+    <input type="hidden" id="agendarImovelId">
+    <div class="form-group"><label>Data e hora <span class="req">*</span></label><input type="datetime-local" id="agendarDataHora"></div>
+    <div style="display:grid; grid-template-columns: 2fr 1fr 2fr; gap:12px;">
+      <div class="form-group"><label>Rua <span class="req">*</span></label><input type="text" id="agendarRua"></div>
+      <div class="form-group"><label>Número <span class="req">*</span></label><input type="text" id="agendarNumero"></div>
+      <div class="form-group"><label>Bairro</label><input type="text" id="agendarBairro"></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-primary" style="flex:1" onclick="salvarAgendamento(event)">Salvar alterações</button>
+      <button class="btn btn-ghost" id="btnCancelarAgendamento" onclick="cancelarAgendamento()">Cancelar agendamento</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="histCliBackdrop">
+  <div class="modal" style="max-width:640px;">
+    <button class="modal-close" onclick="fecharHistoricoCliente()">✕</button>
+    <h2>Histórico do cliente</h2>
+    <p class="text-muted" style="margin-bottom:16px; font-size:.8rem;" id="histCliSub">—</p>
+    <div id="histCliLista" style="max-height:60vh; overflow-y:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg);"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="correcoesBackdrop">
+  <div class="modal" style="max-width:720px;">
+    <button class="modal-close" onclick="fecharCorrecoes()">✕</button>
+    <h2>Correções pendentes</h2>
+    <div id="correcoesLista" style="max-height:65vh; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="senhaGeradaBackdrop">
+  <div class="modal" style="max-width:460px; text-align:center;">
+    <button class="modal-close" onclick="fecharSenhaGerada()">✕</button>
+    <h2 style="justify-content:center;" id="senhaGeradaTitulo">Acesso criado</h2>
+    <p class="text-muted" style="margin-bottom:18px; font-size:.82rem;" id="senhaGeradaSub"></p>
+    <div style="background:var(--bg); border:1px dashed var(--border-strong); border-radius:var(--radius); padding:16px; margin-bottom:16px;">
+      <div id="senhaGeradaApelido" style="font-size:.92rem; font-weight:700; margin-bottom:10px;"></div>
+      <div id="senhaGeradaValor" style="font-family:var(--mono); font-size:1.7rem; font-weight:700; letter-spacing:6px; color:var(--primary);"></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="gerarTextoWhatsAppSenhaGerada()">Texto para WhatsApp</button>
+    <button class="btn btn-ghost btn-full mt-2" onclick="fecharSenhaGerada()">Fechar</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="imgModalBackdrop">
+  <div class="modal" style="max-width:640px; text-align:center;">
+    <button class="modal-close" onclick="fecharImgModal()">✕</button>
+    <h2 style="justify-content:center;">Cartão da visita</h2>
+    <img id="imgModalImg" src="" alt="Cartão da visita" style="width:100%; border-radius:var(--radius); border:1px solid var(--border); display:block;">
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="baixarImgModal()">Baixar imagem</button>
+      <button class="btn btn-ghost" onclick="fecharImgModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cutucadasBackdrop">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-close" onclick="fecharCutucadas()">✕</button>
+    <h2>Cutucadas — <span id="cutucadasNome" style="color:var(--text-soft);font-weight:600;"></span></h2>
+    <p class="text-muted" style="margin-bottom:14px; font-size:.78rem;" id="cutucadasSub">—</p>
+    <div class="cutucada-lista" id="cutucadaListaModal"></div>
+    <div class="cutucada-nova-wrap">
+      <label style="margin-bottom:0;">Nova cutucada</label>
+      <textarea id="cutucadaNovaTexto" placeholder="Escreva aqui a cutucada..." maxlength="500"></textarea>
+      <div class="row-btn">
+        <button class="btn btn-ghost btn-sm" onclick="fecharCutucadas()">Fechar</button>
+        <button class="btn btn-primary btn-sm" id="btnSalvarCutucada" onclick="salvarNovaCutucada()">Adicionar cutucada</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="relatorioBackdrop">
+  <div class="modal relatorio-modal">
+    <button class="modal-close" onclick="fecharRelatorio()">✕</button>
+    <h2>Relatório — <span id="relatorioNome" style="color:var(--text-soft);font-weight:600;"></span></h2>
+    <div id="relatorioCorpo"></div>
+    <div class="relatorio-rodape">
+      <button class="btn btn-ghost" onclick="fecharRelatorio()">Fechar</button>
+      <button class="btn btn-primary" onclick="copiarRelatorio()">Copiar relatório</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-backdrop" id="confirmBackdrop">
+  <div class="confirm-box">
+    <div class="icon-wrap" id="confirmIconWrap">⚠️</div>
+    <h3 id="confirmTitulo">Confirmar ação</h3>
+    <p id="confirmTexto">Tem certeza?</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmBtnNao">Cancelar</button>
+      <button class="btn btn-primary" id="confirmBtnSim">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="saving-overlay" id="savingOverlay"><div class="spinner"></div><div class="msg">Aguarde, estamos salvando...</div></div>
+
+ <script>
+/* =====================================================
+   CONFIG & ESTADO
+===================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzuCjg_5ZJDMWWKmjYp1ThW34iWS0YouviWFdiMGx8W3yApv0F1fdUcjeZdjm0s6Mg/exec';
+const ADMIN_KEY = 'vitrine_admin_v11';
+const CORRETORES_CACHE_KEY = 'vitrine_corretores_v11';
+const AGENDA_CONF_CACHE_KEY = 'vitrine_agenda_conf_v1';
+const BUSCAR_BASE = 'https://corretor.quintoandar.com.br/informacoes-de-entrada';
+const VITRINE_URL_BASE = 'https://limaribeiroimoveis.com.br/vitrine.html';
+const VITRINE_ADMIN_URL = 'vitrineadmin.html';
+const GERAL_BASE_URL = 'https://limaribeiroimoveis.com.br/geral.html';
+const PREFERENCIAS_URL_BASE = 'https://limaribeiroimoveis.com.br/meuimovel.html';
+const TIMEOUT_API = 90000;
+const TIMEOUT_LOGIN = 60000;
+const AUTO_REFRESH_BADGES_MS = 2 * 60 * 1000;
+const DIAS_CUTUCADA_ATRASO = 3;
+
+const CORES_PADRAO = { 'Hugo': '#1e40af', 'Carolina': '#9333ea' };
+const LINK_TQC = 'https://corretor.quintoandar.com.br/traz-quem-compra/?origin=home';
+const PREFIXO_EVENTO = 'evento_';
+const DIAS_SEMANA = ['DOMINGO','SEGUNDA','TERÇA','QUARTA','QUINTA','SEXTA','SÁBADO'];
+
+const state = {
+  isAdmin: false,
+  adminSenha: null,
+  painelAtivo: 'agenda',
+  clientes: [],
+  propostas: [],
+  agendamentos: [],
+  eventosNeutros: [],
+  notificacoes: { gostei: [], visita: [] },
+  correcoes: [],
+  corretores: [],
+  todosImoveis: [],
+  tarefas: [],
+  filtrosAgenda: new Set(),
+  filtroAgendaRapido: 'todas', // 'todas' | 'hoje' | 'amanha' | 'pendentes-prop'
+  filtrosPropostasCorretores: new Set(),
+  verAtendidasPropostas: false,
+  filtrosVisitarCorretores: new Set(),
+  filtrosGosteiCorretores: new Set(),
+  filtrosClientes: { corretores: new Set(), temperaturas: new Set(), status: new Set(), tipos: new Set() },
+  filtrosCutucada: { corretores: new Set(), temperaturas: new Set() },
+  visaoPainel: { visitar: 'ativas', gostei: 'ativas' },
+  carregado: { propostas: false, agenda: false, visitar: false, gostei: false, clientes: false },
+  salvando: 0,
+  _refreshTimer: null,
+  _refreshEmAndamento: false,
+  _autoRefreshBadgesTimer: null,
+  _linkVitrineCache: null,
+  _atividadeFiltro: 'todos',
+  _atividadeEventos: null,
+  _linkCachePorTel: {},
+  _corretorPorImovelId: {},
+  _gruposAbertosGostei: new Set(),
+  _gruposAbertosVisitar: new Set(),
+  _leadsPendentes: 0,
+  _captacoesPendentes: 0,
+  _notasPendentes: 0,
+  _relatorioAtual: null,
+  _prefsCachePorTel: {},
+  _prefsTelAtual: null,
+  _notasCorretorAtivo: null,
+  _notasCache: {},
+  _notaNovaCor: 'amarelo',
+  _buscaAvancadaAberta: false,
+  _buscaAvancadaBairros: [],
+  _gruposPrefsAbertos: new Set(),
+  _buscaCutucadaTimer: null
+};
+
+const $ = id => document.getElementById(id);
+
+/* =====================================================
+   UTILITÁRIOS
+===================================================== */
+function toast(msg, type=''){
+  const t = $('toast'); if(!t) return;
+  t.textContent = msg; t.className = 'toast show ' + type;
+  clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function normalizaTel(t){ return String(t || '').replace(/\D/g, ''); }
+function esc(s){ return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function fmtTel(t){
+  const n = normalizaTel(t);
+  if(n.length === 11) return `(${n.slice(0,2)}) ${n.slice(2,3)} ${n.slice(3,7)}-${n.slice(7)}`;
+  if(n.length === 10) return `(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}`;
+  return String(t || '');
+}
+function fmtData(d){
+  if(!d) return ''; const dt = new Date(d); if(isNaN(dt.getTime())) return '';
+  return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()} - ${DIAS_SEMANA[dt.getDay()]}`;
+}
+function fmtDataSimples(d){
+  if(!d) return ''; const dt = new Date(d); if(isNaN(dt.getTime())) return '';
+  return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}`;
+}
+function fmtDataHora(d){
+  if(!d) return ''; const dt = new Date(d); if(isNaN(dt.getTime())) return '';
+  return fmtData(dt) + ' às ' + String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0');
+}
+function fmtDataHoraCurta(d){
+  if(!d) return ''; const dt = new Date(d); if(isNaN(dt.getTime())) return '';
+  return fmtData(dt) + ' · ' + String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0');
+}
+function diasAtras(d){ if(!d) return null; const dt = new Date(d); return isNaN(dt.getTime()) ? null : Math.floor((Date.now() - dt.getTime()) / 86400000); }
+function toInputDate(iso){ if(!iso) return ''; try { const d = new Date(iso); return isNaN(d.getTime()) ? '' : new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); } catch(e){ return ''; } }
+function toInputDateTime(iso){ if(!iso) return ''; try { const d = new Date(iso); return isNaN(d.getTime()) ? '' : new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,16); } catch(e){ return ''; } }
+function hojeISO(){ const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function emojiTemperatura(temp){ return temp === 'quente' ? '🔥' : (temp === 'morno' ? '🌡️' : '❄️'); }
+function corDoCorretor(nome){
+  if(!nome) return '#64748b';
+  const c = state.corretores.find(x => x.nome === nome);
+  return (c && c.cor) ? c.cor : (CORES_PADRAO[nome] || '#64748b');
+}
+function chaveCorretorExata_(nome){ return String(nome || '').trim(); }
+function nomeCompletoCliente_(nome, telefone){
+  const n = String(nome || '').trim() || 'Sem nome'; const tel = normalizaTel(telefone);
+  return tel.length >= 4 ? (n + ' ' + tel.slice(-4)) : n;
+}
+function primeiroNome_(nome){ return String(nome || '').trim().split(/\s+/)[0] || 'Cliente'; }
+
+function mascaraTelefone(input){
+  let v = input.value.replace(/\D/g, '').slice(0, 11), out = '';
+  if(v.length <= 2) out = v.length ? '(' + v : '';
+  else if(v.length <= 3) out = '(' + v.slice(0,2) + ') ' + v.slice(2);
+  else if(v.length <= 7) out = '(' + v.slice(0,2) + ') ' + v.slice(2,3) + ' ' + v.slice(3);
+  else out = '(' + v.slice(0,2) + ') ' + v.slice(2,3) + ' ' + v.slice(3,7) + '-' + v.slice(7);
+  input.value = out;
+}
+function toggleSenhaAdmin(btn){
+  const inp = $('inputAdminSenha'); if(!inp) return;
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function resolverCorretor_(item){
+  if(!item) return '';
+  if(item.corretor) return String(item.corretor).trim();
+  const idIm = String(item.id || '');
+  if(idIm && state._corretorPorImovelId[idIm]) return String(state._corretorPorImovelId[idIm]).trim();
+  const tel = normalizaTel(item.telefone || '');
+  if(tel && tel !== '00000000000'){
+    const cli = state.clientes.find(c => normalizaTel(c.telefone) === tel);
+    if(cli && cli.corretor) return String(cli.corretor).trim();
+  }
+  return '';
+}
+function isEvento_(a){
+  if(!a) return false;
+  if(a._isEventoNeutro) return true;
+  if(String(a.id||'').startsWith(PREFIXO_EVENTO) || String(a.codigo||'').startsWith(PREFIXO_EVENTO)) return true;
+  const tel = normalizaTel(a.telefone || '');
+  return !tel || tel === '00000000000';
+}
+function tituloEventoLimpo_(a){
+  let t = String(a.rua || a.titulo || a.clienteNome || 'Evento').trim();
+  t = t.replace(/,?\s*(000|S\/N|s\/n|-|\.)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  return t || 'Evento';
+}
+function camposEndereco_(im){
+  if(!im) return { rua: '', numero: '', bairro: '', chave: '' };
+  return { rua: String(im.rua||'').trim(), numero: String(im.numero||'').trim(), bairro: String(im.bairro||'').trim(), chave: String(im.chaveTexto||'').trim() };
+}
+function classificarAgendamento(iso){
+  if(!iso) return { label: '—', classe: 'distante', isHoje: false, isAmanha: false };
+  const d = new Date(iso); if(isNaN(d.getTime())) return { label: '—', classe: 'distante', isHoje: false, isAmanha: false };
+  const hoje = new Date();
+  const hZero = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()).getTime();
+  const dZero = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const diffDias = Math.round((dZero - hZero) / 86400000);
+  let classe = 'distante';
+  if(diffDias === 0) classe = 'hoje';
+  else if(diffDias === 1) classe = 'amanha';
+  else if(diffDias >= 2 && diffDias <= 7) classe = 'semana';
+  return { label: fmtDataHoraCurta(d), classe, isHoje: diffDias === 0, isAmanha: diffDias === 1 };
+}
+
+function parseCutucada_(valor){
+  if(!valor) return null;
+  const s = String(valor).trim(), idx = s.indexOf('|');
+  if(idx < 0) return null;
+  const dataIso = s.slice(0, idx).trim(), texto = s.slice(idx + 1).trim();
+  const d = new Date(dataIso);
+  if(!texto || isNaN(d.getTime())) return null;
+  return { dataIso, dataFmt: formatarDataHoraCurta_(d), texto, timestamp: d.getTime() };
+}
+function formatarDataHoraCurta_(d){
+  if(!(d instanceof Date) || isNaN(d.getTime())) return '';
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function formatarDataHoraCliente_(d){ return formatarDataHoraCurta_(d); }
+function ultimoAcessoCliente_(c){
+  const cand = [];
+  if(c.dataUltimoAcesso){ const d = new Date(c.dataUltimoAcesso); if(!isNaN(d.getTime())) cand.push({ data: d, tipo: 'acesso', label: 'Último acesso', dispositivo: c.dispositivoAcesso || '' }); }
+  if(c.dataUltimaAcaoCliente){ const d = new Date(c.dataUltimaAcaoCliente); if(!isNaN(d.getTime())) cand.push({ data: d, tipo: 'acao', label: 'Última ação', dispositivo: c.dispositivoAcao || c.dispositivoAcesso || '' }); }
+  if(!cand.length) return null;
+  cand.sort((a,b) => b.data - a.data);
+  return cand[0];
+}
+function calcularConflitos_(agendamentos){
+  const conflitos = {}, porCorr = {};
+  (agendamentos||[]).filter(a => a.dataVisitaAgendada && !isEvento_(a)).forEach(a => {
+    const ch = chaveCorretorExata_(a.corretor) || '(sem corretor)';
+    if(!porCorr[ch]) porCorr[ch] = [];
+    porCorr[ch].push({ id: a.id, quando: new Date(a.dataVisitaAgendada).getTime() });
+  });
+  Object.values(porCorr).forEach(arr => {
+    arr.sort((a,b) => a.quando - b.quando);
+    for(let i=0; i<arr.length; i++){
+      for(let j=i+1; j<arr.length; j++){
+        const diff = Math.abs(arr[j].quando - arr[i].quando);
+        if(diff === 0){ conflitos[arr[i].id] = { nivel:'alto', motivo:'Mesmo horário' }; conflitos[arr[j].id] = { nivel:'alto', motivo:'Mesmo horário' }; }
+        else if(diff < 30*60000){ conflitos[arr[i].id] = conflitos[arr[i].id] || { nivel:'medio', motivo:'Intervalo < 30min' }; conflitos[arr[j].id] = conflitos[arr[j].id] || { nivel:'medio', motivo:'Intervalo < 30min' }; }
+      }
+    }
+  });
+  return conflitos;
+}
+
+function marcarSalvando(inicio){ if(inicio) state.salvando++; else state.salvando = Math.max(0, state.salvando - 1); }
+function estaSalvando(){ return state.salvando > 0; }
+
+async function apiOnce(action, params, timeoutMs){
+  const qs = new URLSearchParams({ action, ...params, _t: Date.now() }).toString();
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const resp = await fetch(API_URL + '?' + qs, { method: 'GET', mode: 'cors', headers: { 'Accept': 'application/json' }, redirect: 'follow', signal: ctrl.signal });
+    clearTimeout(timer); if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    return await resp.json();
+  } catch (err) { clearTimeout(timer); throw err; }
+}
+async function api(action, params = {}, timeoutMs = TIMEOUT_API, retries = 2) {
+  let lastErr;
+  for (let i = 0; i <= retries; i++) {
+    try { return await apiOnce(action, params, timeoutMs); }
+    catch (err) { lastErr = err; if (i < retries) await new Promise(r => setTimeout(r, 800 * (i + 1))); }
+  }
+  return { ok: false, error: 'Falha ao conectar: ' + lastErr.message };
+}
+
+function confirmarAcao(opts){
+  return new Promise((resolve) => {
+    const bd = $('confirmBackdrop'), wi = $('confirmIconWrap');
+    $('confirmTitulo').textContent = opts.titulo || 'Confirmar ação';
+    $('confirmTexto').textContent  = opts.texto  || 'Tem certeza?';
+    wi.className = 'icon-wrap' + (opts.tipo === 'danger' ? ' danger' : (opts.tipo === 'success' ? ' success' : ''));
+    const bS = $('confirmBtnSim'), bN = $('confirmBtnNao');
+    bS.textContent = opts.btnSim || 'Confirmar'; bN.textContent = opts.btnNao || 'Cancelar';
+    bS.className = 'btn ' + (opts.tipo === 'danger' ? 'btn-danger' : (opts.tipo === 'success' ? 'btn-success' : (opts.tipo === 'warn' ? 'btn-warn' : 'btn-primary')));
+    const nS = bS.cloneNode(true), nN = bN.cloneNode(true);
+    bS.parentNode.replaceChild(nS, bS); bN.parentNode.replaceChild(nN, bN);
+    const fechar = () => bd.classList.remove('show');
+    nS.onclick = () => { fechar(); resolve(true); };
+    nN.onclick = () => { fechar(); resolve(false); };
+    bd.classList.add('show');
+    setTimeout(() => nS.focus(), 80);
+  });
+}
+
+function mostrarView(id){
+  ['adminLoginView','homeView'].forEach(v => { const el = $(v); if(el) el.classList.add('hidden'); });
+  if(id && $(id)) $(id).classList.remove('hidden');
+}
+
+const PAINEIS_MAP = {
+  propostas: ['panelPropostas', 'cardPropostas'],
+  agenda: ['panelAgenda', 'cardAgenda'],
+  visitar: ['panelVisitar', 'cardVisitar'],
+  gostei: ['panelGostei', 'cardGostei'],
+  clientes: ['panelClientes', 'cardClientes'],
+  cutucadaHugo: ['panelCutucadaHugo', 'cardCutucadaHugo'],
+  cutucadaCarol: ['panelCutucadaCarol', 'cardCutucadaCarol']
+};
+
+function irParaHomeAdmin(){ if(state.isAdmin) abrirPainel(state.painelAtivo || 'agenda'); }
+
+function abrirPainel(painel){
+  state.painelAtivo = painel;
+  Object.keys(PAINEIS_MAP).forEach(p => {
+    const [pId, cId] = PAINEIS_MAP[p];
+    if($(pId)) $(pId).classList.toggle('hidden', p !== painel);
+    if($(cId)) $(cId).classList.toggle('active', p === painel);
+  });
+  if(painel === 'propostas' && !state.carregado.propostas) carregarPropostas(true);
+  if(painel === 'agenda' && !state.carregado.agenda) carregarAgenda(true);
+  if(painel === 'visitar' && !state.carregado.visitar) carregarNotificacoes(true);
+  if(painel === 'gostei' && !state.carregado.gostei) carregarNotificacoes(true);
+  if(painel === 'clientes' && !state.carregado.clientes) carregarClientes(true);
+  if(painel === 'cutucadaHugo' || painel === 'cutucadaCarol'){
+    if(!state.carregado.clientes) carregarClientes(true).then(() => renderizarCutucadas());
+    else renderizarCutucadas();
+  }
+}
+
+async function recarregarPainel(painel){
+  if(painel === 'propostas'){ state.carregado.propostas = false; await carregarPropostas(true); }
+  if(painel === 'agenda'){ state.carregado.agenda = false; await carregarAgenda(true); }
+  if(painel === 'visitar'){ state.carregado.visitar = false; await carregarNotificacoes(true); }
+  if(painel === 'gostei'){ state.carregado.gostei = false; await carregarNotificacoes(true); }
+  if(painel === 'clientes'){ state.carregado.clientes = false; await carregarClientes(true); }
+  if(painel === 'cutucadaHugo' || painel === 'cutucadaCarol'){ state.carregado.clientes = false; await carregarClientes(true); renderizarCutucadas(); }
+}
+
+function alternarConcluidas(painel){
+  state.visaoPainel[painel] = state.visaoPainel[painel] === 'concluidas' ? 'ativas' : 'concluidas';
+  const btn = $(painel === 'visitar' ? 'btnVerConcluidasVisitar' : 'btnVerConcluidasGostei');
+  if(btn){ btn.textContent = state.visaoPainel[painel] === 'concluidas' ? 'Ver ativas' : 'Ver concluídas'; btn.classList.toggle('ativo', state.visaoPainel[painel] === 'concluidas'); }
+  renderizarNotificacoes();
+}
+
+function abrirLinkTQC(){ window.open(LINK_TQC, '_blank', 'noopener'); }
+function abrirImoveisAdmin(){ window.open(GERAL_BASE_URL + '?senha=' + encodeURIComponent(state.adminSenha || ''), '_blank', 'noopener'); }
+function abrirMenuMobile(){ $('menuMobileBackdrop').classList.add('show'); }
+function fecharMenuMobile(ev){ if(ev && ev.target && !ev.target.classList.contains('menu-mobile-backdrop')) return; $('menuMobileBackdrop').classList.remove('show'); }
+function menuMobileAcao(acao){ fecharMenuMobile(); if(acao==='tqc') abrirLinkTQC(); else if(acao==='correcoes') abrirCorrecoes(); else if(acao==='sair') sair(); }
+
+async function atualizarSomenteBadges(){
+  const ico = $('icoAtualizar'); if(ico) ico.classList.add('spin');
+  try {
+    await Promise.all([atualizarBadgeCaptar(), atualizarBadgeLeads(), carregarCorrecoes(), carregarNotasBadge(), carregarPropostas(false)]);
+    toast('Atualizado!', 'success');
+  } catch(e){ toast('Erro ao atualizar', 'error'); } finally { if(ico) ico.classList.remove('spin'); }
+}
+
+async function atualizarBadgesSilencioso(){
+  if(!state.isAdmin || estaSalvando() || document.hidden) return;
+  try {
+    await Promise.all([atualizarBadgeCaptar(), atualizarBadgeLeads(), carregarNotasBadge(), carregarPropostas(false)]);
+    if(state.carregado.clientes) atualizarBalCutucada();
+  } catch(e){}
+}
+function iniciarAutoRefreshBadges(){
+  if(state._autoRefreshBadgesTimer) clearInterval(state._autoRefreshBadgesTimer);
+  setTimeout(() => atualizarBadgesSilencioso(), 1200);
+  state._autoRefreshBadgesTimer = setInterval(atualizarBadgesSilencioso, AUTO_REFRESH_BADGES_MS);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) atualizarBadgesSilencioso(); });
+}
+
+/* =====================================================
+   LOGIN & INIT
+===================================================== */
+async function entrarAdmin(){
+  const senha = $('inputAdminSenha').value.trim();
+  if(!senha){ toast('Digite a senha', 'error'); return; }
+  const btn = $('btnEntrarAdmin'); btn.disabled = true; btn.innerHTML = '<span class="loader"></span> Validando...';
+  const res = await api('adminListar', { senha }, TIMEOUT_LOGIN, 2);
+  btn.disabled = false; btn.textContent = 'Entrar no painel';
+  if(!res.ok){ toast(res.error || 'Senha incorreta', 'error'); return; }
+  state.isAdmin = true; state.adminSenha = senha;
+  localStorage.setItem(ADMIN_KEY, senha);
+  await carregarHomeAdmin();
+}
+
+async function carregarHomeAdmin(){
+  mostrarView('homeView');
+  $('btnSair').classList.remove('hidden');
+  state.carregado = { propostas: false, agenda: false, visitar: false, gostei: false, clientes: false };
+  await carregarCorretores();
+  abrirPainel('agenda');
+  await Promise.all([carregarAgenda(true), carregarPropostas(false)]);
+  carregarResto_();
+  iniciarRefreshSilencioso();
+  iniciarAutoRefreshBadges();
+}
+async function carregarResto_(){
+  try {
+    await carregarClientes(false);
+    await Promise.all([carregarNotificacoes(false), carregarCorrecoes(), atualizarBadgeLeads(), atualizarBadgeCaptar(), carregarNotasBadge()]);
+  } catch(e){}
+}
+function sair(){
+  if(estaSalvando()){
+    $('savingOverlay').classList.add('show');
+    const chk = setInterval(() => { if(!estaSalvando()){ clearInterval(chk); localStorage.removeItem(ADMIN_KEY); location.reload(); } }, 200);
+    return;
+  }
+  clearInterval(state._autoRefreshBadgesTimer);
+  localStorage.removeItem(ADMIN_KEY);
+  state.isAdmin = false; state.adminSenha = null;
+  $('btnSair').classList.add('hidden'); $('inputAdminSenha').value = '';
+  mostrarView('adminLoginView'); pararRefreshSilencioso();
+}
+
+async function carregarCorretores(){
+  try { const cache = JSON.parse(localStorage.getItem(CORRETORES_CACHE_KEY) || 'null'); if(cache?.data?.length) state.corretores = cache.data; } catch(e){}
+  const res = await api('listarCorretores', { senha: state.adminSenha });
+  if(res.ok && res.data?.length){
+    state.corretores = res.data;
+    try { localStorage.setItem(CORRETORES_CACHE_KEY, JSON.stringify({ data: res.data, ts: Date.now() })); } catch(e){}
+  }
+  if(!state.corretores.length) state.corretores = [{ nome: 'Hugo', cor: '#1e40af' }, { nome: 'Carolina', cor: '#9333ea' }];
+  if($('eventoCorretor')) $('eventoCorretor').innerHTML = '<option value="">— Escolha o corretor —</option>' + state.corretores.map(c => `<option value="${esc(c.nome)}">${esc(c.nome)}</option>`).join('');
+}
+
+/* =====================================================
+   CARD E PAINEL DE PROPOSTAS RECEBIDAS
+===================================================== */
+function parseValorNum(str){
+  if(!str) return 0;
+  let s = String(str).replace(/[^\d.,]/g, '');
+  if(s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+  else {
+    const p = s.split('.');
+    if(p.length > 1 && p[p.length-1].length === 3) s = s.replace(/\./g, '');
+  }
+  const n = parseFloat(s);
+  return isNaN(n) ? 0 : n;
+}
+
+async function carregarPropostas(mostrarLoading){
+  if(mostrarLoading && $('propostasLista')){
+    $('propostasLista').innerHTML = '<div class="loading-inline"><span class="loader loader-lg"></span><p>Carregando propostas...</p></div>';
+  }
+  const res = await api('listarTodasCondicoes', { senha: state.adminSenha });
+  if(res.ok && Array.isArray(res.data)){
+    state.propostas = res.data;
+    state.carregado.propostas = true;
+  }
+  atualizarCardPropostas();
+  renderizarFiltrosPropostas();
+  if(state.painelAtivo === 'propostas') renderizarPropostas();
+}
+
+function atualizarCardPropostas(){
+  const pendentes = (state.propostas || []).filter(p => !p.atendida);
+  const card = $('cardPropostas'), bal = $('balPropostas'), strip = $('propostasPreviewStrip');
+  if(bal){
+    bal.textContent = pendentes.length > 99 ? '99+' : pendentes.length;
+    bal.classList.toggle('zero', pendentes.length === 0);
+  }
+  if(card) card.classList.toggle('tem-novas', pendentes.length > 0);
+  if(strip){
+    if(pendentes.length > 0){
+      const ultima = pendentes[0];
+      const end = [ultima.rua, ultima.numero].filter(Boolean).join(', ') || ('#' + ultima.codigo);
+      strip.innerHTML = `<span>Última: <strong>${esc(primeiroNome_(ultima.clienteNome))}</strong> · ${esc(end)}</span><span class="propostas-preview-valor">R$ ${esc(ultima.valorTotal || '—')}</span>`;
+    } else if((state.propostas || []).length > 0){
+      strip.innerHTML = `<span>Todas atendidas (${state.propostas.length} no histórico)</span>`;
+    } else {
+      strip.innerHTML = `<span>Nenhuma proposta pendente no momento</span>`;
+    }
+  }
+}
+
+function renderizarFiltrosPropostas(){
+  const wrap = $('filtrosPropostasCorretores'); if(!wrap) return;
+  const lista = state.propostas || [];
+  const encontrados = new Set();
+  lista.forEach(p => { const c = chaveCorretorExata_(p.corretor); if(c) encontrados.add(c); });
+  const chips = [...encontrados].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(nome => {
+    const cnt = lista.filter(p => chaveCorretorExata_(p.corretor) === nome && (state.verAtendidasPropostas ? p.atendida : !p.atendida)).length;
+    const ativo = state.filtrosPropostasCorretores.has(nome);
+    const cor = corDoCorretor(nome);
+    return `<button class="chip chip-corretor ${ativo ? 'active' : ''}" style="background:${ativo?cor:'#fff'};color:${ativo?'#fff':cor};border-color:${cor}" onclick="toggleFiltroPropostas('${esc(nome)}')">${esc(nome)} <span class="cnt">${cnt}</span></button>`;
+  }).join('');
+  wrap.innerHTML = `<span class="lbl">Corretor:</span><button class="chip ${state.filtrosPropostasCorretores.size===0?'active':''}" onclick="limparFiltroPropostas()">Todos</button>${chips}`;
+}
+function toggleFiltroPropostas(nome){ if(state.filtrosPropostasCorretores.has(nome)) state.filtrosPropostasCorretores.delete(nome); else state.filtrosPropostasCorretores.add(nome); renderizarFiltrosPropostas(); renderizarPropostas(); }
+function limparFiltroPropostas(){ state.filtrosPropostasCorretores.clear(); renderizarFiltrosPropostas(); renderizarPropostas(); }
+function alternarPropostasAtendidas(){
+  state.verAtendidasPropostas = !state.verAtendidasPropostas;
+  const btn = $('btnVerAtendidasPropostas');
+  if(btn){ btn.textContent = state.verAtendidasPropostas ? 'Ver pendentes' : 'Ver atendidas'; btn.classList.toggle('ativo', state.verAtendidasPropostas); }
+  renderizarFiltrosPropostas();
+  renderizarPropostas();
+}
+
+function renderizarPropostas(){
+  const wrap = $('propostasLista'); if(!wrap) return;
+  let arr = (state.propostas || []).filter(p => state.verAtendidasPropostas ? p.atendida : !p.atendida);
+  if(state.filtrosPropostasCorretores.size > 0){
+    arr = arr.filter(p => state.filtrosPropostasCorretores.has(chaveCorretorExata_(p.corretor)));
+  }
+  const b = ($('buscaPropostas')?.value || '').toLowerCase().trim();
+  if(b){
+    arr = arr.filter(p =>
+      (p.clienteNome||'').toLowerCase().includes(b) ||
+      (p.rua||'').toLowerCase().includes(b) ||
+      (p.bairro||'').toLowerCase().includes(b) ||
+      (p.codigo||'').toLowerCase().includes(b)
+    );
+  }
+  if(!arr.length){
+    wrap.innerHTML = `<div class="empty-state"><h3>${state.verAtendidasPropostas ? 'Nenhuma proposta atendida ainda.' : 'Nenhuma proposta pendente.'}</h3></div>`;
+    return;
+  }
+  wrap.innerHTML = arr.map(p => {
+    const end = [p.rua, p.numero].filter(Boolean).join(', ') + (p.bairro ? ' — ' + p.bairro : '');
+    const cor = corDoCorretor(p.corretor);
+    const vAnuncio = parseValorNum(p.valorImovel);
+    const vProp = parseValorNum(p.valorTotal);
+    let diffBadge = '';
+    if(vAnuncio > 0 && vProp > 0){
+      const pct = ((vProp - vAnuncio) / vAnuncio) * 100;
+      if(pct < -0.5) diffBadge = `<span class="proposta-diff-pill abaixo">${pct.toFixed(1).replace('.',',')}% do anúncio</span>`;
+      else diffBadge = `<span class="proposta-diff-pill ok">${pct >= 0 ? '+' : ''}${pct.toFixed(1).replace('.',',')}% do anúncio</span>`;
+    }
+    const tel = normalizaTel(p.telefone);
+    return `
+      <div class="proposta-card ${p.atendida ? 'atendida' : ''}">
+        <div class="proposta-top">
+          <div>
+            <div style="font-size:.95rem; font-weight:800; color:var(--text); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              ${esc(nomeCompletoCliente_(p.clienteNome, tel))}
+              ${p.corretor ? `<span class="corretor-badge" style="background:${cor}">${esc(p.corretor)}</span>` : ''}
+              ${diffBadge}
+            </div>
+            <div style="font-size:.78rem; color:var(--text-soft); margin-top:2px;">
+              ${p.codigo ? `<strong style="font-family:var(--mono);">#${esc(p.codigo)}</strong> · ` : ''}${esc(end || 'Imóvel')}
+              ${p.valorImovel ? ` · Anunciado: <strong>${esc(p.valorImovel)}</strong>` : ''}
+            </div>
+            <div style="font-size:.7rem; color:var(--muted); margin-top:2px;">📅 Enviada em ${fmtDataHora(p.dataPreenchimento)} (${p.totalPreenchimentos}ª submissão)</div>
+          </div>
+          <button class="btn ${p.atendida ? 'btn-ghost' : 'btn-success'} btn-xs" onclick="marcarPropostaAtendida('${esc(p.id)}', ${!!p.atendida})">
+            ${p.atendida ? '↻ Reabrir' : '✓ Marcar atendida'}
+          </button>
+        </div>
+
+        <div class="proposta-valores-grid">
+          <div class="proposta-val-item"><div class="lbl">À vista</div><div class="val">${p.valorAvista ? 'R$ ' + esc(p.valorAvista) : '—'}</div></div>
+          <div class="proposta-val-item"><div class="lbl">FGTS</div><div class="val">${p.valorFGTS ? 'R$ ' + esc(p.valorFGTS) : '—'}</div></div>
+          <div class="proposta-val-item"><div class="lbl">Financiamento</div><div class="val">${p.valorFinanciamento ? 'R$ ' + esc(p.valorFinanciamento) : '—'}</div></div>
+          <div class="proposta-val-item total"><div class="lbl">Total Proposto</div><div class="val">R$ ${esc(p.valorTotal || '—')}</div></div>
+        </div>
+
+        ${p.observacao ? `<div style="background:#fefce8; border:1px solid #fde68a; border-radius:6px; padding:8px 10px; font-size:.78rem; color:#713f12;"><strong>📝 Obs:</strong> ${esc(p.observacao)}</div>` : ''}
+
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-success btn-xs" onclick="abrirWhatsAppCliente('${tel}')">💬 WhatsApp</button>
+          <button class="btn btn-purple btn-xs" onclick="abrirVitrineAdminDoCard('${tel}')">🏠 Vitrine Admin</button>
+          ${p.codigo ? `<button class="btn btn-ghost btn-xs" onclick="window.open('${BUSCAR_BASE}/${esc(p.codigo)}','_blank','noopener')">Entrada ↗</button>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function marcarPropostaAtendida(id, jaAtendida){
+  marcarSalvando(true);
+  const res = await api('marcarCondicaoAtendida', { senha: state.adminSenha, id, atendida: !jaAtendida });
+  marcarSalvando(false);
+  if(!res.ok){ toast(res.error || 'Erro ao atualizar proposta', 'error'); return; }
+  const item = state.propostas.find(p => p.id === id);
+  if(item) item.atendida = !jaAtendida;
+  atualizarCardPropostas();
+  renderizarFiltrosPropostas();
+  renderizarPropostas();
+  toast(!jaAtendida ? 'Proposta marcada como atendida' : 'Proposta reaberta', 'success');
+}
+
+/* =====================================================
+   PRÉVIAS DE CORRETORES NOS CARDS
+===================================================== */
+function montarPreviaCorretores_(contagem, maxItens){
+  const entradas = Object.entries(contagem).sort((a,b) => b[1] - a[1]);
+  if(!entradas.length) return '';
+  return entradas.slice(0, maxItens || 5).map(([nome, qtd]) => `
+    <div class="linha-corr"><span class="nome-corr"><span class="dot-corr" style="background:${corDoCorretor(nome)||'#94a3b8'};"></span>${esc(nome)}</span><span class="num-corr">${qtd}</span></div>
+  `).join('');
+}
+function renderizarCorretoresNoCardAgenda_(){
+  const w = $('agendaCorretoresLista'); if(!w) return;
+  const c = {}; [...state.agendamentos, ...state.eventosNeutros].forEach(a => { const k = resolverCorretor_(a) || '(sem corretor)'; c[k] = (c[k]||0)+1; });
+  w.innerHTML = montarPreviaCorretores_(c, 5);
+}
+function renderizarCorretoresNoCardVisitar_(){
+  const w = $('visitarCorretoresLista'); if(!w) return;
+  const c = {}; (state.notificacoes.visita||[]).forEach(i => { const k = resolverCorretor_(i) || '(sem corretor)'; c[k] = (c[k]||0)+1; });
+  w.innerHTML = montarPreviaCorretores_(c, 5);
+}
+function renderizarCorretoresNoCardGostei_(){
+  const w = $('gosteiCorretoresLista'); if(!w) return;
+  const c = {}; (state.notificacoes.gostei||[]).forEach(i => { const k = resolverCorretor_(i) || '(sem corretor)'; c[k] = (c[k]||0)+1; });
+  w.innerHTML = montarPreviaCorretores_(c, 5);
+}
+function renderizarCorretoresNoCardClientes_(){
+  const w = $('clientesCorretoresLista'); if(!w) return;
+  const c = {};
+  state.clientes.forEach(cl => {
+    const k = chaveCorretorExata_(cl.corretor) || '(sem corretor)';
+    if(!c[k]) c[k] = { total:0, ativos:0 };
+    c[k].total++; if(String(cl.inativo||'').toLowerCase()!=='sim') c[k].ativos++;
+  });
+  w.innerHTML = Object.entries(c).sort((a,b)=>b[1].total-a[1].total).slice(0,5).map(([n,d]) => `
+    <div class="linha-corr"><span class="nome-corr"><span class="dot-corr" style="background:${corDoCorretor(n)||'#94a3b8'};"></span>${esc(n)}</span><span class="num-corr">${d.ativos}/${d.total}</span></div>
+  `).join('');
+}
+
+/* =====================================================
+   AGENDA + CHECK DE CONFIRMAÇÃO C/ PROPRIETÁRIO
+===================================================== */
+function lerAgendaConfLocal(){ try { return JSON.parse(localStorage.getItem(AGENDA_CONF_CACHE_KEY) || '{}'); } catch(e){ return {}; } }
+function gravarAgendaConfLocal(id, val){ try { const m = lerAgendaConfLocal(); if(val) m[id] = true; else delete m[id]; localStorage.setItem(AGENDA_CONF_CACHE_KEY, JSON.stringify(m)); } catch(e){} }
+
+async function carregarAgenda(mostrarLoading){
+  if(mostrarLoading) $('agendaLista').innerHTML = '<div class="loading-inline"><span class="loader loader-lg"></span><p>Carregando agenda...</p></div>';
+  const [res, resIm, resEv] = await Promise.all([
+    api('listarAgendamentos', { senha: state.adminSenha }),
+    api('listarTodosImoveis', { senha: state.adminSenha }),
+    api('listarEventosNeutros', { senha: state.adminSenha })
+  ]);
+  const localConf = lerAgendaConfLocal();
+  if(res.ok){
+    state.agendamentos = (res.data || []).map(a => ({
+      ...a,
+      confirmadaProprietario: a.confirmadaProprietario !== undefined ? !!a.confirmadaProprietario : !!localConf[a.id]
+    }));
+  }
+  if(resEv.ok) state.eventosNeutros = resEv.data || [];
+  if(resIm.ok && resIm.data){
+    state.todosImoveis = resIm.data;
+    state._corretorPorImovelId = {};
+    state.todosImoveis.forEach(im => { state._corretorPorImovelId[String(im.id)] = im.corretor || ''; });
+  }
+  state.carregado.agenda = true;
+  atualizarBalAgenda();
+  renderizarFiltrosAgenda();
+  renderizarAgenda();
+  renderizarCorretoresNoCardAgenda_();
+}
+
+async function atualizarAgendaForte(){
+  const ico = $('icoAtualizar'); if(ico) ico.classList.add('spin');
+  state.carregado.agenda = false;
+  await carregarAgenda(true);
+  if(ico) ico.classList.remove('spin');
+  toast('Agenda atualizada', 'success');
+}
+
+function atualizarBalAgenda(){
+  const el = $('balAgenda'); if(!el) return;
+  const total = state.agendamentos.length + state.eventosNeutros.length;
+  el.textContent = total > 99 ? '99+' : total;
+  el.classList.toggle('zero', total === 0);
+}
+
+function renderizarFiltrosAgenda(){
+  const wrap = $('filtrosAgenda'); if(!wrap) return;
+  const todos = [...state.agendamentos, ...state.eventosNeutros];
+  const encontrados = new Set();
+  todos.forEach(a => { const c = chaveCorretorExata_(resolverCorretor_(a)); if(c) encontrados.add(c); });
+  const chips = [...encontrados].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(nome => {
+    const cnt = todos.filter(a => chaveCorretorExata_(resolverCorretor_(a)) === nome).length;
+    const ativo = state.filtrosAgenda.has(nome);
+    const cor = corDoCorretor(nome);
+    return `<button class="chip chip-corretor ${ativo?'active':''}" style="background:${ativo?cor:'#fff'};color:${ativo?'#fff':cor};border-color:${cor}" onclick="toggleFiltroAgenda('${esc(nome)}')">${esc(nome)} <span class="cnt">${cnt}</span></button>`;
+  }).join('');
+
+  const qtdHoje = todos.filter(a => classificarAgendamento(a.dataVisitaAgendada).isHoje).length;
+  const qtdAmanha = todos.filter(a => classificarAgendamento(a.dataVisitaAgendada).isAmanha).length;
+  const qtdPendProp = state.agendamentos.filter(a => !a.confirmadaProprietario).length;
+
+  wrap.innerHTML = `
+    <div class="filtro-grupo">
+      <button class="chip ${state.filtrosAgenda.size===0?'active':''}" onclick="limparFiltroAgenda()">Todos <span class="cnt">${todos.length}</span></button>
+      ${chips}
+    </div>
+    <div class="filtro-grupo" style="margin-left:auto;">
+      <button class="chip ${state.filtroAgendaRapido==='todas'?'active':''}" onclick="setFiltroAgendaRapido('todas')">Todas datas</button>
+      <button class="chip ${state.filtroAgendaRapido==='hoje'?'active':''}" onclick="setFiltroAgendaRapido('hoje')">Hoje <span class="cnt">${qtdHoje}</span></button>
+      <button class="chip ${state.filtroAgendaRapido==='amanha'?'active':''}" onclick="setFiltroAgendaRapido('amanha')">Amanhã <span class="cnt">${qtdAmanha}</span></button>
+      <button class="chip ${state.filtroAgendaRapido==='pendentes-prop'?'active':''}" onclick="setFiltroAgendaRapido('pendentes-prop')">⏳ Sem confirmar c/ prop. <span class="cnt">${qtdPendProp}</span></button>
+    </div>
+  `;
+}
+
+function setFiltroAgendaRapido(f){ state.filtroAgendaRapido = f; renderizarFiltrosAgenda(); renderizarAgenda(); }
+function toggleFiltroAgenda(nome){ if(state.filtrosAgenda.has(nome)) state.filtrosAgenda.delete(nome); else state.filtrosAgenda.add(nome); renderizarFiltrosAgenda(); renderizarAgenda(); }
+function limparFiltroAgenda(){ state.filtrosAgenda.clear(); renderizarFiltrosAgenda(); renderizarAgenda(); }
+
+async function toggleConfirmadaProprietario(id){
+  const a = state.agendamentos.find(x => x.id === id);
+  if(!a) return;
+  const novoEstado = !a.confirmadaProprietario;
+  a.confirmadaProprietario = novoEstado;
+  gravarAgendaConfLocal(id, novoEstado);
+  renderizarFiltrosAgenda();
+  renderizarAgenda();
+
+  const res = await api('confirmarVisitaAgenda', { senha: state.adminSenha, id, confirmada: novoEstado });
+  if(res.ok){
+    toast(novoEstado ? '✅ Marcada como confirmada c/ proprietário!' : 'Confirmação removida.', 'success');
+  } else {
+    toast(novoEstado ? 'Salvo localmente (atualize o Code.gs para sincronizar)' : 'Atualizado localmente', '');
+  }
+}
+
+function copiarAgendaHoje(){
+  let arr = [...state.agendamentos, ...state.eventosNeutros].filter(a => classificarAgendamento(a.dataVisitaAgendada).isHoje);
+  if(state.filtrosAgenda.size > 0) arr = arr.filter(a => state.filtrosAgenda.has(chaveCorretorExata_(resolverCorretor_(a))));
+  arr.sort((a,b) => new Date(a.dataVisitaAgendada) - new Date(b.dataVisitaAgendada));
+  if(!arr.length){ toast('Nenhuma visita/evento para hoje nesse filtro.', 'error'); return; }
+  const linhas = ['📅 *ROTEIRO DE HOJE* (' + fmtDataSimples(new Date()) + ')', ''];
+  arr.forEach(a => {
+    const dt = new Date(a.dataVisitaAgendada);
+    const hh = String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0');
+    if(isEvento_(a)){
+      linhas.push(`• *${hh}* — 📌 ${tituloEventoLimpo_(a)}`);
+    } else {
+      const okProp = a.confirmadaProprietario ? '✅' : '⏳';
+      linhas.push(`• *${hh}* ${okProp} — ${a.clienteNome || 'Cliente'} | ${a.titulo || ''} ${a.codigo ? '(#'+a.codigo+')' : ''}`);
+    }
+  });
+  copiarTexto(linhas.join('\n'));
+}
+
+function renderizarAgenda(){
+  const lista = $('agendaLista');
+  let arr = [
+    ...state.agendamentos.map(a => a.corretor ? a : { ...a, corretor: resolverCorretor_(a) }),
+    ...state.eventosNeutros.map(e => ({ ...e, _isEventoNeutro: true }))
+  ];
+  if(state.filtrosAgenda.size > 0) arr = arr.filter(a => state.filtrosAgenda.has(chaveCorretorExata_(resolverCorretor_(a))));
+  if(state.filtroAgendaRapido === 'hoje') arr = arr.filter(a => classificarAgendamento(a.dataVisitaAgendada).isHoje);
+  else if(state.filtroAgendaRapido === 'amanha') arr = arr.filter(a => classificarAgendamento(a.dataVisitaAgendada).isAmanha);
+  else if(state.filtroAgendaRapido === 'pendentes-prop') arr = arr.filter(a => !isEvento_(a) && !a.confirmadaProprietario);
+
+  arr.sort((a, b) => new Date(a.dataVisitaAgendada) - new Date(b.dataVisitaAgendada));
+  const conflitos = calcularConflitos_(arr);
+  if(!arr.length){
+    lista.innerHTML = `<div class="empty-state"><h3>Nenhuma visita encontrada</h3><p>Sem agendamentos neste filtro.</p></div>`;
+    return;
+  }
+  lista.innerHTML = arr.map(a => agendaRowHTML(a, conflitos[a.id])).join('');
+}
+
+function agendaRowHTML(a, conflito){
+  const quando = classificarAgendamento(a.dataVisitaAgendada);
+  const cor = resolverCorretor_(a) ? corDoCorretor(resolverCorretor_(a)) : '#94a3b8';
+  const id = esc(a.id), tel = esc(a.telefone);
+  if(isEvento_(a)){
+    return `
+      <div class="agenda-row-v2 evento" data-id="${id}">
+        <div class="cabecalho">
+          <div class="quando">${esc(quando.label)}</div>
+          <div class="info">
+            <div class="cliente"><span class="evento-badge">📌 Evento</span> ${esc(tituloEventoLimpo_(a))} ${a.corretor ? `<span class="corretor-badge" style="background:${cor}">${esc(a.corretor)}</span>` : ''}</div>
+            ${a.bairro||a.descricao ? `<div class="detalhe">${esc(a.bairro||a.descricao)}</div>` : ''}
+          </div>
+          <div class="cabecalho-acoes">
+            <button class="btn-editar-visita" onclick="abrirEditarEvento('${id}')">Editar</button>
+            <button class="btn-excluir-evento" onclick="excluirEvento('${id}')">Excluir</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  const campos = camposEndereco_(a);
+  const confProp = !!a.confirmadaProprietario;
+  return `
+    <div class="agenda-row-v2 ${confProp ? 'visita-confirmada-prop' : ''}" data-id="${id}" style="border-left-color:${cor};">
+      <div class="cabecalho">
+        <div class="quando ${quando.classe}">${esc(quando.label)}</div>
+        <div class="info">
+          <div class="cliente">
+            ${esc(nomeCompletoCliente_(a.clienteNome, a.telefone))}
+            <span class="tel">${esc(fmtTel(a.telefone))}</span>
+            ${a.corretor ? `<span class="corretor-badge" style="background:${cor}">${esc(a.corretor)}</span>` : ''}
+          </div>
+          <div class="detalhe">
+            ${a.codigo ? `<span class="codigo">#${esc(a.codigo)}</span>` : ''}
+            <span>${esc(a.titulo || '')}</span>
+          </div>
+          <button type="button" class="btn-confirmar-prop ${confProp ? 'confirmado' : ''}" onclick="toggleConfirmadaProprietario('${id}')">
+            <span class="chk-circle">${confProp ? '✓' : ''}</span>
+            <span>${confProp ? 'Confirmada c/ proprietário / chave OK' : 'Marcar confirmada c/ proprietário'}</span>
+          </button>
+          ${conflito ? `<span class="conflito-badge ${conflito.nivel}">⚠️ ${esc(conflito.motivo)}</span>` : ''}
+        </div>
+        <div class="cabecalho-acoes">
+          <button class="btn-finalizar" onclick="abrirModalFinalizar('${id}')">✓ Finalizar</button>
+          <button class="btn-editar-visita" onclick="abrirEditarVisitaAgenda('${id}')">Editar</button>
+          <button class="btn-relatorio" onclick="abrirRelatorio('${id}')">Relatório</button>
+        </div>
+      </div>
+      <div class="barra-acoes">
+        ${a.codigo ? `<button class="acao-btn" onclick="window.open('${BUSCAR_BASE}/${esc(a.codigo)}','_blank','noopener')">↗ <span class="lbl-btn">Entrada</span></button>` : ''}
+        <button class="acao-btn" onclick="abrirVitrineAdminDoCard('${tel}')">🏠 <span class="lbl-btn">Vitrine</span></button>
+        ${campos.chave ? `<button class="acao-btn" data-chave="${esc(campos.chave)}" data-end="${esc(a.titulo||'')}" onclick="abrirChaveModal(this.dataset.chave, this.dataset.end)">🔑 <span class="lbl-btn">Chave</span></button>` : ''}
+        <button class="acao-btn" onclick="abrirModalWhatsAppAgenda('${id}')">💬 <span class="lbl-btn">WhatsApp</span></button>
+        <button class="acao-btn" onclick="compartilharImagemAgendamento('${id}')">🖼️ <span class="lbl-btn">Cartão</span></button>
+        <button class="acao-btn" onclick="abrirObsClienteDireto('${tel}')">📝 <span class="lbl-btn">Sobre</span></button>
+      </div>
+    </div>`;
+}
+
+/* =====================================================
+   FINALIZAR VISITA (FLUXO CORRIGIDO SEM DUPLICATAS)
+===================================================== */
+function abrirModalFinalizar(id){
+  const a = state.agendamentos.find(x => x.id === id); if(!a) return;
+  window._finalizarAgendamentoId = id;
+  const cli = state.clientes.find(c => normalizaTel(c.telefone) === normalizaTel(a.telefone));
+  $('finalizarModalSub').textContent = nomeCompletoCliente_((cli && cli.nome) || a.clienteNome || '', a.telefone) + ' — ' + fmtTel(a.telefone);
+  $('finalizarLinkTexto').textContent = 'Carregando...';
+  $('btnCopiarLinkCondicao').disabled = true; $('btnEnviarLinkWhatsApp').disabled = true;
+  $('finalizarBackdrop').classList.add('show');
+  gerarLinkCondicaoParaFinalizar(a);
+}
+async function gerarLinkCondicaoParaFinalizar(a){
+  const codigo = String(a.codigo || '').trim();
+  if(!codigo){ $('finalizarLinkTexto').textContent = 'Sem código cadastrado.'; return; }
+  const res = await api('gerarLinkCondicao', { senha: state.adminSenha, telefone: normalizaTel(a.telefone), codigo });
+  if(!res.ok){ $('finalizarLinkTexto').textContent = res.error || 'Erro ao gerar link'; return; }
+  window._linkCondicaoFinalizar = res.link;
+  $('finalizarLinkTexto').textContent = res.link;
+  $('btnCopiarLinkCondicao').disabled = false; $('btnEnviarLinkWhatsApp').disabled = false;
+}
+function fecharModalFinalizar(){ $('finalizarBackdrop').classList.remove('show'); window._finalizarAgendamentoId = null; }
+function finalizarConcluirEtapa1(){
+  const id = window._finalizarAgendamentoId; if(!id) return;
+  $('finalizarBackdrop').classList.remove('show');
+  const a = state.agendamentos.find(x => x.id === id);
+  if(a) $('finalizarEtapa2Sub').textContent = nomeCompletoCliente_(a.clienteNome || '', a.telefone);
+  $('finalizarEtapa2Backdrop').classList.add('show');
+}
+function fecharFinalizarEtapa2(){ $('finalizarEtapa2Backdrop').classList.remove('show'); }
+function finalizarRegistrar(){
+  const id = window._finalizarAgendamentoId;
+  $('finalizarEtapa2Backdrop').classList.remove('show');
+  window._finalizarAgendamentoId = null;
+  if(id) abrirRegistrarVisitaAgenda(id);
+}
+function finalizarCancelar(){
+  const id = window._finalizarAgendamentoId;
+  $('finalizarEtapa2Backdrop').classList.remove('show');
+  window._finalizarAgendamentoId = null;
+  if(id) cancelarAgendamentoDireto(id);
+}
+function copiarLinkCondicaoFinalizar(){ if(window._linkCondicaoFinalizar) copiarTexto(window._linkCondicaoFinalizar); }
+function enviarLinkCondicaoWhatsApp(){
+  const link = window._linkCondicaoFinalizar, a = state.agendamentos.find(x => x.id === window._finalizarAgendamentoId);
+  if(!link || !a) return;
+  const pNome = primeiroNome_(a.clienteNome || '');
+  const campos = camposEndereco_(a);
+  const end = [campos.rua, campos.numero].filter(Boolean).join(', ') + (campos.bairro ? ' — ' + campos.bairro : '');
+  const txt = `Olá, ${pNome}.\n\nEstou registrando sua visita ao imóvel na ${end} (código ${a.codigo||''}).\n\nAbra o link abaixo e me diga como pretende adquirir esse imóvel:\n${link}`;
+  const tel = normalizaTel(a.telefone);
+  window.open('https://wa.me/' + (tel.startsWith('55') ? tel : '55'+tel) + '?text=' + encodeURIComponent(txt), '_blank');
+}
+
+function abrirRegistrarVisitaAgenda(id){
+  const a = state.agendamentos.find(x => x.id === id); if(!a) return;
+  $('visitaImovelId').value = id;
+  $('visitaData').value = toInputDate(a.dataVisitaAgendada) || hojeISO();
+  $('visitaAvaliacao').value = '';
+  $('visitaBackdrop').classList.add('show');
+}
+function fecharVisitaModal(){ $('visitaBackdrop').classList.remove('show'); }
+async function salvarVisita(ev){
+  const id = $('visitaImovelId').value, data = $('visitaData').value, avaliacao = $('visitaAvaliacao').value.trim();
+  if(!id || !data){ toast('Preencha a data', 'error'); return; }
+  const btn = ev?.target; if(btn) btn.disabled = true; marcarSalvando(true);
+  const res = await api('marcarVisita', { id, dataVisita: data, avaliacaoVisita: avaliacao });
+  if(res.ok) await api('cancelarAgendamento', { senha: state.adminSenha, id });
+  marcarSalvando(false); if(btn) btn.disabled = false;
+  if(!res.ok){ toast(res.error || 'Erro', 'error'); return; }
+  toast('Visita registrada!', 'success');
+  state.agendamentos = state.agendamentos.filter(a => a.id !== id);
+  atualizarBalAgenda(); renderizarFiltrosAgenda(); renderizarAgenda(); renderizarCorretoresNoCardAgenda_();
+  fecharVisitaModal(); state.carregado.visitar = false;
+}
+async function cancelarAgendamentoDireto(id){
+  if(!await confirmarAcao({ titulo: 'Cancelar agendamento?', texto: 'A visita será removida.', btnSim: 'Cancelar visita', tipo: 'danger' })) return;
+  marcarSalvando(true); const res = await api('cancelarAgendamento', { senha: state.adminSenha, id }); marcarSalvando(false);
+  if(!res.ok){ toast(res.error || 'Erro', 'error'); return; }
+  toast('Agendamento cancelado', 'success');
+  state.agendamentos = state.agendamentos.filter(a => a.id !== id);
+  atualizarBalAgenda(); renderizarFiltrosAgenda(); renderizarAgenda(); renderizarCorretoresNoCardAgenda_();
+}
+
+function abrirEditarVisitaAgenda(id){
+  const a = state.agendamentos.find(x => x.id === id); if(!a) return;
+  $('agendarImovelId').value = id;
+  $('agendarDataHora').min = hojeISO() + 'T00:00';
+  $('agendarDataHora').value = toInputDateTime(a.dataVisitaAgendada) || '';
+  const c = camposEndereco_(a);
+  $('agendarRua').value = c.rua; $('agendarNumero').value = c.numero; $('agendarBairro').value = c.bairro;
+  $('agendarBackdrop').classList.add('show');
+}
+function fecharAgendarModal(){ $('agendarBackdrop').classList.remove('show'); }
+async function salvarAgendamento(ev){
+  const id = $('agendarImovelId').value, dt = $('agendarDataHora').value;
+  const rua = $('agendarRua').value.trim(), numero = $('agendarNumero').value.trim(), bairro = $('agendarBairro').value.trim();
+  if(!id || !dt || !rua || !numero){ toast('Preencha todos os campos obrigatórios', 'error'); return; }
+  const iso = new Date(dt).toISOString();
+  const btn = ev?.target; if(btn) btn.disabled = true; marcarSalvando(true);
+  const res = await api('agendarVisita', { senha: state.adminSenha, id, dataAgendada: iso, rua, numero, bairro });
+  marcarSalvando(false); if(btn) btn.disabled = false;
+  if(!res.ok){ toast(res.error || 'Erro', 'error'); return; }
+  const a = state.agendamentos.find(x => x.id === id);
+  if(a){ a.dataVisitaAgendada = iso; a.rua = rua; a.numero = numero; a.bairro = bairro; a.titulo = rua + ', ' + numero + (bairro ? ' - ' + bairro : ''); }
+  toast('Agendamento atualizado', 'success'); fecharAgendarModal(); renderizarFiltrosAgenda(); renderizarAgenda();
+}
+async function cancelarAgendamento(){ const id = $('agendarImovelId').value; fecharAgendarModal(); if(id) cancelarAgendamentoDireto(id); }
+
+/* EVENTOS NEUTROS */
+function abrirNovoEvento(){
+  $('eventoModalTitulo').textContent = 'Novo evento'; $('eventoId').value = ''; $('eventoTitulo').value = ''; $('eventoDescricao').value = '';
+  $('eventoDataHora').min = hojeISO() + 'T00:00'; $('eventoDataHora').value = ''; $('eventoCorretor').value = '';
+  $('eventoBackdrop').classList.add('show');
+}
+function abrirEditarEvento(id){
+  const a = state.eventosNeutros.find(x => String(x.id) === String(id)); if(!a) return;
+  $('eventoModalTitulo').textContent = 'Editar evento'; $('eventoId').value = id;
+  $('eventoTitulo').value = a.titulo || ''; $('eventoDescricao').value = a.descricao || '';
+  $('eventoDataHora').value = toInputDateTime(a.dataVisitaAgendada) || ''; $('eventoCorretor').value = a.corretor || '';
+  $('eventoBackdrop').classList.add('show');
+}
+function fecharEventoModal(){ $('eventoBackdrop').classList.remove('show'); }
+async function salvarEvento(ev){
+  const idEvento = $('eventoId').value, titulo = $('eventoTitulo').value.trim(), descricao = $('eventoDescricao').value.trim(), dt = $('eventoDataHora').value, corretor = $('eventoCorretor').value;
+  if(!titulo || !dt || !corretor){ toast('Preencha título, data e corretor', 'error'); return; }
+  const btn = ev?.target; if(btn) btn.disabled = true; marcarSalvando(true);
+  const res = await api(idEvento ? 'atualizarEventoNeutro' : 'criarEventoNeutro', { senha: state.adminSenha, id: idEvento, titulo, descricao, dataHora: new Date(dt).toISOString(), corretor });
+  marcarSalvando(false); if(btn) btn.disabled = false;
+  if(!res.ok){ toast(res.error || 'Erro', 'error'); return; }
+  toast('Evento salvo!', 'success'); fecharEventoModal(); state.carregado.agenda = false; await carregarAgenda(false);
+}
+async function excluirEvento(id){
+  if(!await confirmarAcao({ titulo:'Excluir evento?', texto:'Remover da agenda?', btnSim:'Excluir', tipo:'danger' })) return;
+  const res = await api('excluirEventoNeutro', { senha: state.adminSenha, id });
+  if(res.ok){ toast('Excluído', 'success'); state.carregado.agenda = false; carregarAgenda(false); }
+}
+
+/* RELATÓRIO DA AGENDA */
+async function abrirRelatorio(id){
+  const a = state.agendamentos.find(x => x.id === id); if(!a) return;
+  if(!state.todosImoveis.length){ const r = await api('listarTodosImoveis', { senha: state.adminSenha }); if(r.ok) state.todosImoveis = r.data || []; }
+  const im = state.todosImoveis.find(x => String(x.id) === String(a.id)) || (a.codigo ? state.todosImoveis.find(x => String(x.codigo) === String(a.codigo)) : null) || {};
+  const cli = state.clientes.find(c => normalizaTel(c.telefone) === normalizaTel(a.telefone));
+  $('relatorioNome').textContent = nomeCompletoCliente_((cli&&cli.nome)||a.clienteNome||'', a.telefone);
+  state._relatorioAtual = { a, im, cli };
+  const end = [im.rua||a.rua, im.numero||a.numero].filter(Boolean).join(', ') + ((im.bairro||a.bairro) ? ' - ' + (im.bairro||a.bairro) : '');
+  const chave1 = String(im.chaveTexto||a.chaveTexto||'').split(/\r?\n/).find(l=>l.trim()) || '—';
+  $('relatorioCorpo').innerHTML = `
+    <div class="relatorio-secao">
+      <div class="relatorio-secao-titulo">Imóvel</div>
+      <div class="relatorio-grid">
+        <div class="relatorio-campo"><div class="lbl">Código</div><div class="val">${esc(im.codigo||a.codigo||'—')}</div></div>
+        <div class="relatorio-campo"><div class="lbl">Preço</div><div class="val">${esc(im.preco||'—')}</div></div>
+        <div class="relatorio-campo"><div class="lbl">Condomínio</div><div class="val">${esc(im.condominio||'—')}</div></div>
+        <div class="relatorio-campo"><div class="lbl">🔑 Chave</div><div class="val">${esc(chave1)}</div></div>
+      </div>
+      <div class="relatorio-campo" style="margin-top:8px;"><div class="lbl">Endereço</div><div class="val">${esc(end||'—')}</div></div>
+    </div>
+    <div class="relatorio-secao"><div class="relatorio-secao-titulo">Descrição</div><div class="relatorio-descricao-box">${esc(im.descricao||'—')}</div></div>
+    <div class="relatorio-secao"><div class="relatorio-secao-titulo">Visita</div><div class="relatorio-campo"><div class="lbl">Data</div><div class="val">${fmtDataHora(a.dataVisitaAgendada)}</div></div></div>`;
+  $('relatorioBackdrop').classList.add('show');
+}
+function fecharRelatorio(){ $('relatorioBackdrop').classList.remove('show'); state._relatorioAtual = null; }
+function copiarRelatorio(){
+  if(!state._relatorioAtual) return;
+  const { a, im, cli } = state._relatorioAtual;
+  const end = [im.rua||a.rua, im.numero||a.numero, im.bairro||a.bairro].filter(Boolean).join(', ');
+  const chave1 = String(im.chaveTexto||a.chaveTexto||'').split(/\r?\n/).find(l=>l.trim()) || '';
+  copiarTexto(`🏠 *IMÓVEL #${im.codigo||a.codigo||''}*\n📍 ${end}\n💰 ${im.preco||''}\n🔑 ${chave1}\n👤 ${(cli&&cli.nome)||a.clienteNome||''} (${fmtTel(a.telefone)})\n📅 ${fmtDataHora(a.dataVisitaAgendada)}`);
+}
+
+/* WHATSAPP / CARTÃO / CHAVE */
+function abrirModalWhatsAppAgenda(id){
+  const a = state.agendamentos.find(x => x.id === id); if(!a) return;
+  window._zapAgendamentoId = id;
+  $('zapModalSub').textContent = `${primeiroNome_(a.clienteNome||'')} · ${fmtTel(a.telefone)}`;
+  $('zapModalBackdrop').classList.add('show');
+}
+function fecharModalWhatsAppAgenda(){ $('zapModalBackdrop').classList.remove('show'); }
+function zapConversaEmBranco(){
+  const a = state.agendamentos.find(x => x.id === window._zapAgendamentoId); fecharModalWhatsAppAgenda();
+  if(!a) return; const t = normalizaTel(a.telefone); window.open('https://wa.me/' + (t.startsWith('55')?t:'55'+t), '_blank');
+}
+function zapConfirmarVisita(){
+  const a = state.agendamentos.find(x => x.id === window._zapAgendamentoId); fecharModalWhatsAppAgenda();
+  if(!a) return;
+  const dt = new Date(a.dataVisitaAgendada), c = camposEndereco_(a);
+  const msg = `Ei ${primeiroNome_(a.clienteNome||'')}, estou passando para confirmar nossa visita dia ${fmtData(dt)} às ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}hs${c.rua?' na rua '+c.rua:''}${c.numero?', número '+c.numero:''}${c.bairro?' bairro '+c.bairro:''}.`;
+  const t = normalizaTel(a.telefone); window.open('https://wa.me/' + (t.startsWith('55')?t:'55'+t) + '?text=' + encodeURIComponent(msg), '_blank');
+}
+function abrirChaveModal(texto, contexto){ $('chaveModalSub').textContent = contexto || '—'; $('chaveModalTexto').textContent = texto || '(sem texto)'; $('chaveModalBackdrop').classList.add('show'); }
+function fecharChaveModal(){ $('chaveModalBackdrop').classList.remove('show'); }
+function compartilharImagemAgendamento(id){
+  const a = state.agendamentos.find(x => x.id === id); if(!a) return;
+  const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fef2f2'; ctx.fillRect(0,0,1200,630);
+  ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 44px sans-serif'; ctx.fillText('VISITA CONFIRMADA', 70, 90);
+  ctx.fillStyle = '#7f1d1d'; ctx.font = 'bold 48px sans-serif'; ctx.fillText(String(a.titulo||'').slice(0,42), 70, 220);
+  ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 46px sans-serif'; ctx.fillText(fmtDataHoraCurta(a.dataVisitaAgendada), 70, 500);
+  window._imgModalDataUrl = canvas.toDataURL('image/png'); window._imgModalNome = 'visita.png';
+  $('imgModalImg').src = window._imgModalDataUrl; $('imgModalBackdrop').classList.add('show');
+}
+function fecharImgModal(){ $('imgModalBackdrop').classList.remove('show'); }
+function baixarImgModal(){ if(!window._imgModalDataUrl) return; const a = document.createElement('a'); a.href = window._imgModalDataUrl; a.download = window._imgModalNome; a.click(); }
+
+/* =====================================================
+   NOTIFICAÇÕES (QUEREM VISITAR & GOSTEI)
+===================================================== */
+async function carregarNotificacoes(mostrarLoading){
+  if(mostrarLoading && $(state.painelAtivo==='visitar'?'visitarLista':'gosteiLista')){
+    $(state.painelAtivo==='visitar'?'visitarLista':'gosteiLista').innerHTML = '<div class="loading-inline"><span class="loader loader-lg"></span><p>Carregando...</p></div>';
+  }
+  if(!state.carregado.clientes) await carregarClientes(false);
+  const res = await api('listarNotificacoes', { senha: state.adminSenha });
+  state.notificacoes = (res.ok && res.data) ? res.data : { gostei: [], visita: [] };
+  state.carregado.visitar = true; state.carregado.gostei = true;
+  if($('balVisitar')){ const t = state.notificacoes.visita.length; $('balVisitar').textContent = t; $('balVisitar').classList.toggle('zero', t===0); }
+  if($('balGostei')){ const t = state.notificacoes.gostei.length; $('balGostei').textContent = t; $('balGostei').classList.toggle('zero', t===0); }
+  renderizarCorretoresNoCardVisitar_(); renderizarCorretoresNoCardGostei_();
+  renderizarFiltrosNotif('visitar'); renderizarFiltrosNotif('gostei');
+  renderizarNotificacoes();
+}
+function renderizarFiltrosNotif(tipo){
+  const wrap = $(tipo === 'visitar' ? 'filtrosVisitarCorretores' : 'filtrosGosteiCorretores'); if(!wrap) return;
+  const lista = (tipo === 'visitar' ? state.notificacoes.visita : state.notificacoes.gostei) || [];
+  const set = tipo === 'visitar' ? state.filtrosVisitarCorretores : state.filtrosGosteiCorretores;
+  const enc = new Set(); lista.forEach(i => { const c = chaveCorretorExata_(resolverCorretor_(i)); if(c) enc.add(c); });
+  const chips = [...enc].sort().map(n => {
+    const cnt = lista.filter(i => chaveCorretorExata_(resolverCorretor_(i))===n).length;
+    const at = set.has(n), cor = corDoCorretor(n);
+    return `<button class="chip chip-corretor ${at?'active':''}" style="background:${at?cor:'#fff'};color:${at?'#fff':cor};border-color:${cor}" onclick="toggleFiltroNotif('${tipo}','${esc(n)}')">${esc(n)} <span class="cnt">${cnt}</span></button>`;
+  }).join('');
+  wrap.innerHTML = `<span class="lbl">Corretor:</span><button class="chip ${set.size===0?'active':''}" onclick="limparFiltroNotif('${tipo}')">Todos</button>${chips}`;
+}
+function toggleFiltroNotif(tipo, n){ const s = tipo==='visitar'?state.filtrosVisitarCorretores:state.filtrosGosteiCorretores; if(s.has(n)) s.delete(n); else s.add(n); renderizarFiltrosNotif(tipo); renderizarNotificacoes(); }
+function limparFiltroNotif(tipo){ const s = tipo==='visitar'?state.filtrosVisitarCorretores:state.filtrosGosteiCorretores; s.clear(); renderizarFiltrosNotif(tipo); renderizarNotificacoes(); }
+
+function renderizarNotificacoes(){
+  ['visitar','gostei'].forEach(tipo => {
+    const cont = $(tipo === 'visitar' ? 'visitarLista' : 'gosteiLista'); if(!cont) return;
+    if(state.visaoPainel[tipo] === 'concluidas'){ cont.innerHTML = '<div class="empty-state"><p>Use o filtro na Vitrine Admin do cliente para histórico completo.</p></div>'; return; }
+    let arr = (tipo==='visitar'?state.notificacoes.visita:state.notificacoes.gostei).map(i => {
+      const cli = state.clientes.find(c => normalizaTel(c.telefone)===normalizaTel(i.telefone));
+      return { ...i, clienteNome: cli?cli.nome:'(sem cadastro)', corretor: resolverCorretor_(i) };
+    });
+    const set = tipo==='visitar'?state.filtrosVisitarCorretores:state.filtrosGosteiCorretores;
+    if(set.size>0) arr = arr.filter(a => set.has(chaveCorretorExata_(a.corretor)));
+    if(!arr.length){ cont.innerHTML = `<div class="empty-state"><h3>Nenhum registro ativo.</h3></div>`; return; }
+    const grupos = {};
+    arr.forEach(i => { const t = normalizaTel(i.telefone); if(!grupos[t]) grupos[t] = { telefone:t, clienteNome:i.clienteNome, corretor:i.corretor, imoveis:[] }; grupos[t].imoveis.push(i); });
+    const setAb = tipo==='visitar'?state._gruposAbertosVisitar:state._gruposAbertosGostei;
+    cont.innerHTML = Object.values(grupos).map(g => `
+      <div class="grupo-cliente ${setAb.has(g.telefone)?'aberto':''}">
+        <div class="grupo-cliente-head" onclick="toggleGrupo('${tipo}','${esc(g.telefone)}')">
+          <div class="nome-grupo">${esc(nomeCompletoCliente_(g.clienteNome, g.telefone))} <span style="font-size:.72rem;color:var(--text-soft);">${esc(fmtTel(g.telefone))}</span> ${g.corretor?`<span class="corretor-badge" style="background:${corDoCorretor(g.corretor)}">${esc(g.corretor)}</span>`:''}</div>
+          <span class="qtd-badge">${g.imoveis.length}</span>
+        </div>
+        <div class="grupo-cliente-body">
+          ${g.imoveis.map(a => `
+            <div class="agenda-row-v2" style="margin-bottom:8px;">
+              <div class="cabecalho">
+                <div class="info">
+                  <div class="detalhe">${a.codigo?`<span class="codigo">#${esc(a.codigo)}</span>`:''} <strong>${esc(a.titulo||'')}</strong></div>
+                  ${a.observacao?`<div style="font-size:.74rem;color:#92400e;margin-top:3px;">${esc(a.observacao)}</div>`:''}
+                </div>
+              </div>
+              <div class="barra-acoes">
+                ${a.codigo?`<button class="acao-btn" onclick="window.open('${BUSCAR_BASE}/${esc(a.codigo)}','_blank')">Entrada ↗</button>`:''}
+                <button class="acao-btn" onclick="abrirVitrineAdminDoCard('${esc(a.telefone)}')">🏠 Vitrine</button>
+                <button class="acao-btn" onclick="abrirWhatsAppCliente('${esc(a.telefone)}')">💬 WhatsApp</button>
+                <button class="acao-btn" onclick="marcarTratado('${esc(a.id)}','${tipo}')">✓ Tratado</button>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`).join('');
+  });
+}
+function toggleGrupo(tipo, tel){ const s = tipo==='visitar'?state._gruposAbertosVisitar:state._gruposAbertosGostei; if(s.has(tel)) s.delete(tel); else s.add(tel); renderizarNotificacoes(); }
+async function marcarTratado(id, tipo){
+  if(!await confirmarAcao({ titulo:'Marcar como tratado?', texto:'O item sairá das notificações ativas.', btnSim:'Marcar', tipo:'success' })) return;
+  const res = await api('marcarAtendido', { senha: state.adminSenha, id, tipo, atendido: true });
+  if(res.ok){ toast('Tratado!', 'success'); carregarNotificacoes(false); }
+}
+
+/* =====================================================
+   CLIENTES + PREFERÊNCIAS EM LOTE
+===================================================== */
+async function carregarClientes(mostrarLoading){
+  if(mostrarLoading) $('clientesLista').innerHTML = '<div class="loading-inline"><span class="loader loader-lg"></span><p>Carregando clientes...</p></div>';
+  const [res, resPrefs] = await Promise.all([
+    api('listarClientes', { senha: state.adminSenha }),
+    api('listarTodasPreferencias', { senha: state.adminSenha })
+  ]);
+  state.clientes = (res.ok && res.data) ? res.data : [];
+  if(resPrefs.ok && resPrefs.data && typeof resPrefs.data === 'object'){
+    Object.assign(state._prefsCachePorTel, resPrefs.data);
+  }
+  state.carregado.clientes = true;
+  if($('balClientes')) $('balClientes').textContent = state.clientes.length;
+  renderizarCorretoresNoCardClientes_();
+  renderizarFiltrosClientes();
+  renderizarClientes();
+  atualizarBalCutucada();
+  renderizarCutucadaCorretores_();
+}
+
+function renderizarFiltrosClientes(){
+  const wrap = $('filtrosClientes'); if(!wrap) return;
+  const enc = new Set(); state.clientes.forEach(cl => { const c = chaveCorretorExata_(cl.corretor); if(c) enc.add(c); });
+  const chips = [...enc].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(nome => {
+    const cnt = state.clientes.filter(cl => chaveCorretorExata_(cl.corretor) === nome).length;
+    const at = state.filtrosClientes.corretores.has(nome), cor = corDoCorretor(nome);
+    return `<button class="chip chip-corretor ${at?'active':''}" style="background:${at?cor:'#fff'};color:${at?'#fff':cor};border-color:${cor}" onclick="toggleFiltroClienteCorretor('${esc(nome)}')">${esc(nome)} <span class="cnt">${cnt}</span></button>`;
+  }).join('');
+  wrap.innerHTML = `<div class="filtro-grupo"><span class="lbl">Corretor:</span>${chips}<button class="chip ${state.filtrosClientes.corretores.size===0?'active':''}" onclick="limparFiltroClienteCorretores()">Todos</button></div>`;
+}
+function toggleFiltroClienteCorretor(n){ if(state.filtrosClientes.corretores.has(n)) state.filtrosClientes.corretores.delete(n); else state.filtrosClientes.corretores.add(n); renderizarFiltrosClientes(); renderizarClientes(); }
+function limparFiltroClienteCorretores(){ state.filtrosClientes.corretores.clear(); renderizarFiltrosClientes(); renderizarClientes(); }
+
+let _buscaClienteTimer = null;
+function onBuscaClienteChanged(){ clearTimeout(_buscaClienteTimer); _buscaClienteTimer = setTimeout(() => renderizarClientes(), 250); }
+
+function renderizarClientes(){
+  const lista = $('clientesLista'), empty = $('clientesEmpty'); if(!lista) return;
+  const busca = ($('buscaCliente')?.value || '').toLowerCase().trim();
+  const ordem = $('ordenacaoCliente')?.value || 'alfabetica';
+  let arr = [...state.clientes];
+  if(state.filtrosClientes.corretores.size > 0) arr = arr.filter(c => state.filtrosClientes.corretores.has(chaveCorretorExata_(c.corretor)));
+  if(busca){
+    const bTel = normalizaTel(busca);
+    arr = arr.filter(c => (c.nome||'').toLowerCase().includes(busca) || (bTel && normalizaTel(c.telefone).includes(bTel)));
+  }
+  arr.sort((a, b) => {
+    const ia = String(a.inativo||'').toLowerCase()==='sim'?1:0, ib = String(b.inativo||'').toLowerCase()==='sim'?1:0;
+    if(ia !== ib) return ia - ib;
+    if(ordem === 'alfabetica') return (a.nome||'').localeCompare(b.nome||'', 'pt-BR', {sensitivity:'base'});
+    if(ordem === 'data') return new Date(b.dataCadastro||0) - new Date(a.dataCadastro||0);
+    if(ordem === 'recentes' || ordem === 'acao-admin') return new Date(b.dataUltimaAcaoAdmin||0) - new Date(a.dataUltimaAcaoAdmin||0);
+    if(ordem === 'acao-cliente') return new Date(b.dataUltimaAcaoCliente||0) - new Date(a.dataUltimaAcaoCliente||0);
+    if(ordem === 'acesso-recente') return (ultimoAcessoCliente_(b)?.data.getTime()||0) - (ultimoAcessoCliente_(a)?.data.getTime()||0);
+    if(ordem === 'acesso-antigo') return (ultimoAcessoCliente_(a)?.data.getTime()||9e15) - (ultimoAcessoCliente_(b)?.data.getTime()||9e15);
+    if(ordem === 'cutucada-recente') return (parseCutucada_(b.cutucada)?.timestamp||0) - (parseCutucada_(a.cutucada)?.timestamp||0);
+    if(ordem === 'cutucada-antiga') return (parseCutucada_(a.cutucada)?.timestamp||9e15) - (parseCutucada_(b.cutucada)?.timestamp||9e15);
+    if(ordem === 'sem-cutucada') return (parseCutucada_(a.cutucada)?1:0) - (parseCutucada_(b.cutucada)?1:0);
+    return 0;
+  });
+  if(!arr.length){ lista.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  lista.innerHTML = arr.map(c => clienteRowHTML(c)).join('');
+}
+
+function clienteRowHTML(c){
+  const inativo = String(c.inativo||'').toLowerCase()==='sim';
+  const temp = c.temperatura || 'frio';
+  const corCorr = c.corretor ? corDoCorretor(c.corretor) : '#64748b';
+  const tel = esc(c.telefone), telN = normalizaTel(c.telefone);
+  const cut = parseCutucada_(c.cutucada), ult = ultimoAcessoCliente_(c);
+  const pref = state._prefsCachePorTel[telN];
+  const temLinks = !!(c.linkNovidades || c.linkPerfil);
+
+  return `
+    <div class="cliente-row-v2 ${inativo?'inativo':''}">
+      <div class="temp ${c.temperaturaManual?'manual':''}" onclick="abrirTempModal('${tel}')">${emojiTemperatura(temp)}</div>
+      <div class="info">
+        <div class="nome">
+          ${esc(nomeCompletoCliente_(c.nome, c.telefone))}
+          ${inativo ? '<span class="tag tag-inativo">Inativo</span>' : ''}
+          ${String(c.tqc||'').toLowerCase()==='sim' ? '<span class="tag tag-tqc">TQC</span>' : ''}
+          ${String(c.car||'').toLowerCase()==='sim' ? '<span class="tag tag-car">INVESTIDOR</span>' : ''}
+          ${temLinks ? '<span class="tag" style="background:#dcfce7;color:#166534;">🔗 Filtro OK</span>' : ''}
+        </div>
+        <div class="linha2">
+          <span class="item item-tel-click" onclick="abrirWhatsAppCliente('${tel}')">📞 ${esc(fmtTel(c.telefone))}</span>
+          ${c.corretor ? `<span class="corretor-badge" style="background:${corCorr}">${esc(c.corretor)}</span>` : ''}
+          <span class="item ult-admin">Admin: ${c.dataUltimaAcaoAdmin ? fmtDataSimples(c.dataUltimaAcaoAdmin) : '—'}</span>
+        </div>
+        <div class="linha3"><span>📅 ${c.dataCadastro ? fmtData(c.dataCadastro) : '—'}</span> · <span>🏠 ${c.totalImoveis||0}</span> · <span>👁️ ${c.totalVisitasConcluidas||0}</span></div>
+      </div>
+      <div class="acesso-cell ${ult?(ult.tipo==='acesso'?'tipo-acesso':'tipo-acao'):'sem-acesso'}">
+        <div class="acesso-head">${ult ? esc(ult.label) : 'Sem acesso'}</div>
+        <div class="acesso-data">${ult ? esc(formatarDataHoraCliente_(ult.data)) : 'Nunca acessou'}</div>
+        ${ult?.dispositivo ? `<div class="acesso-disp">${esc(ult.dispositivo)}</div>` : ''}
+      </div>
+      <div class="cutucada-cell">
+        <div class="cutucada-wrap" onclick="abrirCutucadas('${tel}')">
+          <div class="cutucada-head"><span>📣 CUTUCADA</span><span>${cut ? esc(cut.dataFmt) : '—'}</span></div>
+          <div class="${cut?'cutucada-texto':'cutucada-vazia'}">${cut ? esc(cut.texto) : 'Clique para adicionar cutucada'}</div>
+        </div>
+      </div>
+      <div class="tags">
+        <button class="btn btn-ghost btn-xs" onclick="abrirObsClienteDireto('${tel}')" title="Sobre">📝</button>
+        <button class="btn btn-ghost btn-xs" onclick="abrirAtividadeClienteDoCard('${tel}')" title="Atividade">📈</button>
+        <button class="btn btn-ghost btn-xs" onclick="enviarLinkClienteDoCard('${tel}')" title="Link da Vitrine">🔗</button>
+        <button class="btn btn-ghost btn-xs" onclick="abrirPrefsDoCard('${tel}')" title="Preferências">👁️</button>
+        <button class="btn btn-purple btn-xs" onclick="abrirVitrineAdminDoCard('${tel}')" title="Vitrine Admin">🏠</button>
+        <button class="btn btn-ghost btn-xs" onclick="abrirEditarClientePorTel('${tel}')" title="Editar">✏️</button>
+      </div>
+      ${montarPrefsBarHTML(telN, pref)}
+      ${montarPrefsExpandidoHTML(telN, pref)}
+    </div>`;
+}
+
+function montarPrefsBarHTML(tel, pref){
+  const ab = state._gruposPrefsAbertos.has(tel);
+  if(!pref) return `<div class="prefs-bar" onclick="togglePrefsBar('${tel}')"><span class="prefs-texto" style="color:var(--muted);font-style:italic;">Nenhuma preferência — clique para adicionar</span></div>`;
+  const p = [];
+  if(pref.bairros?.length) p.push(`<span class="pref-item">📍 <strong>${esc(pref.bairros.slice(0,2).join(', '))}</strong></span>`);
+  if(pref.precoMax) p.push(`<span class="pref-item">💰 <strong>até R$ ${esc(formatarNumeroParaExibicao(pref.precoMax))}</strong></span>`);
+  if(pref.quartos) p.push(`<span class="pref-item">🛏️ <strong>${esc(pref.quartos)}+</strong></span>`);
+  if(pref.tipo && pref.tipo!=='tanto faz') p.push(`<span class="pref-item">🏠 <strong>${esc(pref.tipo)}</strong></span>`);
+  return `<div class="prefs-bar ${ab?'aberto':''}" onclick="togglePrefsBar('${tel}')"><span class="prefs-texto">${p.join('')||'Preferências cadastradas'}</span><span>▾</span></div>`;
+}
+function montarPrefsExpandidoHTML(tel, pref){
+  const cls = state._gruposPrefsAbertos.has(tel) ? 'show' : '';
+  if(!pref) return `<div class="prefs-expandido ${cls}"><button class="btn btn-soft btn-xs" onclick="event.stopPropagation(); abrirPrefsDoCard('${tel}')">+ Adicionar preferências</button></div>`;
+  return `<div class="prefs-expandido ${cls}"><div class="prefs-grid">
+    <div><strong>Bairros:</strong> ${(pref.bairros||[]).map(b=>`<span class="prefs-bairro-chip">${esc(b)}</span>`).join('')||'—'}</div>
+    <div><strong>Preço máx:</strong> ${esc(pref.precoMax||'—')} · <strong>Cond máx:</strong> ${esc(pref.condMax||'—')}</div>
+    <div><strong>Quartos:</strong> ${esc(pref.quartos||'—')} · <strong>Suítes:</strong> ${esc(pref.suites||'—')} · <strong>Vagas:</strong> ${esc(pref.vagas||'—')}</div>
+    <div><strong>Outros:</strong> ${esc(pref.outros||'—')}</div>
+  </div><button class="btn btn-soft btn-xs mt-2" onclick="event.stopPropagation(); abrirPrefsDoCard('${tel}')">Editar preferências</button></div>`;
+}
+function togglePrefsBar(tel){ const t = normalizaTel(tel); if(state._gruposPrefsAbertos.has(t)) state._gruposPrefsAbertos.delete(t); else state._gruposPrefsAbertos.add(t); renderizarClientes(); }
+
+/* CUTUCADAS CARD HUGO & CAROL */
+function calcularDiasSemCutucada(c){ const cut = parseCutucada_(c?.cutucada); if(!cut) return null; return Math.max(0, Math.floor((Date.now() - new Date(cut.dataIso).getTime()) / 86400000)); }
+function clienteAtivoParaCutucada_(c){ return c && String(c.inativo||'').toLowerCase() !== 'sim'; }
+function clienteAtrasado_(c){ if(!clienteAtivoParaCutucada_(c)) return false; const d = calcularDiasSemCutucada(c); return d === null || d > DIAS_CUTUCADA_ATRASO; }
+function donoCutucada_(c){
+  const p = String(c?.corretor||'').trim().split('/')[0].trim().toLowerCase();
+  if(p.startsWith('hugo')) return 'hugo';
+  if(p.startsWith('carol')) return 'carol';
+  return null;
+}
+function atualizarBalCutucada(){
+  const atrasados = state.clientes.filter(clienteAtrasado_);
+  const h = atrasados.filter(c => donoCutucada_(c)==='hugo').length;
+  const ca = atrasados.filter(c => donoCutucada_(c)==='carol').length;
+  if($('balCutucadaHugo')){ $('balCutucadaHugo').textContent = h; $('balCutucadaHugo').classList.toggle('zero', h===0); }
+  if($('balCutucadaCarol')){ $('balCutucadaCarol').textContent = ca; $('balCutucadaCarol').classList.toggle('zero', ca===0); }
+}
+function renderizarCutucadaCorretores_(){
+  const atrasados = state.clientes.filter(clienteAtrasado_);
+  [['hugo','cutucadaHugoCorretoresLista'],['carol','cutucadaCarolCorretoresLista']].forEach(([dono, id]) => {
+    const w = $(id); if(!w) return;
+    const c = {}; atrasados.filter(x => donoCutucada_(x)===dono).forEach(x => { const k = chaveCorretorExata_(x.corretor); c[k] = (c[k]||0)+1; });
+    w.innerHTML = montarPreviaCorretores_(c, 5);
+  });
+}
+function onBuscaCutucadaChanged(){ clearTimeout(state._buscaCutucadaTimer); state._buscaCutucadaTimer = setTimeout(() => renderizarCutucadas(), 250); }
+function renderizarCutucadas(){
+  ['Hugo','Carol'].forEach(suf => {
+    const dono = suf.toLowerCase(), lista = $('cutucadaLista'+suf), empty = $('cutucadaEmpty'+suf);
+    if(!lista) return;
+    const busca = ($('buscaCutucada'+suf)?.value||'').toLowerCase().trim();
+    const ordem = $('ordenacaoCutucada'+suf)?.value || 'mais-atrasado';
+    let arr = state.clientes.filter(c => clienteAtivoParaCutucada_(c) && donoCutucada_(c)===dono);
+    if(busca) arr = arr.filter(c => (c.nome||'').toLowerCase().includes(busca) || normalizaTel(c.telefone).includes(normalizaTel(busca)));
+    arr.sort((a,b) => {
+      if(ordem==='alfabetica') return (a.nome||'').localeCompare(b.nome||'','pt-BR');
+      const da = calcularDiasSemCutucada(a) ?? 999999, db = calcularDiasSemCutucada(b) ?? 999999;
+      return ordem==='mais-atrasado' ? db - da : da - db;
+    });
+    if(!arr.length){ lista.innerHTML=''; empty.classList.remove('hidden'); return; }
+    empty.classList.add('hidden');
+    lista.innerHTML = arr.map(c => {
+      const d = calcularDiasSemCutucada(c);
+      const selo = d === null ? '<span class="cutucada-dias nunca">⚠️ Nunca</span>' : (d <= 3 ? `<span class="cutucada-dias ok">✅ ${d}d</span>` : `<span class="cutucada-dias atrasado">🔴 ${d}d</span>`);
+      return clienteRowHTML(c).replace('<span class="item ult-admin">', `${selo} <span class="item ult-admin">`);
+    }).join('');
+  });
+}
+
+async function abrirCutucadas(telefone){
+  const tel = normalizaTel(telefone); if(!tel) return;
+  const cli = state.clientes.find(c => normalizaTel(c.telefone)===tel);
+  window._cutucadaTelAtual = tel;
+  $('cutucadasNome').textContent = nomeCompletoCliente_(cli?.nome||'', tel);
+  $('cutucadasSub').textContent = fmtTel(tel); $('cutucadaNovaTexto').value = '';
+  $('cutucadaListaModal').innerHTML = '<div class="loading-inline"><span class="loader loader-lg"></span></div>';
+  $('cutucadasBackdrop').classList.add('show');
+  const res = await api('listarCutucadas', { senha: state.adminSenha, telefone: tel });
+  window._cutucadasAtuais = res.ok ? (res.data||[]) : [];
+  $('cutucadaListaModal').innerHTML = !window._cutucadasAtuais.length
+    ? '<div class="empty-state" style="padding:20px;"><p>Nenhuma cutucada registrada.</p></div>'
+    : window._cutucadasAtuais.map(c => `<div class="cutucada-item"><span>📣 ${esc(formatarDataHoraCurta_(new Date(c.dataHora)))}</span><div>${esc(c.texto)}</div></div>`).join('');
+}
+function fecharCutucadas(){ $('cutucadasBackdrop').classList.remove('show'); }
+async function salvarNovaCutucada(){
+  const tel = window._cutucadaTelAtual, texto = $('cutucadaNovaTexto').value.trim();
+  if(!tel || !texto) return;
+  const res = await api('adicionarCutucada', { senha: state.adminSenha, telefone: tel, texto });
+  if(!res.ok){ toast(res.error||'Erro', 'error'); return; }
+  const cli = state.clientes.find(c => normalizaTel(c.telefone)===tel);
+  if(cli) cli.cutucada = res.dataHora + '|' + texto;
+  toast('Cutucada salva!', 'success'); fecharCutucadas();
+  renderizarClientes();
+  if(state.painelAtivo==='cutucadaHugo' || state.painelAtivo==='cutucadaCarol') renderizarCutucadas();
+  atualizarBalCutucada(); renderizarCutucadaCorretores_();
+}
+
+/* =====================================================
+   CLIENTE MODAL / PREFERÊNCIAS / VITRINE / ATIVIDADE / NOTAS / CORREÇÕES
+===================================================== */
+function abrirNovoCliente(){
+  $('clienteModalTitle').textContent = 'Cadastrar cliente';
+  ['cliTelefone','cliNome','cliTQC','cliCAR','cliInativo','cliLinkVitrine','cliLinkNovidades','cliLinkPerfil','cliObservacao'].forEach(id => { if($(id)) $(id).value = ''; });
+  $('cliCorretor').innerHTML = '<option value="">— Selecione —</option>' + state.corretores.map(c => `<option value="${esc(c.nome)}">${esc(c.nome)}</option>`).join('');
+  $('cliPrefsResumo').textContent = 'Nenhuma preferência cadastrada ainda.';
+  $('btnHistoricoCliente').style.display = 'none'; $('btnCriarAcessoAdmin').classList.add('hidden');
+  window._relatorioClienteTel = null; $('clienteModalBackdrop').classList.add('show');
+}
+async function abrirEditarClientePorTel(telefone){
+  const tel = normalizaTel(telefone);
+  let cli = state.clientes.find(c => normalizaTel(c.telefone)===tel);
+  const res = await api('buscarCliente', { senha: state.adminSenha, telefone: tel });
+  if(res.ok && res.data) cli = { ...(cli||{}), ...res.data };
+  if(!cli){ toast('Cliente não encontrado', 'error'); return; }
+  $('clienteModalTitle').textContent = 'Editar cliente';
+  $('cliTelefone').value = fmtTel(cli.telefone); $('cliNome').value = cli.nome || '';
+  $('cliCorretor').innerHTML = '<option value="">— Selecione —</option>' + state.corretores.map(c => `<option value="${esc(c.nome)}">${esc(c.nome)}</option>`).join('');
+  $('cliCorretor').value = cli.corretor || '';
+  $('cliTQC').value = cli.tqc || ''; $('cliCAR').value = cli.car || ''; $('cliInativo').value = cli.inativo || '';
+  $('cliLinkVitrine').value = cli.linkVitrine || '';
+  $('cliLinkNovidades').value = cli.linkNovidades || '';
+  $('cliLinkPerfil').value = cli.linkPerfil || '';
+  $('cliObservacao').value = cli.observacao || '';
+  window._relatorioClienteTel = tel;
+  $('btnHistoricoCliente').style.display = 'inline-flex'; $('btnCriarAcessoAdmin').classList.remove('hidden');
+  const p = state._prefsCachePorTel[tel];
+  $('cliPrefsResumo').textContent = p ? ((p.bairros||[]).join(', ') + (p.precoMax ? ' · até R$ ' + p.precoMax : '')) : 'Nenhuma preferência.';
+  $('clienteModalBackdrop').classList.add('show');
+}
+function fecharClienteModal(){ $('clienteModalBackdrop').classList.remove('show'); }
+async function salvarCliente(){
+  const tel = normalizaTel($('cliTelefone').value), nome = $('cliNome').value.trim(), corretor = $('cliCorretor').value;
+  if(tel.length<10 || !nome || !corretor){ toast('Preencha telefone, nome e corretor', 'error'); return; }
+  const btn = $('btnSalvarCliente'); btn.disabled = true; marcarSalvando(true);
+  const res = await api('salvarCliente', {
+    senha: state.adminSenha, telefone: tel, nome, corretor,
+    tqc: $('cliTQC').value, car: $('cliCAR').value, inativo: $('cliInativo').value,
+    linkVitrine: $('cliLinkVitrine').value.trim(),
+    linkNovidades: $('cliLinkNovidades').value.trim(),
+    linkPerfil: $('cliLinkPerfil').value.trim(),
+    observacao: $('cliObservacao').value.trim()
+  });
+  marcarSalvando(false); btn.disabled = false;
+  if(!res.ok){ toast(res.error||'Erro', 'error'); return; }
+  toast('Cliente salvo!', 'success'); fecharClienteModal();
+  state.carregado.clientes = false; await carregarClientes(false);
+}
+
+function abrirVitrineAdminDoCard(tel){
+  window.open(`${VITRINE_ADMIN_URL}?tel=${encodeURIComponent(normalizaTel(tel))}&senha=${encodeURIComponent(state.adminSenha||'')}`, '_blank', 'noopener');
+}
+function abrirWhatsAppCliente(tel){ const t = normalizaTel(tel); if(t) window.open('https://wa.me/'+(t.startsWith('55')?t:'55'+t), '_blank'); }
+async function enviarLinkClienteDoCard(tel){
+  const t = normalizaTel(tel);
+  $('linkVitrineLoading').classList.remove('hidden'); $('linkVitrineConteudo').classList.add('hidden'); $('linkVitrineBackdrop').classList.add('show');
+  const res = await api('obterLinksVitrine', { senha: state.adminSenha, telefone: t });
+  if(!res.ok){ fecharLinkVitrine(); toast(res.error||'Erro', 'error'); return; }
+  state._linkVitrineCache = res;
+  $('linkVitrineNome').textContent = res.nome || '';
+  $('linkClienteApelido').textContent = res.cliente.apelido; $('linkClienteSenha').textContent = res.cliente.senha;
+  $('linkAdminApelido').textContent = res.admin.apelido; $('linkAdminSenha').textContent = res.admin.senha;
+  $('linkVitrineLoading').classList.add('hidden'); $('linkVitrineConteudo').classList.remove('hidden');
+}
+function fecharLinkVitrine(){ $('linkVitrineBackdrop').classList.remove('show'); }
+function copiarLinkCliente(){ if(state._linkVitrineCache?.cliente?.link) copiarTexto(state._linkVitrineCache.cliente.link); }
+function copiarLinkAdmin(){ if(state._linkVitrineCache?.admin?.link) copiarTexto(state._linkVitrineCache.admin.link); }
+function gerarTextoWhatsAppLinkCliente(){ if(state._linkVitrineCache?.cliente?.link) copiarTexto(`Olá!\n\nEssa é a sua vitrine exclusiva de imóveis:\n\n${state._linkVitrineCache.cliente.link}`); }
+function abrirVitrineComoAdmin(){ if(state._linkVitrineCache?.admin?.link) window.open(state._linkVitrineCache.admin.link, '_blank'); }
+
+async function abrirAtividadeClienteDoCard(tel){
+  const t = normalizaTel(tel);
+  $('ativTimeline').innerHTML = '<div class="loading-inline"><span class="loader loader-lg"></span></div>';
+  $('atividadeBackdrop').classList.add('show');
+  const [r1, r2] = await Promise.all([api('listarLogAcessos',{senha:state.adminSenha,telefone:t}), api('listarHistoricoCliente',{senha:state.adminSenha,telefone:t})]);
+  const ev = [];
+  if(r1.ok) (r1.data||[]).forEach(l => ev.push({ tipo:'acesso', isAdmin:String(l.tipoAcesso||'').toLowerCase()==='admin', dataHora:l.dataHora, titulo:l.tipoAcesso==='Admin'?'🛡️ Admin acessou':'🔐 Cliente acessou', detalhe:l.apelido+' · '+l.navegador }));
+  if(r2.ok) (r2.data||[]).forEach(h => ev.push({ tipo:'acao', isAdmin:h.origem==='admin', dataHora:h.dataHora, titulo:(h.origem==='admin'?'👤 Admin: ':'👤 Cliente: ')+h.acao, detalhe:h.detalhe }));
+  ev.sort((a,b)=>new Date(b.dataHora)-new Date(a.dataHora));
+  state._atividadeEventos = ev;
+  $('ativResumo').innerHTML = `<div class="ativ-card"><span class="lbl">Acessos</span><span class="val">${ev.filter(e=>e.tipo==='acesso').length}</span></div><div class="ativ-card"><span class="lbl">Ações</span><span class="val">${ev.filter(e=>e.tipo==='acao').length}</span></div>`;
+  renderizarTimeline();
+}
+function setFiltroAtividade(f, btn){ state._atividadeFiltro = f; document.querySelectorAll('#atividadeBackdrop .chip').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderizarTimeline(); }
+function renderizarTimeline(){
+  let ev = state._atividadeEventos || [];
+  if(state._atividadeFiltro==='acessos') ev = ev.filter(e=>e.tipo==='acesso');
+  else if(state._atividadeFiltro==='cliente') ev = ev.filter(e=>e.tipo==='acao'&&!e.isAdmin);
+  else if(state._atividadeFiltro==='admin') ev = ev.filter(e=>e.tipo==='acao'&&e.isAdmin);
+  $('ativTimeline').innerHTML = !ev.length ? '<div class="empty-state"><p>Sem registros</p></div>' : ev.map(e => `<div class="timeline-item"><div><strong>${esc(e.titulo)}</strong><div style="font-size:.74rem;color:var(--text-soft);">${esc(e.detalhe||'')}</div><div style="font-size:.68rem;color:var(--muted);">${fmtDataHora(e.dataHora)}</div></div></div>`).join('');
+}
+function fecharAtividade(){ $('atividadeBackdrop').classList.remove('show'); }
+
+/* PREFERÊNCIAS */
+function formatarNumeroParaExibicao(v){ const s = String(v||'').replace(/\D/g,''); return s ? s.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : ''; }
+function renderizarOpcoesPrefs(campo, opcoes, valor){
+  const map = { quartos:'prefsQuartosOpcoes', suites:'prefsSuitesOpcoes', vagas:'prefsVagasOpcoes', acessibilidade:'prefsAcessoOpcoes', elevador:'prefsElevadorOpcoes', semEscada:'prefsSemEscadaOpcoes' };
+  const w = $(map[campo]); if(!w) return;
+  w.innerHTML = opcoes.map(v => `<button type="button" class="prefs-opcao ${v===valor?'active':''}" data-valor="${esc(v)}" onclick="this.parentElement.querySelectorAll('.prefs-opcao').forEach(b=>b.classList.remove('active'));this.classList.add('active');">${v===''?'Tanto faz':(campo==='quartos'||campo==='suites'||campo==='vagas'?(v==='0'?'0':v+'+'):v)}</button>`).join('');
+}
+async function abrirPrefsDoCard(tel){
+  const t = normalizaTel(tel); if(!t) return;
+  state._prefsTelAtual = t;
+  const cli = state.clientes.find(c => normalizaTel(c.telefone)===t);
+  $('prefsModalNome').textContent = nomeCompletoCliente_(cli?.nome||'', t);
+  let p = state._prefsCachePorTel[t];
+  if(p === undefined){ const r = await api('buscarPreferenciasCliente',{senha:state.adminSenha,telefone:t}); p = r.ok ? r.data : null; state._prefsCachePorTel[t] = p; }
+  $('prefsBairrosTxt').value = (p?.bairros||[]).join(', ');
+  $('prefsPrecoMax').value = formatarNumeroParaExibicao(p?.precoMax||'');
+  $('prefsCondMax').value = formatarNumeroParaExibicao(p?.condMax||'');
+  $('prefsMetragemMin').value = (String(p?.outros||'').match(/📐\s*Área:\s*(\d+)/i)||[])[1] || '';
+  $('prefsExtras').value = String(p?.outros||'').replace(/^\d{2}\/\d{2}\/\d{2,4}\s+\d{2}:\d{2}hs?\s*\n?/i,'').trim();
+  renderizarOpcoesPrefs('quartos', ['','1','2','3','4','5'], p?.quartos||'');
+  renderizarOpcoesPrefs('suites', ['','1','2','3','4','5'], p?.suites||'');
+  renderizarOpcoesPrefs('vagas', ['','0','1','2','3','4'], p?.vagas||'');
+  renderizarOpcoesPrefs('acessibilidade', ['tanto faz','sim','nao'], p?.acessibilidade||'tanto faz');
+  renderizarOpcoesPrefs('elevador', ['tanto faz','sim','nao'], p?.elevador||'tanto faz');
+  renderizarOpcoesPrefs('semEscada', ['tanto faz','sim','nao'], 'tanto faz');
+  $('prefsModalBackdrop').classList.add('show');
+}
+function abrirPrefsDoClienteModal(){ const t = normalizaTel($('cliTelefone').value); if(t.length>=10) abrirPrefsDoCard(t); }
+function fecharPrefsModal(){ $('prefsModalBackdrop').classList.remove('show'); }
+function togglePrefsTipo(btn){ btn.classList.toggle('ativo'); $('prefsBlocoCond').style.display = document.querySelector('.prefs-tipo-btn.ativo[data-tipo^="apartamento"]') ? 'block' : 'none'; }
+function escolherPrefsAquisicao(t, btn){ document.querySelectorAll('.prefs-aquis-btn').forEach(b=>b.classList.remove('ativo')); btn.classList.add('ativo'); $('prefsMisturaWrap').style.display = t==='misto'?'block':'none'; }
+function calcPrefsMistura(){ const a = +$('prefsMisturaAvista').value||0, f = +$('prefsMisturaFinanc').value||0; $('prefsMisturaInfo').textContent = (a+f===100)?`✓ ${a}% + ${f}%`:`Soma: ${a+f}%`; }
+function copiarLinkFormulario(){ const t = state._prefsTelAtual, c = state.clientes.find(x=>normalizaTel(x.telefone)===t); copiarTexto(`${PREFERENCIAS_URL_BASE}?tel=${encodeURIComponent(t)}&nome=${encodeURIComponent(c?.nome||'')}`); }
+async function salvarPrefsCliente(){
+  const t = state._prefsTelAtual; if(!t) return;
+  const gv = c => document.querySelector(`#prefs${c.charAt(0).toUpperCase()+c.slice(1)}Opcoes .prefs-opcao.active`)?.dataset.valor || '';
+  const tipos = [...document.querySelectorAll('.prefs-tipo-btn.ativo')].map(b=>b.dataset.tipo);
+  const bairros = $('prefsBairrosTxt').value.split(/[,\n;]+/).map(s=>s.trim()).filter(Boolean);
+  const payload = {
+    senha: state.adminSenha, telefone: t, bairros,
+    precoMax: $('prefsPrecoMax').value.replace(/\D/g,''), condMax: $('prefsCondMax').value.replace(/\D/g,''),
+    quartos: gv('quartos'), suites: gv('suites'), vagas: gv('vagas'),
+    acessibilidade: gv('acesso')||'tanto faz', elevador: gv('elevador')||'tanto faz',
+    tipo: tipos[0]||'tanto faz', outros: $('prefsExtras').value.trim()
+  };
+  const res = await api('salvarPreferenciasCliente', payload);
+  if(!res.ok){ toast(res.error||'Erro', 'error'); return; }
+  state._prefsCachePorTel[t] = payload; toast('Preferências salvas!', 'success'); fecharPrefsModal(); renderizarClientes();
+}
+
+/* BUSCA AVANÇADA */
+function toggleBuscaAvancada(){ state._buscaAvancadaAberta = !state._buscaAvancadaAberta; $('filtrosAvancadosPanel').classList.toggle('show', state._buscaAvancadaAberta); }
+function adicionarBairroBuscaAvancada(){ const v = $('faBairroInput').value.trim(); if(v){ state._buscaAvancadaBairros.push(v); $('faBairroInput').value=''; $('faBairrosChips').innerHTML = state._buscaAvancadaBairros.map((b,i)=>`<span class="filtro-bairro-chip">${esc(b)} <span onclick="state._buscaAvancadaBairros.splice(${i},1);this.parentElement.remove()">×</span></span>`).join(''); } }
+function limparBuscaAvancada(){ state._buscaAvancadaBairros=[]; $('faBairrosChips').innerHTML=''; renderizarClientes(); }
+async function executarBuscaAvancada(){
+  const res = await api('buscaAvancadaClientes', { senha: state.adminSenha, bairros: state._buscaAvancadaBairros, preco: $('faPreco').value.replace(/\D/g,''), condominio: $('faCondominio').value.replace(/\D/g,''), quartos: $('faQuartos').value, suites: $('faSuites').value, vagas: $('faVagas').value, acessibilidade: $('faAcessibilidade').value, elevador: $('faElevador').value, tipo: $('faTipo').value, outros: $('faOutros').value });
+  if(!res.ok) return;
+  $('faInfo').innerHTML = `<strong>${res.total}</strong> encontrados.`;
+  $('clientesLista').innerHTML = (res.data||[]).map(r => clienteRowHTML({ ...(state.clientes.find(c=>normalizaTel(c.telefone)===normalizaTel(r.telefone))||{}), ...r })).join('');
+}
+
+/* OBS / TEMP / HISTÓRICO / NOTAS / CORREÇÕES */
+function abrirObsClienteDireto(tel){ const t = normalizaTel(tel), c = state.clientes.find(x=>normalizaTel(x.telefone)===t); if(!c) return; window._relatorioClienteTel=t; window._obsClienteBackup=c; $('obsGrande').value = c.observacao||''; $('obsModalBackdrop').classList.add('show'); }
+function abrirModalObs(){ $('obsGrande').value = $('cliObservacao').value||''; $('obsModalBackdrop').classList.add('show'); }
+function fecharModalObs(){ $('obsModalBackdrop').classList.remove('show'); }
+async function salvarModalObs(){
+  const txt = $('obsGrande').value;
+  if($('clienteModalBackdrop').classList.contains('show')){ $('cliObservacao').value = txt; fecharModalObs(); return; }
+  const c = window._obsClienteBackup; if(!c) return;
+  const res = await api('salvarCliente', { senha: state.adminSenha, telefone: c.telefone, nome: c.nome, corretor: c.corretor, tqc: c.tqc||'', car: c.car||'', inativo: c.inativo||'', linkVitrine: c.linkVitrine||'', observacao: txt });
+  if(res.ok){ c.observacao = txt; toast('Salvo!', 'success'); fecharModalObs(); }
+}
+
+let _tempClienteTel = null;
+function abrirTempModal(tel){ _tempClienteTel = normalizaTel(tel); $('tempModalBackdrop').classList.add('show'); }
+function fecharTempModal(){ $('tempModalBackdrop').classList.remove('show'); }
+async function escolherTemperatura(v){ fecharTempModal(); const res = await api('definirTemperatura', { senha: state.adminSenha, telefone: _tempClienteTel, valor: v }); if(res.ok){ toast('Atualizado', 'success'); carregarClientes(false); } }
+
+async function abrirHistoricoCliente(){
+  const t = window._relatorioClienteTel; if(!t) return;
+  $('histCliSub').textContent = fmtTel(t); $('histCliBackdrop').classList.add('show');
+  const res = await api('listarHistoricoCliente', { senha: state.adminSenha, telefone: t });
+  $('histCliLista').innerHTML = (res.data||[]).map(h => `<div class="hist-item"><span class="origem ${esc(h.origem)}">${esc(h.origem)}</span><div><strong>${esc(h.acao)}</strong><div>${esc(h.detalhe||'')}</div><div style="color:var(--muted);font-size:.7rem;">${fmtDataHora(h.dataHora)}</div></div></div>`).join('') || '<div class="empty-state">Sem registros</div>';
+}
+function fecharHistoricoCliente(){ $('histCliBackdrop').classList.remove('show'); }
+function fecharSenhaGerada(){ $('senhaGeradaBackdrop').classList.remove('show'); }
+function gerarTextoWhatsAppSenhaGerada(){ copiarTexto(`Olá! Acesse sua vitrine: ${VITRINE_URL_BASE}?tel=${window._relatorioClienteTel||''}&senha=${$('senhaGeradaValor').textContent}`); }
+
+/* NOTAS */
+async function abrirNotas(){ if(!state._notasCorretorAtivo && state.corretores.length) state._notasCorretorAtivo = state.corretores[0].nome; $('notasBackdrop').classList.add('show'); renderizarTabsNotas(); await carregarNotasDoCorretor(state._notasCorretorAtivo); }
+function fecharNotas(){ $('notasBackdrop').classList.remove('show'); }
+function renderizarTabsNotas(){ $('notasCorretorTabs').innerHTML = state.corretores.map(c => `<button class="nota-tab ${state._notasCorretorAtivo===c.nome?'active':''}" onclick="state._notasCorretorAtivo='${esc(c.nome)}';renderizarTabsNotas();carregarNotasDoCorretor('${esc(c.nome)}')">${esc(c.nome)}</button>`).join(''); }
+async function carregarNotasDoCorretor(n){
+  const res = await api('listarNotas', { senha: state.adminSenha, corretor: n });
+  state._notasCache[n] = res.data || [];
+  $('notasLista').innerHTML = state._notasCache[n].map(x => `<div class="post-it cor-${x.cor||'amarelo'} ${x.fixada?'fixada':''}"><strong>${esc(x.titulo||'Nota')}</strong><div style="white-space:pre-wrap;font-size:.78rem;">${esc(x.texto)}</div><button class="btn btn-ghost btn-xs" style="margin-top:auto;" onclick="excluirNota('${esc(x.id)}')">Excluir</button></div>`).join('') || '<div class="empty-state">Sem notas</div>';
+}
+function escolherCorNovaNota(c){ state._notaNovaCor = c; document.querySelectorAll('#notaNovaCores .cor-dot').forEach(d=>d.classList.toggle('active', d.dataset.cor===c)); }
+async function salvarNovaNota(){
+  const t = $('notaNovaTexto').value.trim(); if(!t) return;
+  await api('criarNota', { senha: state.adminSenha, corretor: state._notasCorretorAtivo, titulo: $('notaNovaTitulo').value.trim(), texto: t, cor: state._notaNovaCor, fixada: $('notaNovaFixada').checked });
+  $('notaNovaTitulo').value=''; $('notaNovaTexto').value=''; carregarNotasDoCorretor(state._notasCorretorAtivo); carregarNotasBadge();
+}
+async function excluirNota(id){ if(!await confirmarAcao({titulo:'Excluir nota?',btnSim:'Excluir',tipo:'danger'})) return; await api('excluirNota', {senha:state.adminSenha, id}); carregarNotasDoCorretor(state._notasCorretorAtivo); carregarNotasBadge(); }
+async function carregarNotasBadge(){
+  const resList = await Promise.all(state.corretores.map(c => api('listarNotas', { senha: state.adminSenha, corretor: c.nome })));
+  const total = resList.reduce((acc, r) => acc + ((r.ok && r.data) ? r.data.length : 0), 0);
+  if($('notasBadgeNum')){ $('notasBadgeNum').textContent = total; $('notasBadgeNum').classList.toggle('zero', total===0); }
+}
+
+/* CORREÇÕES / BADGES EXTERNOS */
+async function carregarCorrecoes(){ const r = await api('listarCorrecoes',{senha:state.adminSenha}); state.correcoes = r.ok ? (r.data||[]) : []; const tot = state.correcoes.length; if($('correcoesBadgeNum')){ $('correcoesBadgeNum').textContent=tot; $('correcoesBadgeNum').classList.toggle('zero',tot===0); } if($('correcoesBadgeNumMobile')) $('correcoesBadgeNumMobile').textContent=tot; }
+function abrirCorrecoes(){
+  $('correcoesLista').innerHTML = !state.correcoes.length ? '<div class="empty-state"><h3>Tudo em ordem!</h3></div>' : state.correcoes.map((c,i) => `<div class="correcao-item ${c.severidade||'baixa'}"><div style="flex:1;">${esc(c.mensagem)}</div><button class="btn btn-soft btn-xs" onclick="marcarCorrecaoResolvida(${i})">✓ Concluída</button></div>`).join('');
+  $('correcoesBackdrop').classList.add('show');
+}
+function fecharCorrecoes(){ $('correcoesBackdrop').classList.remove('show'); }
+async function marcarCorrecaoResolvida(i){ const c = state.correcoes[i]; if(!c) return; await api('marcarCorrecaoResolvida',{senha:state.adminSenha,tipo:c.tipo,telefone:c.telefone||'',imovelId:c.imovelId||'',detalhe:c.mensagem}); state.correcoes.splice(i,1); abrirCorrecoes(); carregarCorrecoes(); }
+
+function copiarTexto(t){ if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(()=>toast('Copiado!','success')); else { const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Copiado!','success'); } }
+function abrirCaptacoes(){ window.open('captarcalculadora.html', '_blank', 'noopener'); }
+function abrirLeads(){ window.open('leadslimaribeiro.html', '_blank', 'noopener'); }
+function abrirIndiqueGanhe(){ window.open('gestorindique.html', '_blank', 'noopener'); }
+async function atualizarBadgeCaptar(){ try { const r = await api('contarCaptacoesPendentes',{}); if(r.ok && $('captarBadgeNum')){ $('captarBadgeNum').textContent=r.pendentes||0; $('captarBadgeNum').classList.toggle('zero',!r.pendentes); } } catch(e){} }
+async function atualizarBadgeLeads(){ try { const r = await api('contarLeadsVipPendentes',{}); if(r.ok && $('leadsBadgeNum')){ $('leadsBadgeNum').textContent=r.pendentes||0; $('leadsBadgeNum').classList.toggle('zero',!r.pendentes); } } catch(e){} }
+async function atualizarBadgeIndique(){ try { const r = await fetch('https://script.google.com/macros/s/AKfycbx39tA1um2e37ksFXUeo8cKKdRaZtIPcHl_NhI_hexm64NFA_UexVZADeTpQg8UdSoi_g/exec?action=contarPendentes&_t='+Date.now()); const d = await r.json(); const p = Number(d.pendentes)||0; if($('badgeIndiquePend')){ $('badgeIndiquePend').textContent=p; $('badgeIndiquePend').classList.toggle('zero',p===0); } } catch(e){} }
+
+function iniciarRefreshSilencioso(){
+  pararRefreshSilencioso();
+  state._refreshTimer = setInterval(() => { if(state.isAdmin && !estaSalvando() && !document.hidden){ carregarPropostas(false); carregarAgenda(false); carregarNotificacoes(false); } }, 5 * 60 * 1000);
+}
+function pararRefreshSilencioso(){ clearInterval(state._refreshTimer); }
+
+window.addEventListener('DOMContentLoaded', async function(){
+  atualizarBadgeIndique();
+  const senhaSalva = localStorage.getItem(ADMIN_KEY);
+  if(senhaSalva){
+    state.isAdmin = true; state.adminSenha = senhaSalva;
+    const res = await api('adminListar', { senha: senhaSalva }, TIMEOUT_LOGIN, 1);
+    if(res.ok){ await carregarHomeAdmin(); return; }
+    localStorage.removeItem(ADMIN_KEY); state.isAdmin = false; state.adminSenha = null;
+  }
+  mostrarView('adminLoginView');
+  setTimeout(() => $('inputAdminSenha')?.focus(), 200);
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ document.querySelectorAll('.modal-backdrop.show, .confirm-backdrop.show, .menu-mobile-backdrop.show').forEach(m => m.classList.remove('show')); } });
+</script>
+</body>
+</html>
