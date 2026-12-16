@@ -49,7 +49,7 @@
   .header-right{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
   .btn-header{ background:transparent; color:#ddd6fe; border:1px solid rgba(255,255,255,.18); padding:6px 10px; border-radius:6px; cursor:pointer; font-size:.72rem; font-weight:600; font-family:inherit; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
   .btn-header:hover{ background:rgba(255,255,255,.12); color:#fff; }
-  .btn-header.atualizar{ color:#86efac; border-color:rgba(134,239,172,.35); }
+  .btn-header.atualizar{ color:#86efac; border-color:rgba(134,239,172,.35); position:relative; }
   .btn-header.atualizar.girando .ico{ animation:girar .8s linear infinite; }
   .btn-header.limpar-filtro{ color:#fecaca; border-color:rgba(254,202,202,.4); background:rgba(254,202,202,.08); }
   .btn-header.filtro-avancado{ color:#fff; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.25); }
@@ -206,6 +206,31 @@
   .modal h2{ font-size:1.15rem; font-weight:800; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
   .modal .sub{ color:var(--text-soft); font-size:.85rem; margin-bottom:16px; }
 
+  /* CENTRAL DE ATUALIZAÇÃO / CACHE COMPLETO */
+  .sync-stats-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:14px; }
+  @media(max-width:520px){ .sync-stats-grid{ grid-template-columns:1fr; } }
+  .sync-stat-box{ background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .sync-stat-lbl{ font-size:.66rem; font-weight:800; text-transform:uppercase; color:var(--text-soft); }
+  .sync-stat-val{ font-size:1.15rem; font-weight:900; color:var(--primary); margin-top:2px; }
+  .sync-stat-sub{ font-size:.68rem; color:var(--muted); margin-top:1px; }
+
+  .sync-actions-stack{ display:flex; flex-direction:column; gap:10px; }
+  .sync-btn{ width:100%; padding:13px 16px; border-radius:10px; border:none; font-family:inherit; font-size:.88rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:all .15s; }
+  .sync-btn:disabled{ opacity:.55; cursor:not-allowed; }
+  .sync-btn-rapido{ background:var(--purple); color:#fff; }
+  .sync-btn-mapa{ background:var(--success-bright); color:#fff; }
+  .sync-btn-pausar{ background:var(--danger-bright); color:#fff; }
+  .sync-btn-limpar{ background:var(--bg); color:var(--text-soft); border:1px solid var(--border-strong); font-size:.76rem; padding:9px 12px; font-weight:700; }
+
+  .sync-progress-box{ background:#f1f5f9; border:1px solid var(--border); border-radius:10px; padding:12px; margin:14px 0 4px; display:none; }
+  .sync-progress-box.show{ display:block; }
+  .sync-progress-top{ display:flex; justify-content:space-between; font-size:.76rem; font-weight:800; color:var(--text); margin-bottom:6px; gap:8px; }
+  .sync-progress-track{ width:100%; height:10px; background:#cbd5e1; border-radius:999px; overflow:hidden; }
+  .sync-progress-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--purple) 0%, var(--success-bright) 100%); transition:width .2s ease; }
+  .sync-progress-detail{ font-size:.72rem; color:var(--text-soft); margin-top:6px; min-height:18px; }
+
+  .sync-tip{ background:#fffbeb; border-left:4px solid var(--warn-bright); border-radius:8px; padding:10px 12px; font-size:.76rem; color:#78350f; margin-top:14px; line-height:1.45; }
+
   .secao-titulo{ font-size:.7rem; font-weight:800; text-transform:uppercase; color:var(--purple); margin:12px 0 8px; padding-top:10px; border-top:1px dashed var(--border); }
   .secao-titulo:first-of-type{ border-top:none; padding-top:0; margin-top:0; }
   .chips-wrap{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px; }
@@ -310,7 +335,7 @@
         <span class="lbl-txt">Filtros</span>
         <span class="badge-filtro" id="badgeFiltrosAtivos">0</span>
       </button>
-      <button class="btn-header atualizar" id="btnAtualizarHeader" onclick="forcarAtualizacaoTotal()" title="Atualizar Cache Completo (Imóveis e Mapa)">
+      <button class="btn-header atualizar" id="btnAtualizarHeader" onclick="abrirModalSync()" title="Atualizar Imóveis e Localizações do Mapa">
         <svg class="ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         <span class="lbl-txt">Atualizar</span>
       </button>
@@ -365,7 +390,67 @@
   </div>
 </div>
 
-<!-- MODAL FILTRO (SEM OPÇÃO DE MATCH POR CLIENTE) -->
+<!-- MODAL CENTRAL DE ATUALIZAÇÃO (IMÓVEIS + TODAS AS LOCALIZAÇÕES DO MAPA) -->
+<div class="modal-backdrop" id="modalSync" onclick="if(event.target===this && !_syncMapaEmExecucao) fecharModalSync()">
+  <div class="modal" style="max-width:560px;">
+    <button class="modal-close" onclick="if(!_syncMapaEmExecucao) fecharModalSync(); else toast('Pause ou aguarde finalizar primeiro.','');">✕</button>
+    <h2>🔄 Atualização do Aparelho</h2>
+    <p class="sub">Mantenha os imóveis e as localizações do mapa salvos neste aparelho para atender seus clientes sem travamentos.</p>
+
+    <div class="sync-stats-grid">
+      <div class="sync-stat-box">
+        <div class="sync-stat-lbl">Imóveis em cache</div>
+        <div class="sync-stat-val" id="syncStatImoveis">—</div>
+        <div class="sync-stat-sub" id="syncStatData">—</div>
+      </div>
+      <div class="sync-stat-box">
+        <div class="sync-stat-lbl">Localizados no mapa</div>
+        <div class="sync-stat-val" id="syncStatExatos" style="color:var(--success-bright);">—</div>
+        <div class="sync-stat-sub" id="syncStatPct">—</div>
+      </div>
+      <div class="sync-stat-box">
+        <div class="sync-stat-lbl">Faltam localizar</div>
+        <div class="sync-stat-val" id="syncStatPendentes" style="color:var(--warn-bright);">—</div>
+        <div class="sync-stat-sub" id="syncStatFalhos">—</div>
+      </div>
+    </div>
+
+    <div class="sync-progress-box" id="syncProgressBox">
+      <div class="sync-progress-top">
+        <span id="syncProgressTitle">Preparando...</span>
+        <span id="syncProgressPct">0%</span>
+      </div>
+      <div class="sync-progress-track"><div class="sync-progress-fill" id="syncProgressFill"></div></div>
+      <div class="sync-progress-detail" id="syncProgressDetail"></div>
+    </div>
+
+    <div class="sync-actions-stack" style="margin-top:12px;">
+      <button type="button" class="sync-btn sync-btn-rapido" id="btnSyncRapido" onclick="executarSyncRapido()">
+        ⚡ 1. Atualizar Imóveis e Baixar Mapa (Rápido)
+      </button>
+      <button type="button" class="sync-btn sync-btn-mapa" id="btnSyncMapaCompleto" onclick="executarSyncMapaCompleto(false)">
+        📍 2. Localizar todos os endereços pendentes
+      </button>
+      <button type="button" class="sync-btn sync-btn-pausar hidden" id="btnSyncPausar" onclick="pausarSyncMapa()">
+        ⏸ Pausar (progresso já salvo)
+      </button>
+      <label style="display:flex;align-items:center;gap:8px;font-size:.76rem;text-transform:none;color:var(--text-soft);cursor:pointer;margin-top:2px;">
+        <input type="checkbox" id="chkReprocessarFalhos" style="width:16px;height:16px;accent-color:var(--purple);">
+        Tentar novamente endereços que não foram encontrados antes
+      </label>
+      <button type="button" class="sync-btn sync-btn-limpar" id="btnSyncLimpar" onclick="limparCacheERecarregar()">
+        🧹 Limpar cache deste aparelho e baixar tudo do zero
+      </button>
+    </div>
+
+    <div class="sync-tip">
+      <strong>💡 Dica para atender clientes rápido:</strong><br>
+      As localizações encontradas no passo <strong>2</strong> são salvas na nuvem (sua planilha). Faça o passo <strong>2</strong> uma vez no computador ou no tablet no Wi-Fi; depois, no celular ou antes de cada atendimento, basta clicar apenas no passo <strong>1 (Rápido)</strong>!
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FILTRO -->
 <div class="modal-backdrop" id="modalFiltro">
   <div class="modal">
     <button class="modal-close" onclick="fecharModalFiltro()">✕</button>
@@ -473,11 +558,11 @@ const SENHA_ADMIN = new URLSearchParams(location.search).get('senha') || '';
 const STORAGE_KEY_COLS = 'catalogo_cliente_cols';
 const STORAGE_KEY_FILTROS = 'catalogo_cliente_filtros_v1';
 const STORAGE_KEY_MAPA_CACHE = 'coordenadas_imoveis_cache_v4';
-const HORA_SYNC_MADRUGADA = 3; // 03:00 da madrugada
+const HORA_SYNC_MADRUGADA = 3;
 const PRECO_MAX_SLIDER = 2000000, PRECO_STEP = 10000;
 
 /* =========================================================
-   INDEXEDDB ROBUSTO PARA CACHE COMPLETO (SEM LIMITE DE 5MB)
+   INDEXEDDB ROBUSTO PARA CACHE COMPLETO
 ========================================================= */
 const CacheDB = {
   dbName: 'LR_Catalogo_Cache_DB',
@@ -485,7 +570,7 @@ const CacheDB = {
   _db: null,
   async abrir(){
     if(this._db) return this._db;
-    return new Promise((res, rej)=>{
+    return new Promise(res=>{
       if(!window.indexedDB){ res(null); return; }
       const req = indexedDB.open(this.dbName, this.version);
       req.onupgradeneeded = e => {
@@ -520,7 +605,9 @@ const CacheDB = {
   }
 };
 
-let mapaLeaflet = null, marcadoresLayer = null, _syncTimer = null, _madrugadaTimer = null, _syncEmAndamento = false, _mapaSessionId = 0;
+let mapaLeaflet = null, marcadoresLayer = null, _syncTimer = null, _madrugadaTimer = null;
+let _syncEmAndamento = false, _syncMapaEmExecucao = false, _syncMapaPausado = false, _mapaSessionId = 0;
+let _wakeLock = null;
 const dicionarioPinos = {}, _coordOcupadas = {};
 
 const COORD_BAIRROS = {
@@ -583,13 +670,7 @@ function extrairAptoBlocoChave(c){
   if(idx<l.length){ const mB=l[idx].match(/^(?:bl(?:oco)?|torre|ed)\.?\s*[:#-]?\s*([A-Za-z0-9]{1,10})\s*$/i); if(mB){ bloco=mB[1].toUpperCase(); idx++; } }
   return { apto, bloco, resto:l.slice(idx).join('\n') };
 }
-
-/* MASCARA TODOS OS NÚMEROS DA CHAVE POR ASTERISCO */
-function mascararNumerosChave(txt){
-  return String(txt || '').replace(/\d/g, '*');
-}
-
-/* CONVERTE APARTAMENTO EM ANDAR (1º, 2º, 3º, 6º, Térreo, Casa) */
+function mascararNumerosChave(txt){ return String(txt || '').replace(/\d/g, '*'); }
 function formatarAndar(im){
   const tipo = extrairTipoImovel(im.descricao || '');
   if(tipo === 'Casa') return 'Casa';
@@ -636,7 +717,7 @@ async function api(action, params={}, timeoutMs=TIMEOUT_API, retries=1){
 }
 
 /* =========================================================
-   CONTROLE DE CACHE & ATUALIZAÇÃO DA MADRUGADA (03:00)
+   CONTROLE DE CACHE & ATUALIZAÇÃO
 ========================================================= */
 function ultimoAlvoMadrugada(){
   const agora = new Date();
@@ -644,9 +725,7 @@ function ultimoAlvoMadrugada(){
   if(agora < alvo) alvo.setDate(alvo.getDate() - 1);
   return alvo.getTime();
 }
-function precisaSyncMadrugada(ts){
-  return !ts || ts < ultimoAlvoMadrugada();
-}
+function precisaSyncMadrugada(ts){ return !ts || ts < ultimoAlvoMadrugada(); }
 function formatarHoraCache(ts){
   if(!ts) return 'Sem cache';
   const d = new Date(ts), hoje = new Date();
@@ -667,6 +746,15 @@ async function lerImoveisCacheDB(){
   const ims = await CacheDB.get('imoveis_cliente');
   const ts = await CacheDB.get('last_sync_cliente');
   return { imoveis: Array.isArray(ims) ? ims : [], ts: ts || 0 };
+}
+async function lerCacheCoordenadasCompleto(){
+  let cache = (await CacheDB.get('coordenadas')) || {};
+  try { const ls = JSON.parse(localStorage.getItem(STORAGE_KEY_MAPA_CACHE)||'{}'); cache = { ...ls, ...cache }; } catch(e){}
+  return cache;
+}
+async function gravarCacheCoordenadasCompleto(cache){
+  await CacheDB.set('coordenadas', cache);
+  try { localStorage.setItem(STORAGE_KEY_MAPA_CACHE, JSON.stringify(cache)); } catch(e){}
 }
 
 /* INIT */
@@ -691,33 +779,23 @@ async function lerImoveisCacheDB(){
 
   if(!cacheIm.length){
     toastLoading(true, 'Carregando catálogo...');
-    await atualizarCacheCompleto(true);
+    await sincronizarRapidoBase(true);
     toastLoading(false);
   } else {
     aplicarFiltrosNaTela();
-    // Se ainda não atualizou após as 03:00 de hoje, atualiza em segundo plano
-    if(precisaSyncMadrugada(ts)){
-      atualizarCacheCompleto(true);
-    } else {
-      carregarCoordenadasCompartilhadas();
-    }
+    if(precisaSyncMadrugada(ts)) sincronizarRapidoBase(true);
+    else carregarCoordenadasCompartilhadas();
   }
 
+  // Sincronização leve automática (apenas imóveis e coordenadas já prontas no servidor)
   clearInterval(_syncTimer);
-  _syncTimer = setInterval(() => { if(!_syncEmAndamento) atualizarCacheCompleto(true, false); }, 180000);
-
-  clearInterval(_madrugadaTimer);
-  _madrugadaTimer = setInterval(() => {
-    if(!_syncEmAndamento && precisaSyncMadrugada(state._lastSyncTs)){
-      atualizarCacheCompleto(true, true);
-    }
-  }, 60000);
+  _syncTimer = setInterval(() => { if(!_syncEmAndamento && !_syncMapaEmExecucao) sincronizarRapidoBase(true); }, 180000);
 })();
 
-async function atualizarCacheCompleto(sil=false, preAquecerMapa=true){
-  if(_syncEmAndamento || !SENHA_ADMIN) return;
+async function sincronizarRapidoBase(sil=false){
+  if(_syncEmAndamento || !SENHA_ADMIN) return false;
   _syncEmAndamento = true;
-  if(!sil){ $('btnAtualizarHeader')?.classList.add('girando'); toastLoading(true,'Atualizando imóveis e mapa no cache...'); }
+  if(!sil){ $('btnAtualizarHeader')?.classList.add('girando'); }
   try {
     const ri = await api('listarImoveisGeral', { senha: SENHA_ADMIN });
     if(ri.ok && ri.data){
@@ -730,21 +808,253 @@ async function atualizarCacheCompleto(sil=false, preAquecerMapa=true){
       if(temFiltroAtivo()) aplicarFiltrosNaTela();
     }
     await carregarCoordenadasCompartilhadas();
-    if(preAquecerMapa && state.imoveisBrutos.length){
-      preAquecerCoordenadasEmSegundoPlano(state.imoveisBrutos);
-    }
-    if(!sil) toast(`Cache atualizado: ${state.imoveisBrutos.length} imóveis prontos!`, 'success');
+    return true;
   } catch(e){
-    if(!sil) toast('Erro ao atualizar cache','error');
+    if(!sil) toast('Erro ao baixar dados','error');
+    return false;
   } finally {
     _syncEmAndamento = false;
-    if(!sil){ toastLoading(false); $('btnAtualizarHeader')?.classList.remove('girando'); }
+    if(!sil){ $('btnAtualizarHeader')?.classList.remove('girando'); }
   }
 }
 
-function forcarAtualizacaoTotal(){
-  atualizarCacheCompleto(false, true);
+/* =========================================================
+   CENTRAL DE ATUALIZAÇÃO (MODAL COM PROGRESSO)
+========================================================= */
+async function abrirModalSync(){
+  $('modalSync').classList.add('show');
+  await atualizarEstatisticasSync();
 }
+function fecharModalSync(){
+  if(_syncMapaEmExecucao) return;
+  $('modalSync').classList.remove('show');
+}
+
+async function calcularEstatisticasMapa(){
+  const cache = await lerCacheCoordenadasCompleto();
+  const mapaUnicos = new Map();
+  for(const im of state.imoveisBrutos){
+    const ruaLimpa = limparRuaGeo(im.rua), num = String(im.numero||'').trim(), bai = String(im.bairro||'').trim();
+    if(!ruaLimpa) continue;
+    const ch = normalizarEnderecoMapa(im.rua, im.numero, im.bairro);
+    if(!mapaUnicos.has(ch)) mapaUnicos.set(ch, { chave: ch, ruaLimpa, num, bai });
+  }
+  let exatos = 0, falhos = 0, pendentes = 0;
+  const listaPendentes = [], listaFalhos = [];
+  mapaUnicos.forEach((item, ch) => {
+    const c = cache[ch];
+    if(c?.lat && c?.lng){ exatos++; }
+    else if(c?._naoEncontrado){ falhos++; listaFalhos.push(item); }
+    else { pendentes++; listaPendentes.push(item); }
+  });
+  return { total: mapaUnicos.size, exatos, falhos, pendentes, listaPendentes, listaFalhos, cache };
+}
+
+async function atualizarEstatisticasSync(){
+  $('syncStatImoveis').textContent = state.imoveisBrutos.length;
+  $('syncStatData').textContent = formatarHoraCache(state._lastSyncTs);
+
+  const st = await calcularEstatisticasMapa();
+  $('syncStatExatos').textContent = `${st.exatos} / ${st.total}`;
+  const pct = st.total ? Math.round((st.exatos / st.total) * 100) : 0;
+  $('syncStatPct').textContent = `${pct}% prontos`;
+  $('syncStatPendentes').textContent = st.pendentes;
+  $('syncStatFalhos').textContent = st.falhos > 0 ? `+ ${st.falhos} não achados` : 'Tudo limpo';
+
+  const btnMapa = $('btnSyncMapaCompleto');
+  if(btnMapa){
+    const incluirFalhos = $('chkReprocessarFalhos')?.checked;
+    const qtdAlvo = st.pendentes + (incluirFalhos ? st.falhos : 0);
+    btnMapa.textContent = qtdAlvo > 0
+      ? `📍 2. Localizar ${qtdAlvo} endereços pendentes`
+      : `✅ Todos os endereços já estão localizados!`;
+  }
+}
+
+function setSyncProgress(show, title='', pct=0, detail=''){
+  const box = $('syncProgressBox');
+  box.classList.toggle('show', !!show);
+  if(!show) return;
+  $('syncProgressTitle').textContent = title;
+  $('syncProgressPct').textContent = Math.round(pct) + '%';
+  $('syncProgressFill').style.width = Math.min(100, Math.max(0, pct)) + '%';
+  $('syncProgressDetail').textContent = detail;
+}
+
+async function executarSyncRapido(){
+  if(_syncMapaEmExecucao) return;
+  const b1 = $('btnSyncRapido'), b2 = $('btnSyncMapaCompleto'), b3 = $('btnSyncLimpar');
+  b1.disabled = b2.disabled = b3.disabled = true;
+  setSyncProgress(true, 'Baixando imóveis do servidor...', 30, 'Aguarde alguns segundos');
+  $('btnAtualizarHeader')?.classList.add('girando');
+
+  const ri = await api('listarImoveisGeral', { senha: SENHA_ADMIN });
+  if(ri.ok && ri.data){
+    state.imoveisBrutos = ri.data;
+    state._lastSyncTs = Date.now();
+    await salvarImoveisCacheDB(ri.data, state._lastSyncTs);
+    popularFiltros();
+    atualizarContadores(ri.data);
+    atualizarTextoStatusHeader();
+    if(temFiltroAtivo()) aplicarFiltrosNaTela();
+  }
+
+  setSyncProgress(true, 'Baixando localizações salvas na nuvem...', 75, 'Sincronizando mapa');
+  await carregarCoordenadasCompartilhadas();
+
+  setSyncProgress(true, 'Concluído!', 100, `${state.imoveisBrutos.length} imóveis atualizados neste aparelho.`);
+  await atualizarEstatisticasSync();
+  $('btnAtualizarHeader')?.classList.remove('girando');
+  b1.disabled = b2.disabled = b3.disabled = false;
+  toast(`Catálogo atualizado (${state.imoveisBrutos.length} imóveis)!`, 'success');
+}
+
+async function adquirirWakeLock(){
+  try { if('wakeLock' in navigator) _wakeLock = await navigator.wakeLock.request('screen'); } catch(e){}
+}
+async function liberarWakeLock(){
+  try { if(_wakeLock){ await _wakeLock.release(); _wakeLock = null; } } catch(e){}
+}
+
+function pausarSyncMapa(){
+  _syncMapaPausado = true;
+  toast('Pausando após concluir o endereço atual...', '');
+}
+
+async function executarSyncMapaCompleto(){
+  if(_syncMapaEmExecucao) return;
+
+  // Primeiro garante que temos a base e coordenadas da nuvem atualizadas
+  const b1 = $('btnSyncRapido'), b2 = $('btnSyncMapaCompleto'), b3 = $('btnSyncLimpar'), bPausa = $('btnSyncPausar');
+  b1.disabled = b2.disabled = b3.disabled = true;
+
+  setSyncProgress(true, 'Verificando nuvem antes de iniciar...', 5, 'Baixando coordenadas já salvas');
+  await sincronizarRapidoBase(true);
+
+  const st = await calcularEstatisticasMapa();
+  const incluirFalhos = $('chkReprocessarFalhos')?.checked;
+  const alvos = incluirFalhos ? [...st.listaPendentes, ...st.listaFalhos] : [...st.listaPendentes];
+
+  if(!alvos.length){
+    setSyncProgress(true, 'Tudo pronto!', 100, 'Nenhum endereço pendente para localizar.');
+    await atualizarEstatisticasSync();
+    b1.disabled = b2.disabled = b3.disabled = false;
+    toast('Todos os endereços já estão localizados!', 'success');
+    return;
+  }
+
+  _syncMapaEmExecucao = true;
+  _syncMapaPausado = false;
+  b2.classList.add('hidden');
+  bPausa.classList.remove('hidden');
+  await adquirirWakeLock();
+
+  const cache = st.cache;
+  const total = alvos.length;
+  let processados = 0, encontrados = 0, naoAchados = 0;
+  let loteParaPlanilha = [];
+  const restantesLento = [];
+
+  const flushLote = async () => {
+    await gravarCacheCoordenadasCompleto(cache);
+    if(loteParaPlanilha.length){
+      const copia = [...loteParaPlanilha];
+      loteParaPlanilha = [];
+      await salvarCoordenadasCompartilhadas(copia);
+    }
+    await atualizarEstatisticasSync();
+  };
+
+  try {
+    // FASE 1: Busca ultra-rápida (Photon em paralelo de 4)
+    for(let i = 0; i < alvos.length; i += 4){
+      if(_syncMapaPausado) break;
+      const bloco = alvos.slice(i, i + 4);
+      await Promise.all(bloco.map(async item => {
+        const achou = await geocodificarPhotonRapido(item.ruaLimpa, item.num, item.bai);
+        if(achou){
+          cache[item.chave] = achou;
+          loteParaPlanilha.push({ chave: item.chave, ...achou });
+          encontrados++;
+        } else {
+          restantesLento.push(item);
+        }
+      }));
+      processados = Math.min(total, i + 4);
+      const pctFase1 = (processados / total) * 50;
+      setSyncProgress(true, `Fase 1/2 — Busca rápida (${processados}/${total})`, pctFase1, `Achados: ${encontrados} · Para refinar: ${restantesLento.length}`);
+      if(loteParaPlanilha.length >= 12) await flushLote();
+      await new Promise(r => setTimeout(r, 140));
+    }
+
+    await flushLote();
+
+    // FASE 2: Refinamento completo (Nominatim + Backend) para os que faltaram
+    if(!_syncMapaPausado && restantesLento.length){
+      for(let j = 0; j < restantesLento.length; j++){
+        if(_syncMapaPausado) break;
+        const item = restantesLento[j];
+        const pctFase2 = 50 + ((j + 1) / restantesLento.length) * 50;
+        setSyncProgress(true, `Fase 2/2 — Refinando (${j+1}/${restantesLento.length})`, pctFase2, `Buscando: ${item.ruaLimpa}${item.num ? ', ' + item.num : ''} (${item.bai})`);
+
+        let achou = await geocodificarNominatimLento(item.ruaLimpa, item.num, item.bai);
+        if(!achou && item.num){
+          achou = await geocodificarNominatimLento(item.ruaLimpa, '', item.bai);
+          if(achou) achou.aproximado = true;
+        }
+        if(achou){
+          cache[item.chave] = achou;
+          loteParaPlanilha.push({ chave: item.chave, ...achou });
+          encontrados++;
+        } else {
+          cache[item.chave] = { _naoEncontrado: true, _ts: Date.now() };
+          naoAchados++;
+        }
+
+        if(loteParaPlanilha.length >= 8 || (j + 1) % 10 === 0){
+          await flushLote();
+        }
+      }
+    }
+
+    await flushLote();
+    if($('mainContainer')?.classList.contains('modo-mapa-ativo') && state.imoveis.length){
+      renderizarPinosMapa(state.imoveis);
+    }
+
+    if(_syncMapaPausado){
+      setSyncProgress(true, 'Sincronização pausada', ((encontrados + naoAchados) / total) * 100, `Salvos ${encontrados} novos endereços. Você pode continuar depois!`);
+      toast(`Pausado! ${encontrados} localizações salvas.`, '');
+    } else {
+      setSyncProgress(true, 'Localização concluída!', 100, `Novos localizados: ${encontrados} · Não encontrados: ${naoAchados}`);
+      toast(`Finalizado! ${encontrados} endereços salvos no mapa.`, 'success');
+    }
+  } finally {
+    _syncMapaEmExecucao = false;
+    _syncMapaPausado = false;
+    await liberarWakeLock();
+    bPausa.classList.add('hidden');
+    b2.classList.remove('hidden');
+    b1.disabled = b2.disabled = b3.disabled = false;
+    await atualizarEstatisticasSync();
+  }
+}
+
+async function limparCacheERecarregar(){
+  if(_syncMapaEmExecucao) return;
+  if(!await confirmarAcao({ titulo:'Limpar cache local?', texto:'Isso apaga os dados salvos neste aparelho e baixa tudo novamente do servidor.', btnSim:'Limpar e baixar' })) return;
+  await CacheDB.set('imoveis_cliente', []);
+  await CacheDB.set('last_sync_cliente', 0);
+  await CacheDB.set('coordenadas', {});
+  try { localStorage.removeItem(STORAGE_KEY_MAPA_CACHE); } catch(e){}
+  state.imoveisBrutos = [];
+  state._lastSyncTs = 0;
+  await executarSyncRapido();
+}
+
+document.addEventListener('change', e => {
+  if(e.target?.id === 'chkReprocessarFalhos') atualizarEstatisticasSync();
+});
 
 /* =========================================================
    BOTÃO RUA / BAIRRO COM 2 ABAS
@@ -942,57 +1252,23 @@ function cardHTML(im){
 }
 
 /* =========================================================
-   MAPA + CACHE COMPARTILHADO + PRÉ-AQUECIMENTO EM LOTES
+   MAPA + CACHE COMPARTILHADO
 ========================================================= */
 async function carregarCoordenadasCompartilhadas(){
   try {
     const r = await api('listarCoordenadasCache', { senha: SENHA_ADMIN }, TIMEOUT_API, 0);
     if(!r.ok || !r.data) return;
-    let cache = (await CacheDB.get('coordenadas')) || {};
-    try { const ls = JSON.parse(localStorage.getItem(STORAGE_KEY_MAPA_CACHE)||'{}'); cache = { ...ls, ...cache }; } catch(e){}
+    const cache = await lerCacheCoordenadasCompleto();
     let mudou = false;
     Object.keys(r.data).forEach(ch => {
       const rem = r.data[ch], loc = cache[ch];
       if(!loc || !loc.lat || (loc.aproximado && !rem.aproximado)){ cache[ch] = rem; mudou = true; }
     });
     if(mudou){
-      await CacheDB.set('coordenadas', cache);
-      try { localStorage.setItem(STORAGE_KEY_MAPA_CACHE, JSON.stringify(cache)); } catch(e){}
+      await gravarCacheCoordenadasCompleto(cache);
       if($('mainContainer')?.classList.contains('modo-mapa-ativo') && state.imoveis.length) renderizarPinosMapa(state.imoveis);
     }
   } catch(e){}
-}
-
-async function preAquecerCoordenadasEmSegundoPlano(lista){
-  let cache = (await CacheDB.get('coordenadas')) || {};
-  const faltantes = [];
-  const vistos = new Set();
-  for(const im of lista){
-    const ruaLimpa = limparRuaGeo(im.rua), num = String(im.numero||'').trim(), bai = String(im.bairro||'').trim();
-    if(!ruaLimpa) continue;
-    const ch = normalizarEnderecoMapa(im.rua, im.numero, im.bairro);
-    if(vistos.has(ch)) continue;
-    vistos.add(ch);
-    const c = cache[ch];
-    if(!c || (!c.lat && (!c._ts || Date.now()-c._ts > 86400000))){
-      faltantes.push({ chave: ch, ruaLimpa, num, bai });
-    }
-  }
-  if(!faltantes.length) return;
-  const novos = [];
-  for(let i = 0; i < Math.min(faltantes.length, 60); i += 4){
-    const bloco = faltantes.slice(i, i + 4);
-    await Promise.all(bloco.map(async item => {
-      const achou = await geocodificarPhotonRapido(item.ruaLimpa, item.num, item.bai);
-      if(achou){ cache[item.chave] = achou; novos.push({ chave: item.chave, ...achou }); }
-    }));
-    await new Promise(r => setTimeout(r, 200));
-  }
-  if(novos.length){
-    await CacheDB.set('coordenadas', cache);
-    try { localStorage.setItem(STORAGE_KEY_MAPA_CACHE, JSON.stringify(cache)); } catch(e){}
-    salvarCoordenadasCompartilhadas(novos);
-  }
 }
 
 async function salvarCoordenadasCompartilhadas(lote){
@@ -1028,7 +1304,16 @@ function iniciarMapa(){
   setTimeout(()=>{ mapaLeaflet.invalidateSize(); renderizarCardsMapa(state.imoveis); renderizarPinosMapa(state.imoveis); }, 350);
 }
 
-function limparRuaGeo(rua){ return String(rua||'').replace(/,.*$/, '').replace(/\b(apto?|bloco|bl|casa|lote)\b.*$/i, '').replace(/^R\.\s*/i, 'Rua ').replace(/^Av\.\s*/i, 'Avenida ').replace(/\s+/g,' ').trim(); }
+function limparRuaGeo(rua){
+  return String(rua||'')
+    .replace(/,.*$/, '')
+    .replace(/\b(apto?|bloco|bl|casa|lote)\b.*$/i, '')
+    .replace(/^R\.\s*/i, 'Rua ')
+    .replace(/^Av\.\s*/i, 'Avenida ')
+    .replace(/^Al\.\s*/i, 'Alameda ')
+    .replace(/^P[çc]a?\.?\s*/i, 'Praça ')
+    .replace(/\s+/g,' ').trim();
+}
 function normalizarEnderecoMapa(r,n,b){ return `${normalizaTexto(limparRuaGeo(r))}|${normalizaTexto(n)}|${normalizaTexto(b)}`; }
 
 function coordAproximadaBairro(bairro){
@@ -1090,8 +1375,7 @@ async function renderizarPinosMapa(lista){
   if(!validos.length){ atualizarPillMapa(0); return; }
 
   const bounds = L.latLngBounds();
-  let cache = (await CacheDB.get('coordenadas')) || {};
-  try { const ls = JSON.parse(localStorage.getItem(STORAGE_KEY_MAPA_CACHE)||'{}'); cache = { ...ls, ...cache }; } catch(e){}
+  const cache = await lerCacheCoordenadasCompleto();
 
   const unicosParaGeo = new Map();
   validos.forEach(im => {
@@ -1133,8 +1417,7 @@ async function renderizarPinosMapa(lista){
       }
     }));
     if(sessionId !== _mapaSessionId) return;
-    await CacheDB.set('coordenadas', cache);
-    try{ localStorage.setItem(STORAGE_KEY_MAPA_CACHE, JSON.stringify(cache)); }catch(e){}
+    await gravarCacheCoordenadasCompleto(cache);
     if(bounds.isValid()) mapaLeaflet.fitBounds(bounds, { padding:[35,35], maxZoom:16 });
     atualizarPillMapa(validos.length, restantesParaNominatim.length ? ` · refinando (${restantesParaNominatim.length})...` : '');
     if(i + 4 < faltantes.length) await new Promise(r => setTimeout(r, 150));
@@ -1157,8 +1440,7 @@ async function renderizarPinosMapa(lista){
     } else {
       cache[item.chave] = { _naoEncontrado:true, _ts:Date.now() };
     }
-    await CacheDB.set('coordenadas', cache);
-    try{ localStorage.setItem(STORAGE_KEY_MAPA_CACHE, JSON.stringify(cache)); }catch(e){}
+    await gravarCacheCoordenadasCompleto(cache);
   }
 
   if(novosParaPlanilha.length > 0) salvarCoordenadasCompartilhadas(novosParaPlanilha);
